@@ -1,0 +1,18 @@
+﻿Exp069: combined activation criterion (rhoLow>0.90 AND m_cert>=1.25*m_pos)
+wired into the certified scan; 2D A/B/C at 32x32/64x64, S=5 x H=10000 histories
+window W=f [0.1,4]; var*cost compared with always/never
+
+| case | m_pos | m_cert | certified (tightened) | tighten iters | activate | maxW/T | vc never | vc always | vc criterion | regret |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2D 32x32 A | 32 | 79 | [9.1431e-01,9.2352e-01] | 439 | yes | 1.718e+00 | 2.769e-12 | 2.769e-12 | 2.769e-12 | 1.000 |
+| 2D 32x32 B | 32 | 79 | [9.1365e-01,9.2285e-01] | 490 | yes | 1.568e+00 | 1.031e-11 | 1.031e-11 | 1.031e-11 | 1.000 |
+| 2D 32x32 C | 32 | 79 | [9.1441e-01,9.2354e-01] | 403 | yes | 2.033e+00 | 2.913e-12 | 2.913e-12 | 2.913e-12 | 1.000 |
+| 2D 64x64 A | 64 | 157 | [9.3253e-01,9.4189e-01] | 883 | yes | 1.275e+00 | 4.442e-22 | 4.442e-22 | 4.442e-22 | 1.000 |
+| 2D 64x64 B | 64 | 157 | [9.3264e-01,9.4189e-01] | 901 | yes | 1.214e+00 | 1.774e-21 | 1.774e-21 | 1.774e-21 | 1.000 |
+| 2D 64x64 C | 64 | 157 | [9.3258e-01,9.4189e-01] | 850 | yes | 1.177e+00 | 4.208e-22 | 4.208e-22 | 4.208e-22 | 1.000 |
+
+=== notes ===
+- activation uses the certified lower bound rhoLow > 0.90 (conservative).
+- m_pos and the rho bounds come from the certificate itself: no extra cost.
+- regret = criterion var*cost / min(never, always) for that field.
+- var*cost = sample variance x mean particle steps per history.
