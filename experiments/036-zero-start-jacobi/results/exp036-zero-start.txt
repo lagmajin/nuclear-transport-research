@@ -1,0 +1,88 @@
+Exp036: zero-start Jacobi residual correction (skip yavg basis setup)
+S=5 seeds x H=20000 (pooled 100000), baseSeed=20261223
+32x32 layered + barrier column (x=20, b=0.15), source (16,16)
+zero start f^0=0: f^m=sum_{j<m} K^j b >=0; strict positivity once wave from
+  right boundary covers grid (m>=m_pos); Jacobi f^{m+1}=K f^m+b otherwise same.
+T_ref=8.089838e-06, dense setup=10215.200000 us
+
+zero-start positivity: m_pos=32 (first strictly positive, nonpos=0), all m>=m_pos positive=yes, min over m>=m_pos=3.490e-23
+pre-wave m=31: min=0.000e+00, nonpos=32, support minQ=0.000e+00 (support FAIL expected before wave covers grid)
+thresholds zero-start: m(1e-4)=54, m(1e-6)=91, m(1e-10)=165, m(1e-14)=239
+thresholds I0-start:   m(1e-4)=30, m(1e-6)=66, m(1e-10)=139, m(1e-14)=213
+timing: Jacobi step=4.272 us, basis+field(yavg) setup=745.130 us, dense setup=10215.200 us
+
+zero-start selected fields:
+| m | max|I-T| | minRaw | nonpos | min q (support) | support |
+|---|---|---|---|---|---|
+| 32 | 1.712e-03 | 3.490e-23 | 0 | 6.705e-05 | OK |
+| 54 | 9.652e-05 | 5.792e-16 | 0 | 3.461e-02 | OK |
+| 91 | 9.126e-07 | 9.852e-14 | 0 | 5.305e-02 | OK |
+| 165 | 9.033e-11 | 2.198e-13 | 0 | 5.305e-02 | OK |
+| 239 | 9.140e-15 | 2.203e-13 | 0 | 5.305e-02 | OK |
+| I0-start m=139 | 9.852e-11 | 2.200e-13 | 0 | 5.305e-02 | OK |
+
+setup cost comparison (same error threshold):
+| tol | m zero | zero setup us | m I0 | I0 setup us (incl basis) | saving |
+|---|---|---|---|---|---|
+| 1.0e-04 | 54 | 230.688000 | 30 | 873.290000 | 642.602000 |
+| 1.0e-06 | 91 | 388.752000 | 66 | 1027.082000 | 638.330000 |
+| 1.0e-10 | 165 | 704.880000 | 139 | 1338.938000 | 634.058000 |
+| 1.0e-14 | 239 | 1021.008000 | 213 | 1655.066000 | 634.058000 |
+
+=== MC validation 32x32, S=5 seeds x H=20000 (pooled 100000) ===
+done: ImplicitCapture (z=-0.336, us/root=3.439)
+done: DirBias-yavg (z=-1.141, us/root=1.074)
+done: DirBias-zero(1e-4) (z=3.181, us/root=1.095)
+done: DirBias-zero(1e-6) (z=-0.060, us/root=1.112)
+done: DirBias-zero(1e-10) (z=-0.414, us/root=1.064)
+done: DirBias-zero(1e-14) (z=-0.821, us/root=1.109)
+done: DirBias-I0(1e-10) (z=-0.232, us/root=0.932)
+done: DirBias-exact (z=0.000, us/root=1.241)
+
+| method | mean | SE | z(pooled) | z per-seed [min,max] | coll/root | us/root | FOM | check |
+|---|---|---|---|---|---|---|---|---|
+| ImplicitCapture | 7.8258e-06 | 7.8627e-07 | -0.336 | [-2.061, 0.549] | 319.354 | 3.439 | 2.8804e+02 | OK |
+| DirBias-yavg | 8.0805e-06 | 8.1632e-09 | -1.141 | [-1.980, 1.738] | 51.382 | 1.074 | 9.1230e+06 | OK |
+| DirBias-zero(1e-4) | 8.1119e-06 | 6.9362e-09 | 3.181 | [0.142, 2.866] | 49.115 | 1.095 | 1.2491e+07 | CHECK FAILED |
+| DirBias-zero(1e-6) | 8.0898e-06 | 2.4157e-10 | -0.060 | [-0.383, 0.392] | 50.798 | 1.112 | 1.0088e+10 | OK |
+| DirBias-zero(1e-10) | 8.0898e-06 | 9.1453e-14 | -0.414 | [-1.406, 1.269] | 50.861 | 1.064 | 7.3525e+16 | OK |
+| DirBias-zero(1e-14) | 8.0898e-06 | 1.9784e-17 | -0.821 | [-1.715, 0.981] | 50.861 | 1.109 | 1.5074e+24 | OK |
+| DirBias-I0(1e-10) | 8.0898e-06 | 7.5978e-14 | -0.232 | [-1.274, 1.378] | 50.861 | 0.932 | 1.2169e+17 | OK |
+| DirBias-exact | 8.0898e-06 | 0.0000e+00 | 0.000 | [0.000, 0.000] | 50.861 | 1.241 | inf | OK(zero-var) |
+
+path-weight quantiles (pooled 100000 histories):
+| method | q50 | q90 | q99 | q99.9 | max | top0.1% share |
+|---|---|---|---|---|---|---|
+| ImplicitCapture | 1.2872e-16 | 3.8261e-07 | 5.0753e-04 | 7.0697e-03 | 4.3612e-02 | 0.3967 |
+| DirBias-yavg | 8.5356e-06 | 1.0962e-05 | 1.2361e-05 | 1.3722e-05 | 1.6133e-05 | 0.0018 |
+| DirBias-zero(1e-4) | 7.5341e-06 | 1.0116e-05 | 1.6297e-05 | 2.8191e-05 | 1.1804e-04 | 0.0048 |
+| DirBias-zero(1e-6) | 8.0678e-06 | 8.1648e-06 | 8.3903e-06 | 8.7712e-06 | 1.0489e-05 | 0.0011 |
+| DirBias-zero(1e-10) | 8.0898e-06 | 8.0899e-06 | 8.0899e-06 | 8.0901e-06 | 8.0923e-06 | 0.0010 |
+| DirBias-zero(1e-14) | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 0.0010 |
+| DirBias-I0(1e-10) | 8.0898e-06 | 8.0899e-06 | 8.0899e-06 | 8.0901e-06 | 8.0916e-06 | 0.0010 |
+| DirBias-exact | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 0.0010 |
+
+total time at relative accuracy (T = setup + H_needed * us/root):
+| method | setup us | T(rel 1e-2) | T(rel 1e-3) | T(rel 1e-4) | H_needed(1e-4) |
+|---|---|---|---|---|---|
+| ImplicitCapture | 0.00 | 3.472e+07 | 3.472e+09 | 3.472e+11 | 100944586745 |
+| DirBias-yavg | 745.13 | 1.842e+03 | 1.104e+05 | 1.096e+07 | 10205726 |
+| DirBias-zero(1e-4) | 230.69 | 1.032e+03 | 8.029e+04 | 8.006e+06 | 7311422 |
+| DirBias-zero(1e-6) | 388.75 | 3.899e+02 | 4.888e+02 | 1.030e+04 | 8918 |
+| DirBias-zero(1e-10) | 704.88 | 7.059e+02 | 7.059e+02 | 7.059e+02 | 1 |
+| DirBias-zero(1e-14) | 1021.01 | 1.022e+03 | 1.022e+03 | 1.022e+03 | 1 |
+| DirBias-I0(1e-10) | 1338.94 | 1.340e+03 | 1.340e+03 | 1.340e+03 | 1 |
+| DirBias-exact | 10215.20 | 1.022e+04 | 1.022e+04 | 1.022e+04 | 1 |
+
+high-H recheck (S=5 x H=100000 = pooled 500000, fresh seeds):
+| method | mean | SE | z(pooled) | z per-seed [min,max] | coll/root | us/root | max weight | check |
+|---|---|---|---|---|---|---|---|---|
+| DirBias-zero(1e-4) | 8.0864e-06 | 3.1636e-09 | -1.076 | [-1.062, 0.546] | 49.046 | 1.086 | 2.3628e-04 | OK |
+| DirBias-yavg | 8.0918e-06 | 3.6403e-09 | 0.525 | [-1.666, 1.160] | 51.310 | 1.062 | 1.9881e-05 | OK |
+
+checks (pooled MC |z|<=3): FAILED: DirBias-zero(1e-4)
+
+note: zero-start f^0=0 gives f^m=sum_{j<m}K^j b >=0; strict positivity and
+      support q>0 only after wave from right boundary covers grid (m>=m_pos).
+      For m<m_pos zero nodes -> support FAIL (not used in MC).
+      Zero-start avoids yavg basis setup (basisUs) entirely.
