@@ -1,0 +1,26 @@
+﻿Exp086: validation of the windowed second-moment operator (small dense case)
+1D chain 8 nodes, nb=4 bins -> 32 states
+checks: (1) node-marginal with window off == M2, (2) rho with Collatz bounds,
+        (3) dense (I-A)^-1 rhs vs MC of the windowed walk
+
+T_ref=1.05923e-01
+
+| m | rho analog | marginal check | rho window [lo, hi] | E[W^2]/T^2 dense | E[W^2]/T^2 MC |
+|---|---|---|---|---|---|
+  [check m=8] direct-solve residual=1.71524e-19, Neumann u_src/T^2=2.69207e-02
+| 8 | 1.0819 | 0.00e+00 | [0.888220, 0.888220] | -2.6921e-02 | 1.7215e+00 |
+  [check m=12] direct-solve residual=2.7088e-18, Neumann u_src/T^2=3.3463e-02
+| 12 | 0.8726 | 0.00e+00 | [0.872607, 0.872607] | -3.3463e-02 | 1.0475e+00 |
+  [check m=16] direct-solve residual=6.9389e-18, Neumann u_src/T^2=3.6620e-02
+| 16 | 0.8361 | 0.00e+00 | [0.836113, 0.836113] | -3.6620e-02 | 1.0071e+00 |
+  [check m=20] direct-solve residual=7.1659e-19, Neumann u_src/T^2=3.8436e-02
+| 20 | 0.8243 | 0.00e+00 | [0.824289, 0.824289] | -3.8436e-02 | 1.0013e+00 |
+  [check m=30] direct-solve residual=7.5894e-19, Neumann u_src/T^2=3.9797e-02
+| 30 | 0.8172 | 0.00e+00 | [0.817199, 0.817199] | -3.9797e-02 | 1.0000e+00 |
+
+=== notes ===
+- the marginal check compares the fiber-summed dense operator (window off)
+  with M2 times nb; 0 means the construction is exact.
+- Collatz bounds certify rho of the explicit matrix (min ratio, max ratio).
+- the dense solve is direct Gaussian elimination (no Neumann iteration), so
+  disagreement with MC would point at the operator, not at convergence.
