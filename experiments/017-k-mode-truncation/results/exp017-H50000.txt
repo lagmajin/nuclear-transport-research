@@ -1,0 +1,57 @@
+Exp017: K-mode truncated spectral adjoint (2D layered)
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451
+separable T_sep vs dense T: max|diff| = 2.609e-15
+modes sorted by lambda (m, lambda, kappa, b=<phi,1>):
+  m=1 lambda=2.655515 kappa=0.789013 b=2.488795
+  m=2 lambda=3.197711 kappa=1.046051 b=-0.000000
+  m=3 lambda=3.831446 kappa=1.266873 b=1.220737
+  m=4 lambda=4.404706 kappa=1.426617 b=-0.000000
+  m=5 lambda=5.036298 kappa=1.574686 b=0.541648
+  m=6 lambda=5.762725 kappa=1.719839 b=-0.000000
+  m=7 lambda=6.365631 kappa=1.825268 b=-0.149397
+  m=8 lambda=6.523747 kappa=1.851078 b=0.000000
+truncation accuracy: K, I_K(source), max|T_K - T_dense|
+  K=1 I_K(source)=0.025179 max|diff|=1.922e-01
+  K=2 I_K(source)=0.025179 max|diff|=1.922e-01
+  K=3 I_K(source)=0.024394 max|diff|=6.013e-02
+  K=4 I_K(source)=0.024394 max|diff|=6.013e-02
+  K=5 I_K(source)=0.024453 max|diff|=1.209e-02
+  K=6 I_K(source)=0.024453 max|diff|=1.209e-02
+  K=7 I_K(source)=0.024451 max|diff|=2.609e-15
+  K=8 I_K(source)=0.024451 max|diff|=2.609e-15
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.207170 | 123562.474334 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.441062 | 229683.990200 |
+| DirBias-exact | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.309648 | 1090410036906468096.000000 |
+| DirBias-mode-K1 | 0.024345 | 0.000052 | -2.043510 | 12.928660 | 0.300886 | 14519318.547286 |
+| DirBias-mode-K3 | 0.024454 | 0.000013 | 0.224389 | 13.007580 | 0.304470 | 230703821.453776 |
+| DirBias-mode-K5 | 0.024448 | 0.000003 | -1.132405 | 13.036920 | 0.302192 | 6263637913.902264 |
+| DirBias-mode-K7 | 0.024451 | 0.000000 | -0.000115 | 12.984360 | 0.267394 | 1528560143001952512.000000 |
+| DirBias-mode-K8 | 0.024451 | 0.000000 | -0.000115 | 12.964180 | 0.239176 | 1708484805069278464.000000 |
+| DirBias-exp-kMid | 0.024493 | 0.000062 | 0.675144 | 15.360940 | 0.292206 | 10852112.026524 |
+| DirBias-linear | 0.024662 | 0.000215 | 0.981011 | 41.062380 | 0.795000 | 332462.014094 |
+| DirBias-const-3to1 | 0.024268 | 0.000133 | -1.378966 | 13.621360 | 0.209070 | 3194470.628695 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-mode-K1: mean=0.024345 T_ref=0.024451 se=0.000052 z=-2.043510 -> OK
+- DirBias-mode-K3: mean=0.024454 T_ref=0.024451 se=0.000013 z=0.224389 -> OK
+- DirBias-mode-K5: mean=0.024448 T_ref=0.024451 se=0.000003 z=-1.132405 -> OK
+- DirBias-mode-K7: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000115 -> OK
+- DirBias-mode-K8: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000115 -> OK
+- DirBias-exp-kMid: mean=0.024493 T_ref=0.024451 se=0.000062 z=0.675144 -> OK
+- DirBias-linear: mean=0.024662 T_ref=0.024451 se=0.000215 z=0.981011 -> OK
+- DirBias-const-3to1: mean=0.024268 T_ref=0.024451 se=0.000133 z=-1.378966 -> OK
+
+note: T_K is the K-mode partial sum of the separable expansion (A exact at K=8).
+      Modes are ordered by ascending eigenvalue (slowest x-decay first).
+      By symmetry the transverse operator commutes with y->9-y, so antisymmetric
+      modes have b=<phi,1>=0 and do not change T_K (K=1,3,5,7 are the distinct sums).
+      All DirBias methods apply the 0.25/q likelihood-ratio correction -> unbiased (B).
+      K=8 sums all modes -> T_8 = T_sep = T_dense (exact, zero variance).
