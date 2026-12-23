@@ -1,0 +1,16 @@
+﻿Exp112: cross-term reference at H=100M (1D L=8, m=8, window [0.1,4])
+S=5 x 20M = 100M histories; cutoffs after complete seeds
+operator candidates: no-cross 1.09, (1-1/n) cross 2.16, (n-1) cross 3.12
+
+| H | E[sum W^2]/T^2 | E[(sum W)^2]/T^2 |
+|---|---|---|
+| 20000000 | 1.0842e+00 | 1.7266e+00 |
+| 40000000 | 1.0841e+00 | 1.7230e+00 |
+| 60000000 | 1.0841e+00 | 1.7244e+00 |
+| 80000000 | 1.0841e+00 | 1.7213e+00 |
+| 100000000 | 1.0841e+00 | 1.7194e+00 |
+
+=== notes ===
+- E[sum W^2] should match the no-cross operator (~1.09).
+- E[(sum W)^2] decides between the cross candidates (2.16 vs 3.12).
+- both are normalized by the squared sample mean of the history score at that cutoff.
