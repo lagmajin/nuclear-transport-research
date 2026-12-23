@@ -1,0 +1,69 @@
+Exp037: zero-start Jacobi residual correction scaling 64x64 vs dense exact
+S=5 seeds x H=20000 (pooled 100000), baseSeed=20261223
+64x64 layered + barrier column (x=40, b=0.15), source (32,32)
+zero start f^0=0: f^m=sum_{j<m} K^j b >=0; strict positivity for m>=m_pos.
+T_ref=2.463135e-10, dense setup=469915.500000 us
+
+zero-start positivity: m_pos=64 (min=1.499e-45), all m>=m_pos positive=yes, min over m>=m_pos=1.499e-45
+pre-wave m=63: nonpos>0, support minQ=0.000e+00 (support FAIL expected before wave covers grid)
+thresholds zero-start: m(1e-4)=56, m(1e-6)=95, m(1e-10)=176, m(1e-14)=258
+timing: Jacobi step=10.906 us, dense setup=469915.500 us
+note: raw m(1e-4)=56 < m_pos=64 has zero nodes (support FAIL); use admissible m=64 (err=3.487e-05)
+
+zero-start selected fields (64x64, N=4096):
+| m | max|I-T| | minRaw | min q (support) | support |
+|---|---|---|---|---|
+| 64 | 3.487e-05 | 1.499e-45 | 8.549e-07 | OK |
+| 95 | 9.113e-07 | 3.807e-32 | 2.144e-02 | OK |
+| 176 | 8.970e-11 | 7.226e-26 | 5.249e-02 | OK |
+| 258 | 9.341e-15 | 3.384e-25 | 5.249e-02 | OK |
+
+setup cost (zero-start admissible m*step vs dense exact):
+| tol | m zero | zero setup us | dense setup us | dense/zero |
+|---|---|---|---|---|
+| 1.0e-04 | 64 | 697.984000 | 469915.500000 | 673.246808 |
+| 1.0e-06 | 95 | 1036.070000 | 469915.500000 | 453.555744 |
+| 1.0e-10 | 176 | 1919.456000 | 469915.500000 | 244.817021 |
+| 1.0e-14 | 258 | 2813.748000 | 469915.500000 | 167.006960 |
+
+=== MC validation 64x64, S=5 seeds x H=20000 (pooled 100000) ===
+done: ImplicitCapture (z=-3.910, us/root=13.805)
+done: DirBias-zero(m=64,1e-4) (z=0.673, us/root=1.883)
+done: DirBias-zero(m=95,1e-6) (z=0.425, us/root=2.018)
+done: DirBias-zero(m=176,1e-10) (z=0.955, us/root=2.119)
+done: DirBias-zero(m=258,1e-14) (z=1.136, us/root=2.121)
+done: DirBias-exact (z=0.000, us/root=2.175)
+
+| method | mean | SE | z(pooled) | z per-seed [min,max] | coll/root | us/root | FOM | check |
+|---|---|---|---|---|---|---|---|---|
+| ImplicitCapture | 7.7871e-11 | 4.3085e-11 | -3.910 | [-25.583, -0.359] | 1246.543 | 13.805 | 2.3662e+00 | CHECK FAILED |
+| DirBias-zero(m=64,1e-4) | 2.5698e-10 | 1.5858e-11 | 0.673 | [-2.229, 0.895] | 88.984 | 1.883 | 1.3946e+03 | OK |
+| DirBias-zero(m=95,1e-6) | 2.4648e-10 | 3.9293e-13 | 0.425 | [-1.317, 1.215] | 98.513 | 2.018 | 1.9496e+06 | OK |
+| DirBias-zero(m=176,1e-10) | 2.4631e-10 | 1.4732e-15 | 0.955 | [0.111, 0.717] | 102.198 | 2.119 | 1.3193e+11 | OK |
+| DirBias-zero(m=258,1e-14) | 2.4631e-10 | 9.1956e-19 | 1.136 | [0.177, 0.774] | 102.212 | 2.121 | 3.3821e+17 | OK |
+| DirBias-exact | 2.4631e-10 | 0.0000e+00 | 0.000 | [0.000, 0.000] | 102.212 | 2.175 | inf | OK(zero-var) |
+
+path-weight quantiles (pooled 100000 histories):
+| method | q50 | q90 | q99 | q99.9 | max | top0.1% share |
+|---|---|---|---|---|---|---|
+| ImplicitCapture | 2.0431e-60 | 3.2485e-25 | 2.9003e-13 | 6.4478e-09 | 1.2704e-05 | 0.9946 |
+| DirBias-zero(m=64,1e-4) | 1.1462e-10 | 4.3709e-10 | 2.0358e-09 | 8.0937e-09 | 1.5523e-06 | 0.1351 |
+| DirBias-zero(m=95,1e-6) | 2.1914e-10 | 3.4424e-10 | 6.4294e-10 | 1.1855e-09 | 2.1448e-08 | 0.0075 |
+| DirBias-zero(m=176,1e-10) | 2.4619e-10 | 2.4680e-10 | 2.4807e-10 | 2.5007e-10 | 2.7413e-10 | 0.0010 |
+| DirBias-zero(m=258,1e-14) | 2.4631e-10 | 2.4631e-10 | 2.4631e-10 | 2.4632e-10 | 2.4635e-10 | 0.0010 |
+| DirBias-exact | 2.4631e-10 | 2.4631e-10 | 2.4631e-10 | 2.4631e-10 | 2.4631e-10 | 0.0010 |
+
+total time at relative accuracy (T = setup + H_needed * us/root):
+| method | setup us | T(rel 1e-2) | T(rel 1e-3) | T(rel 1e-4) | H_needed(1e-4) |
+|---|---|---|---|---|---|
+| ImplicitCapture | 0.00 | 4.226e+09 | 4.226e+11 | 4.226e+13 | 3061228634479 |
+| DirBias-zero(m=64,1e-4) | 697.98 | 7.171e+06 | 7.171e+08 | 7.171e+10 | 38079691265 |
+| DirBias-zero(m=95,1e-6) | 1036.07 | 6.166e+03 | 5.140e+05 | 5.129e+07 | 25413727 |
+| DirBias-zero(m=176,1e-10) | 1919.46 | 1.922e+03 | 1.928e+03 | 2.678e+03 | 358 |
+| DirBias-zero(m=258,1e-14) | 2813.75 | 2.816e+03 | 2.816e+03 | 2.816e+03 | 1 |
+| DirBias-exact | 469915.50 | 4.699e+05 | 4.699e+05 | 4.699e+05 | 1 |
+
+checks (pooled MC |z|<=3): FAILED: ImplicitCapture
+
+note: zero-start f^0=0 -> f^m=sum_{j<m}K^j b >=0; strict positivity only for
+      m>=m_pos (wave from right boundary). setup = m*jacStepUs (no basis).
