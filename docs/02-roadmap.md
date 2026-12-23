@@ -99,6 +99,10 @@
 
 - **結果（H=50k, `experiments/014-2d-closed-form-adjoint/`）**: Exp010 と同一の 8×8 2D 格子で Analog/IC/DirBias-exact/DirBias-exp-decay/DirBias-linear/DirBias-const-3to1 を比較。全6手法が `|z|≤1.38` で T_ref=0.024451 と整合し不偏 (B)。DirBias-exact はゼロ分散 (SE≈0, FOM 1.41e18, setup 41.2us)。cheap では DirBias-exp-decay が最高 FOM 3.80M、DirBias-const-3to1 が 3.14M で肉薄 (1D の exp/const 1.75 倍→2D 1.21 倍; exp の内部 q がほぼ位置不変 + 既知境界ゼロ化のため)。DirBias-linear は FOM 0.341M で const より 9.2 倍悪い。**setup は H=50k で 0.000824 us/root に償却され FOM(incl setup) は -0.34% のみ → setup-cost-matters 仮説は 8×8 では棄却（負の結果）**。共有4手法の mean/SE/z/coll は Exp010 の生データと6桁一致（再現性確認）。あわせて Exp013 の CMakeLists のターゲット名コピペミス (exp012→exp013) を修正。Exp015 候補: (A) setup scaling 実測 (n=8..32 で O(n^6) と crossover)、(B) 領域別 κ / 適応閉形式 / 拡散近似、(C) 2D 分布源 + closed-form。
 
+## Exp015 — 2D 層状媒質での局所分散関係による閉形式随伴（κ 選択）【完了 2026-12-23】
+
+- **結果（H=50k, `experiments/015-2d-dispersion-kappa/`）**: Exp014 と同一の 8×8 2D 格子で、局所分散関係 `cosh κ = 2/s - 1` から κ を選ぶ閉形式 exp 随伴を検証。全8手法が `|z|≤1.38` で T_ref=0.024451 と整合し不偏 (B)、exact はゼロ分散。**DirBias-exp-kMid (κ=0.6549) が FOM 14.17M で最高**、ad-hoc κ=0.5 (4.89M) の **2.90 倍**、const-3to1 (3.88M) の **3.65 倍** (Exp014 の 1.21 倍から回復)、linear 434k の 32.6 倍。**層別適応 κ(y) は FOM 12.80M で exp-kMid より 9.7% 悪く負の結果**（層界面比の予測 0.215 vs 真値 T(4,2)/T(4,3)=0.564 の過大評価; 薄層で横混合が平滑化）。T 診断から真の実効 κ (x=4..7, y=4) ~0.73–0.77 は分散 κ 0.655 より急（上下吸収による横漏れ）で、横モード分離による閉形式補正が次の課題。共有6手法の mean/SE/z/coll は Exp014 と6桁一致。Exp016 候補: (A) 横モード分離で実効 κ_eff を閉形式予測し FOM 改善を検証、(B) setup scaling 実測 (n=8..32 の O(n^6) と crossover)、(C) 2D 分布源 + closed-form。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

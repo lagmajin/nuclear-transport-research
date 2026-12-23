@@ -1,0 +1,36 @@
+Exp015: 2D layered-medium closed-form adjoint via local dispersion kappa
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451
+kappa (cosh k = 2/s - 1): s=0.9 -> 0.654900, s=0.8 -> 0.962424
+setup time exact adjoint (64x64 dense GE): 29.100000 us
+T(x=4,y=1..8): 0.005350 0.011318 0.020080 0.024451 0.024451 0.020080 0.011318 0.005350
+T(x=1..8,y=4): 0.001861 0.004925 0.011150 0.024451 0.052992 0.113630 0.240145 0.497057
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.138592 | 184703.574576 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.292358 | 346509.690468 |
+| DirBias-exact | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.186642 | 1809042375821165824.000000 |
+| DirBias-exp-k0.5 | 0.024353 | 0.000092 | -1.061874 | 19.646600 | 0.283956 | 4893171.934235 |
+| DirBias-exp-kMid | 0.024493 | 0.000062 | 0.675144 | 15.360940 | 0.223738 | 14173060.663913 |
+| DirBias-exp-kAdaptive | 0.024440 | 0.000068 | -0.170312 | 14.593240 | 0.204712 | 12802570.231962 |
+| DirBias-linear | 0.024662 | 0.000215 | 0.981011 | 41.062380 | 0.608298 | 434502.992291 |
+| DirBias-const-3to1 | 0.024268 | 0.000133 | -1.378966 | 13.621360 | 0.171922 | 3884715.012281 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-exp-k0.5: mean=0.024353 T_ref=0.024451 se=0.000092 z=-1.061874 -> OK
+- DirBias-exp-kMid: mean=0.024493 T_ref=0.024451 se=0.000062 z=0.675144 -> OK
+- DirBias-exp-kAdaptive: mean=0.024440 T_ref=0.024451 se=0.000068 z=-0.170312 -> OK
+- DirBias-linear: mean=0.024662 T_ref=0.024451 se=0.000215 z=0.981011 -> OK
+- DirBias-const-3to1: mean=0.024268 T_ref=0.024451 se=0.000133 z=-1.378966 -> OK
+
+note: all DirBias methods apply the 0.25/q likelihood-ratio correction -> unbiased (B).
+      kappa comes from the homogeneous bulk dispersion relation cosh(k)=2/s-1.
+      DirBias-exp-k0.5 is the Exp014 ad-hoc baseline; exp-kMid uses a single kappa from s=0.9;
+      exp-kAdaptive uses kappa(y)=acosh(2/s(y)-1) per layer (captures y heterogeneity).
+      Boundary importances are exact (right=1, losing=0); only interior I is approximate.
+      DirBias-exact is zero-variance; the other DirBias methods trade zero variance for cheap setup.
