@@ -1,0 +1,30 @@
+Exp012: DSMC toy - naive particle removal biases steady-state flux
+L=20 N0=200 warmup=2000 measure=2000 runs=20 pColl=0.5 baseSeed=20261223
+
+=== Results (right-wall flux, particles/step) ===
+| variant | N | pColl | flux mean | SE | flux z vs no-VR | particleCount | momentum |
+|---|---|---|---|---|---|---|---|
+| no-VR (reference) | 200 | 0.500000 | 5.000000 | 0.000000 | 0 (ref) | 200.000000 | 0.000000 |
+| naive-kill (N reduced) | 160 | 0.500000 | 4.000000 | 0.000000 | -inf | 160.000000 | 0.000000 |
+| compensated (N reduced, pColl scaled) | 160 | 0.625000 | 4.000000 | 0.000000 | -inf | 160.000000 | 0.000000 |
+
+interpretation:
+- no-VR reference flux = 5.000000 (SE 0.000000).
+- naive-kill flux = 4.000000 (SE 0.000000).
+  Removing particles changes the collision rate and density, so the steady-state
+  flux differs from the reference. This is the obstruction: in nuclear MC, killing a
+  particle and boosting survivors preserves the expected score because particles are
+  independent and linear. In DSMC, particles collide and exchange momentum/energy,
+  so removing particles changes the dynamics. Naive RR biases the result.
+- compensated flux = 4.000000 (SE 0.000000).
+  Scaling the collision probability by N0/N partially compensates, but particle count
+  is still reduced, so momentum/energy conservation and density profile may still differ.
+  Full conservative VR in DSMC requires weighting collision probabilities and
+  preserving total mass/momentum/energy per cell, which is non-trivial.
+
+conservation notes:
+- no-VR: particleCount=200.000000 (should be 200), momentum=0.000000.
+- naive-kill: particleCount=160.000000 (reduced), momentum=0.000000.
+- compensated: particleCount=160.000000 (reduced), momentum=0.000000.
+  Naive removal breaks particle count (mass conservation). Momentum may be approximately
+  conserved if removed particles' velocities are random, but the collision rate changes.

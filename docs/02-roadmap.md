@@ -91,6 +91,10 @@
 
 - **結果（H=200k, `experiments/012-closed-form-adjoint/`）**: 全6手法が `|z|≤1.37` で参照 T=0.000903 と整合し不偏を確認。DirBias-exact がゼロ分散 (SE~0, FOM~4.34e17, setup 0.8us)。DirBias-exp-decay は SE 2e-6, FOM 4.31M（DirBias-const 2.46M の 1.75 倍、DirBias-linear 102k の 42 倍）。DirBias-linear は定数 q より悪い (FOM 102k < 2.46M)。**悪い随伴は単純なヒューリスティックより効率が悪い場合がある**（Exp004/008/010 と同じ教訓）。setup コストは 1D では negligible (0.8us)。2D/3D では exact solve が高コストで cheap approximations が total cost で勝つ可能性。Exp013 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing の効果が大きい条件での検証, (C) 流体/DSMC。
 
+## Exp013 — DSMC/流体への VR 転用の障壁: naive 重み付き粒子殺傷の数値実証（簡易モデル）【D 判定 2026-12-23】
+
+- **結果（`experiments/013-dsmc-vr-obstruction/`）**: 1D 箱 (L=20, N=200) の玩具 DSMC で no-VR (flux 5.0) vs naive-kill (N=160, flux 4.0) vs compensated (N=160, pColl scaled, flux 4.0) を比較。naive な粒子殺傷は質量保存を破りフラックスを比例的に変える。ただし本玩具モデルではフラックスが `N/(2L)` で決定論的であり、衝突がフラックスに影響しない自明な系。**D 判定: この玩具モデルは VR 障壁の本質を捉えられていない**。保存則を維持する重み付き DSMC（衝突確率の重みスケーリング、運動量/エネルギーの再配分）は未実装。流体/DSMC への VR 転用は長期・高リスク課題として記録し、当面は CG/レンダリング側に研究を集中する。Exp014 候補: (A) 保存則を維持する重み付き DSMC の実装, (B) 2D source biasing の効果が大きい条件での検証, (C) 新規計算省略手法の考案（閉形式随伴の 2D 拡張等）。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
