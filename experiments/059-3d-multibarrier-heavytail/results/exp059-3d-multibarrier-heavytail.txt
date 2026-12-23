@@ -1,0 +1,28 @@
+﻿Exp059: certified rule in 3D with multiple barriers + heavy-tail pre-detection
+3D 16x16x16, single barrier {10} vs double {6,10} (b=0.15), S=5 x H=10000 MC per field
+fields per case: m=32 (divergent regime), m(1e-6), m_cert; one field at H x4
+
+--- single {10} (T_ref=3.62361e-04) ---
+  m_pos=16, m_cert=40 (certified [7.5306e-01,9.4953e-01], probe 32, cert iters 113), m(1e-6)=79
+| field | minQ | rho | var_th | sd_MC | sd/sd_th | z | maxW/T_ref | q99/T | q99.9/T | top0.1% share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 32 (low) | 2.14e-02 | 1.0257e+00 | inf | 1.3707e-04 | 0.0000e+00 | -3.990e-01 | 5.442e+01 | 2.138e+00 | 4.034e+00 | 6.113e-03 |
+| 32 (Hx4) | - | - | - | 1.234e-04 | - | - | 54.415 | 2.154 | 4.002 | 0.006 |
+  Hx4 relvar=1.158e-01 vs H1 relvar=1.433e-01
+| 79 (1e-6) | 2.54e-02 | 8.7019e-01 | 1.5789e-13 | 3.7921e-07 | 9.5432e-01 | 3.204e-01 | 1.027e+00 | 1.004e+00 | 1.012e+00 | 1.016e-03 |
+| 40 (cert) | 2.53e-02 | 9.3224e-01 | 2.0678e-09 | 4.3634e-05 | 9.5956e-01 | 2.888e-01 | 5.872e+00 | 1.452e+00 | 2.078e+00 | 2.629e-03 |
+
+--- double {6,10} (T_ref=3.57394e-04) ---
+  m_pos=16, m_cert=40 (certified [6.9096e-01,9.4887e-01], probe 18, cert iters 104), m(1e-6)=79
+| field | minQ | rho | var_th | sd_MC | sd/sd_th | z | maxW/T_ref | q99/T | q99.9/T | top0.1% share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 32 (low) | 2.20e-02 | 1.0164e+00 | inf | 1.0347e-04 | 0.0000e+00 | -7.205e-01 | 3.482e+01 | 1.955e+00 | 3.099e+00 | 4.559e-03 |
+| 79 (1e-6) | 2.54e-02 | 8.5885e-01 | 4.0485e-14 | 2.0275e-07 | 1.0077e+00 | 1.722e-01 | 1.022e+00 | 1.002e+00 | 1.004e+00 | 1.008e-03 |
+| 40 (cert) | 2.53e-02 | 9.2215e-01 | 1.2263e-09 | 3.4634e-05 | 9.8901e-01 | -1.543e-01 | 4.102e+00 | 1.364e+00 | 1.745e+00 | 2.100e-03 |
+
+=== notes ===
+- heavy-tail indicators use the pooled MC weights W: max, 99%/99.9% quantiles and
+  the share of the total weight carried by the top 0.1% of histories.
+- the Hx4 row repeats the same field with 4x the histories: a growing sample
+  variance with H is a divergence signature, a stable one supports finite variance.
+- MC |z|<=3 at rho>=1 is a false positive (Exp046/047).
