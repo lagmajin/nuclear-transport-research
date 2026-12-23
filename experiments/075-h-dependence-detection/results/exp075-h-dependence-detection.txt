@@ -1,0 +1,22 @@
+﻿Exp075: H-dependence of heavy-tail indicators on divergent fields
+3D 16x16x16 xyz periodic, point source, H=10k vs 40k (nested), S=5
+relvar = Var/mean^2 (E[W^2]/T^2 - 1 + 1 at convergence); maxW and q99.9 divided by T_ref
+
+T_ref=9.94880e-04
+
+| m | rho | H | relvar | relvar 40k/10k | maxW/T_ref | q99.9/T_ref |
+|---|---|---|---|---|---|---|
+| 16 | 1.1474 | 10k | 1.316e+01 | - | 3.807e+02 | 3.479e+01 |
+| 16 | 1.1474 | 40k | 2.121e+01 | 1.613 | 7.329e+02 | 3.658e+01 |
+  (m=16: theoretical relvar = inf (rho>=1))
+| 20 | 1.0087 | 10k | 1.419e+01 | - | 7.467e+02 | 1.825e+01 |
+| 20 | 1.0087 | 40k | 8.535e+00 | 0.602 | 7.467e+02 | 1.912e+01 |
+  (m=20: theoretical relvar = inf (rho>=1))
+| 24 | 0.9465 | 10k | 1.176e+00 | - | 1.534e+02 | 9.203e+00 |
+| 24 | 0.9465 | 40k | 9.012e-01 | 0.766 | 1.534e+02 | 9.440e+00 |
+  (m=24: theoretical relvar = 1.8311)
+
+=== notes ===
+- relvar for a finite field converges to E[W^2]/T^2; for a divergent field it
+  keeps growing with H.
+- maxW and q99.9 are heavy-tail statistics and grow with H even for finite fields.
