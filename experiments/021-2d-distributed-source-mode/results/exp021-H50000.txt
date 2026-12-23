@@ -1,0 +1,42 @@
+Exp021: 2D distributed source + K-mode spectral adjoint + closed-form source bias
+GX=8 GY=8 source x=1,y=3..6 (uniform P=1/4) H=50000 baseSeed=20261223
+absorption: top/bottom rows 0.20, middle 0.10; right boundary score 1
+T_dense at source nodes: 0.001486 0.001861 0.001861 0.001486
+T_src = 0.001674
+field accuracy at source nodes:
+| field | max|I-T| | avg_src(I) | avg_src/T_src |
+|---|---|---|---|
+| K1 | 1.922e-01 | 0.001679 | 1.003045 |
+| K3 | 6.013e-02 | 0.001674 | 1.000085 |
+| K5 | 1.209e-02 | 0.001674 | 0.999996 |
+| K7 | 2.609e-15 | 0.001674 | 1.000000 |
+| exp-kMid | 2.234e-01 | 0.005304 | 3.169174 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.001440 | 0.000170 | -1.378514 | 4.092740 | 0.105910 | 13615.784617 |
+| ImplicitCapture | 0.001647 | 0.000066 | -0.412505 | 9.841060 | 0.154838 | 81425.422126 |
+| SourceBias-K7 | 0.001659 | 0.000067 | -0.226352 | 9.785900 | 0.164106 | 75057.839979 |
+| DirBias-K5 | 0.001675 | 0.000001 | 0.886497 | 19.336240 | 0.362778 | 210684512.048908 |
+| SB+DB-K1 | 0.001678 | 0.000004 | 0.999469 | 19.345640 | 0.420334 | 7130662.144824 |
+| SB+DB-K3 | 0.001673 | 0.000001 | -0.848629 | 19.325740 | 0.382246 | 176840968.342959 |
+| SB+DB-K5 | 0.001674 | 0.000000 | 0.043633 | 19.350240 | 0.361462 | 4876662422.955896 |
+| SB+DB-K7 | 0.001674 | 0.000000 | -0.000115 | 19.373000 | 0.386540 | 3034168518416260096.000000 |
+| SB+DB-expMid | 0.001688 | 0.000007 | 1.974205 | 22.862000 | 0.437254 | 2557436.152950 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.001440 T_src=0.001674 se=0.000170 z=-1.378514 -> OK
+- ImplicitCapture: mean=0.001647 T_src=0.001674 se=0.000066 z=-0.412505 -> OK
+- SourceBias-K7: mean=0.001659 T_src=0.001674 se=0.000067 z=-0.226352 -> OK
+- DirBias-K5: mean=0.001675 T_src=0.001674 se=0.000001 z=0.886497 -> OK
+- SB+DB-K1: mean=0.001678 T_src=0.001674 se=0.000004 z=0.999469 -> OK
+- SB+DB-K3: mean=0.001673 T_src=0.001674 se=0.000001 z=-0.848629 -> OK
+- SB+DB-K5: mean=0.001674 T_src=0.001674 se=0.000000 z=0.043633 -> OK
+- SB+DB-K7: mean=0.001674 T_src=0.001674 se=0.000000 z=-0.000115 -> OK
+- SB+DB-expMid: mean=0.001688 T_src=0.001674 se=0.000007 z=1.974205 -> OK
+
+note: source bias q_i = I(src_i)/sum I, weight correction w0 = P_i/q_i
+      (P_i=1/nS); direction bias with the same field I and 0.25/q correction.
+      Combined estimator: w0 * (direction-biased path). With I = T (K7),
+      w0 * T_i = T_src for every source node -> zero variance (SE=0, FOM=inf).
+      All methods are unbiased (B) for any I (0.25/q and P/q corrections).
