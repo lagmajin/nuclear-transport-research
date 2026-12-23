@@ -1,0 +1,75 @@
+Exp027: wavelet (Haar) residual correction of the separable-surrogate adjoint
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+I0 = yavg-K5 surrogate; residual R = I0 - K I0 - b (true operator K with barrier)
+Jacobi correction I <- I - R_m; wavelet-compressed: R_m -> top-k Haar coeffs.
+
+=== case: single x5 b=0.15 ===
+T_ref=0.016034 | residual R0: max=1.985e-02, energy=1.855e-03 | Haar k(90% E)=16, k(99% E)=33 of 64
+field diagnostics (max|I-T|, min(I), nonpos):
+| field | max|I-T| | min(I) | nonpos |
+|---|---|---|---|
+| yavgK5(I0) | 3.126e-02 | 2.284e-04 | 0 |
+| full-1 | 1.712e-02 | 2.339e-04 | 0 |
+| full-4 | 6.776e-03 | 2.508e-04 | 0 |
+| full-16 | 2.237e-04 | 2.257e-04 | 0 |
+| wave1-k90 | 1.770e-02 | 2.448e-04 | 0 |
+| wave1-k99 | 1.773e-02 | -3.078e-04 | 3 |
+| wave4-k99 | 7.070e-03 | 1.346e-04 | 0 |
+| expMid | 2.237e-01 | 5.304e-03 | 0 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.016300 | 0.000566 | 0.469920 | 6.459460 | 0.127270 | 1.302e+05 |
+| ImplicitCapture | 0.016417 | 0.000258 | 1.488355 | 23.346560 | 0.328746 | 2.470e+05 |
+| DirBias-exact | 0.016034 | 0.000000 | inf | 12.047420 | 0.218120 | inf |
+| DirBias-yavgK5 | 0.016039 | 0.000017 | 0.298410 | 12.255680 | 0.266236 | 6.419e+07 |
+| DirBias-full-1 | 0.016031 | 0.000011 | -0.231811 | 12.378760 | 0.268194 | 1.498e+08 |
+| DirBias-full-4 | 0.016031 | 0.000005 | -0.450809 | 12.187560 | 0.317182 | 5.489e+08 |
+| DirBias-full-16 | 0.016033 | 0.000001 | -1.149943 | 11.977720 | 0.304672 | 3.361e+10 |
+| DirBias-wave1-k90-floor | 0.016029 | 0.000005 | -0.996488 | 12.448100 | 0.264164 | 8.345e+07 |
+| DirBias-wave1-k90-naive | 0.016030 | 0.000005 | -0.718800 | 12.432514 | 0.319674 | 6.788e+07 |
+| DirBias-wave1-k99-floor | 0.016035 | 0.000013 | 0.082687 | 12.455540 | 0.325482 | 9.917e+07 |
+| DirBias-wave4-k99-floor | 0.016027 | 0.000006 | -1.025438 | 12.275720 | 0.320010 | 4.117e+08 |
+| DirBias-const-3to1 | 0.015995 | 0.000085 | -0.460447 | 13.621360 | 0.240796 | 2.929e+06 |
+| DirBias-expMid | 0.016052 | 0.000049 | 0.375270 | 15.360940 | 0.401310 | 5.387e+06 |
+
+=== case: double x5,7 b=0.15 ===
+T_ref=0.010645 | residual R0: max=2.842e-02, energy=6.686e-03 | Haar k(90% E)=8, k(99% E)=28 of 64
+field diagnostics (max|I-T|, min(I), nonpos):
+| field | max|I-T| | min(I) | nonpos |
+|---|---|---|---|
+| yavgK5(I0) | 3.705e-02 | 1.517e-04 | 0 |
+| full-1 | 1.609e-02 | 1.591e-04 | 0 |
+| full-4 | 5.275e-03 | 1.833e-04 | 0 |
+| full-16 | 1.878e-04 | 1.654e-04 | 0 |
+| wave1-k90 | 1.774e-02 | -1.156e-03 | 8 |
+| wave1-k99 | 1.586e-02 | 1.052e-04 | 0 |
+| wave4-k99 | 5.998e-03 | -5.095e-07 | 1 |
+| expMid | 2.330e-01 | 5.304e-03 | 0 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.010800 | 0.000462 | 0.335312 | 6.347660 | 0.165372 | 6.602e+04 |
+| ImplicitCapture | 0.010897 | 0.000189 | 1.338696 | 23.346560 | 0.435538 | 1.533e+05 |
+| DirBias-exact | 0.010645 | 0.000000 | inf | 11.264240 | 0.299258 | inf |
+| DirBias-yavgK5 | 0.010648 | 0.000014 | 0.194478 | 11.665960 | 0.305902 | 3.863e+07 |
+| DirBias-full-1 | 0.010649 | 0.000008 | 0.502014 | 11.830640 | 0.283856 | 1.201e+08 |
+| DirBias-full-4 | 0.010637 | 0.000006 | -1.508894 | 11.805100 | 0.238110 | 3.032e+08 |
+| DirBias-full-16 | 0.010646 | 0.000001 | 1.263821 | 11.311700 | 0.252994 | 8.031e+09 |
+| DirBias-wave1-k90-floor | 0.010641 | 0.000012 | -0.371981 | 11.794262 | 0.269041 | 6.206e+06 |
+| DirBias-wave1-k90-naive | 0.010575 | 0.000008 | -8.484474 | 11.765364 | 0.288007 | 1.143e+07 | CHECK FAILED
+| DirBias-wave1-k99-floor | 0.010629 | 0.000010 | -1.571374 | 11.895360 | 0.310298 | 6.816e+07 |
+| DirBias-wave4-k99-floor | 0.010628 | 0.000007 | -2.420749 | 11.982900 | 0.313968 | 1.405e+08 |
+| DirBias-const-3to1 | 0.010621 | 0.000055 | -0.436821 | 13.621360 | 0.251138 | 2.996e+06 |
+| DirBias-expMid | 0.010643 | 0.000037 | -0.049128 | 15.360940 | 0.408330 | 3.979e+06 |
+
+preprocessing: Haar 2D fwd+threshold+inv (8x8, keep 16) = 1.137000 us/call
+checks (|z|<=3): FAILED: DirBias-wave1-k90-naive
+
+note: full-m correction is m Jacobi iterations I<-K I+b (error = K^m (I0-T)).
+      wave-m-k uses Haar top-k compression of the residual at each step.
+      'floor' methods use a support-preserving positive floor (0.1% of max field)
+      on interior neighbors, so q_d>0 on all positive-payoff directions (unbiased).
+      'naive' clamps negative importance to 0: if an interior node becomes <=0, q=0 on
+      that positive-payoff direction -> support violated -> BIAS (see wave1-k90-naive).
+      floor/naive variants use H=500000 (10x) to separate bias from noise.
