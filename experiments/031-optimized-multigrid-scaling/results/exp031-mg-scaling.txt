@@ -1,0 +1,56 @@
+Exp031: optimized multigrid (preallocated, sparse Galerkin) vs Jacobi scaling
+omega=0.7 nu=1 H=50000 baseSeed=20261223
+2D layered + barrier column (x = 5/8*gx, b=0.15), source center
+
+=== grid 8x8 (N=64, T_ref=0.016034, MG setup=14.300000 us) ===
+timing: Jacobi step=0.221400 us, V-cycle=1.377333 us (6.221018 Jacobi-step units)
+convergence max|I-T|: Jacobi m=1,2,4,8,16,32,64,128,256,512:
+   1.70e-02 1.24e-02 6.63e-03 2.03e-03 2.24e-04 4.12e-06 3.77e-09 3.06e-15 1.67e-16 1.67e-16
+ MG cycles c=1,2,4,8,16,32,64: 4.63e-03 1.49e-03 1.80e-04 2.83e-06 7.06e-10 1.67e-16 1.67e-16
+| target err | Jacobi m | Jacobi us | MG c | MG us | Jacobi/MG time | incl MG setup (MG us) |
+|---|---|---|---|---|---|---|
+| 1.0e-03 | 11 | 2.435400 | 3 | 4.132000 | 0.589400 | 18.432000 |
+| 1.0e-04 | 20 | 4.428000 | 5 | 6.886667 | 0.642982 | 21.186667 |
+| 1.0e-06 | 39 | 8.634600 | 10 | 13.773333 | 0.626907 | 28.073333 |
+fields: I0 min=2.284e-04; MG(1e-4) err=6.360e-05 min=2.238e-04 nonpos=0 support=OK
+
+=== grid 16x16 (N=256, T_ref=0.001347, MG setup=92.600000 us) ===
+timing: Jacobi step=0.877900 us, V-cycle=5.207333 us (5.931579 Jacobi-step units)
+convergence max|I-T|: Jacobi m=1,2,4,8,16,32,64,128,256,512:
+   1.34e-02 1.07e-02 6.90e-03 3.29e-03 8.03e-04 5.64e-05 3.04e-07 1.74e-11 2.22e-16 2.22e-16
+ MG cycles c=1,2,4,8,16,32,64: 3.33e-03 1.18e-03 1.66e-04 3.68e-06 2.69e-09 2.80e-15 2.22e-16
+| target err | Jacobi m | Jacobi us | MG c | MG us | Jacobi/MG time | incl MG setup (MG us) |
+|---|---|---|---|---|---|---|
+| 1.0e-03 | 15 | 13.168500 | 3 | 15.622000 | 0.842946 | 108.222000 |
+| 1.0e-04 | 29 | 25.459100 | 5 | 26.036667 | 0.977817 | 118.636667 |
+| 1.0e-06 | 57 | 50.040300 | 10 | 52.073333 | 0.960958 | 144.673333 |
+fields: I0 min=2.051e-07; MG(1e-4) err=6.349e-05 min=1.334e-07 nonpos=0 support=OK
+
+--- MC validation at 16x16 (source 8,8), H=50000 ---
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.001360 | 0.000165 | 0.077016 | 8.659940 | 0.209820 | 6.490e+03 |
+| ImplicitCapture | 0.001306 | 0.000041 | -1.000065 | 84.948500 | 1.446542 | 1.381e+04 |
+| DirBias-yavg | 0.001346 | 0.000002 | -0.726205 | 25.265900 | 0.688000 | 1.715e+07 |
+| DirBias-MG(1e-4) | 0.001347 | 0.000000 | 0.042776 | 24.942560 | 0.686364 | 1.127e+10 |
+| DirBias-exact | 0.001347 | 0.000000 | inf | 24.932920 | 0.724488 | inf |
+
+=== grid 32x32 (N=1024, T_ref=0.000008, MG setup=1508.200000 us) ===
+timing: Jacobi step=4.557200 us, V-cycle=31.179333 us (6.841774 Jacobi-step units)
+convergence max|I-T|: Jacobi m=1,2,4,8,16,32,64,128,256,512:
+   7.27e-03 5.90e-03 3.91e-03 2.07e-03 6.19e-04 6.98e-05 1.15e-06 3.88e-10 5.55e-16 5.55e-16
+ MG cycles c=1,2,4,8,16,32,64: 1.50e-03 4.99e-04 6.73e-05 1.40e-06 1.63e-09 2.61e-15 5.55e-16
+| target err | Jacobi m | Jacobi us | MG c | MG us | Jacobi/MG time | incl MG setup (MG us) |
+|---|---|---|---|---|---|---|
+| 1.0e-03 | 13 | 59.243600 | 2 | 62.358667 | 0.950046 | 1570.558667 |
+| 1.0e-04 | 30 | 136.716000 | 4 | 124.717333 | 1.096207 | 1632.917333 |
+| 1.0e-06 | 66 | 300.775200 | 9 | 280.614000 | 1.071847 | 1788.814000 |
+fields: I0 min=2.107e-13; MG(1e-4) err=6.729e-05 min=-4.148e-07 nonpos=384 support=FAIL
+
+checks (MC |z|<=3): ALL OK
+
+note: MG = V-cycle with preallocated workspaces, sparse Galerkin coarse operators
+      (P^T L P, 5-point sparse), damped Jacobi omega=0.7, nu=1 pre/post.
+      Jacobi step = f <- f - R; MG cycle solves L e = -R and adds e.
+      I0 = x-averaged separable surrogate with all GY modes.
+      nonnegativity/support checked on the MG-corrected field.
