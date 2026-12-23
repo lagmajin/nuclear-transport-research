@@ -1,0 +1,41 @@
+﻿Exp066: cheap activation criterion for the RR/splitting window
+window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=30
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- 3D 16^3 xyz periodic ---
+  T_src=9.9488e-04, var_th=8.2265e-07, rho(m_cert)=9.4654e-01, never sd=8.6447e-04 z=-1.328e-01, always sd=6.840e-04 z=-9.097e-01
+  pilot maxW/T_ref: 28.463, 39.608 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: yes
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 2.044e-05 | 1.00 |
+| always | 1.55e-05 | 1.32 |
+| pilot criterion | 2.86e-05 | 0.71 |
+| rho criterion | 1.55e-05 | 1.32 |
+
+--- 2D 64x64 ---
+  T_src=2.4631e-10, var_th=4.2076e-24, rho(m_cert)=9.4189e-01, never sd=2.1190e-12 z=1.474e+00, always sd=2.119e-12 z=1.474e+00
+  pilot maxW/T_ref: 1.139, 1.132 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: yes
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 4.588e-22 | 1.00 |
+| always | 4.59e-22 | 1.00 |
+| pilot criterion | 6.43e-22 | 0.71 |
+| rho criterion | 4.59e-22 | 1.00 |
+
+--- 2D 32x32 line src aScale=2 ---
+  T_src=1.3252e-14, var_th=5.7512e-29, rho(m_cert)=8.2228e-01, never sd=7.4459e-15 z=-2.800e+00, always sd=7.453e-15 z=-1.266e+00
+  pilot maxW/T_ref: 8.691, 13.332 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 3.728e-27 | 1.00 |
+| always | 4.08e-27 | 0.91 |
+| pilot criterion | 5.22e-27 | 0.71 |
+| rho criterion | 3.73e-27 | 1.00 |
+
+=== notes ===
+- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the
+  pilot cost (2 x 10000 histories) is charged to its var*cost.
+- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is
+  already computed by the stopping certificate, so it costs nothing extra.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.
