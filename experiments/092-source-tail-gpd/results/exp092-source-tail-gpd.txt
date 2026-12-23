@@ -1,0 +1,16 @@
+﻿Exp092: GPD-MLE confirmation of the source-dependent tail indices
+3D 16x16x16 xyz periodic, field at m_cert=24, S=5 x H=40k per source
+Hill xi (Exp091) plus GPD-MLE xi at k=500/2000/10000 with CI; E[W^2] finite iff xi<0.5
+
+| source | nodes | Hill xi | Hill CI | GPD 500 | GPD 2000 | GPD 10000 | GPD CI (2000) |
+|---|---|---|---|---|---|---|---|
+| point (8,8,8) | 1 | 0.397 | [0.390, 0.403] | 0.389 | 0.330 | 0.377 | [0.271, 0.388] |
+| plane x=1 | 256 | 0.024 | [0.023, 0.024] | 0.441 | 0.421 | 0.469 | [0.359, 0.483] |
+| volume uniform | 4096 | 0.007 | [0.007, 0.007] | 0.559 | 0.365 | -0.223 | [0.305, 0.425] |
+
+=== notes ===
+- Hill xi from the pooled weights of each source distribution.
+- xi >= 0.5 means E[W^2] is infinite (tail index <= 2); xi < 0.5 is
+  consistent with finite variance.
+- the source changes the weight distribution even though the M2 kernel
+  (and hence m_cert) does not.
