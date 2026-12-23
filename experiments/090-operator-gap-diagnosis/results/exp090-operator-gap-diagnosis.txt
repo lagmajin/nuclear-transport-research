@@ -1,0 +1,17 @@
+﻿Exp090: is the 19% operator-vs-MC gap real?
+no-cross operator vs E[sum W_i^2]; cross operator vs E[(sum W_i)^2]
+1D chain 8 nodes, m=8, MC 10M histories, nb=64/256
+
+T_ref=1.05923e-01, T_ref^2=1.12196e-02
+MC: E[sum W_i^2]/T^2=1.0834, E[(sum W_i)^2]/T^2=1.6983, top-0.1% share of (sum W)^2 = 0.3194
+
+| nb | operator no-cross /T^2 | MC sum W^2 /T^2 | operator cross /T^2 | MC (sum W)^2 /T^2 |
+|---|---|---|---|---|
+| 64 | 1.0865e+00 | 1.0834e+00 | 2.1354e+00 | 1.6983e+00 |
+| 256 | 1.0838e+00 | 1.0834e+00 | 2.0407e+00 | 1.6983e+00 |
+
+=== notes ===
+- if the no-cross operator matches E[sum W_i^2], the linear part is exact and
+  the remaining difference is in the cross-term handling or the MC noise.
+- the top-0.1% share measures how much of the MC second moment comes from a
+  handful of histories, i.e. how uncertain the MC reference is.
