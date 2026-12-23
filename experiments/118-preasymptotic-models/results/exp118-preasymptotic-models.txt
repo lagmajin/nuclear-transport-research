@@ -1,0 +1,21 @@
+﻿Exp118: pre-asymptotic tail models by likelihood (GPD vs Weibull vs lognormal)
+3D 16x16x16 xyz periodic, m_cert=24, 200k histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.292 sig=1.70e-02 | 7.9171e+03 | - | -45.80 | -81.74 |
+| point | Weibull | beta=0.135 c=3.94e+01 | 1.0265e+04 | 45.80 | - | -591.43 |
+| point | lognormal | mu=-7.752 sig=1.052 | 1.2098e+04 | 81.74 | 591.43 | - |
+| plane x=1 | GPD/Pareto | xi=0.420 sig=8.33e-03 | 6.7351e+03 | - | 4.90 | -56.73 |
+| plane x=1 | Weibull | beta=0.356 c=7.78e+01 | 6.5690e+03 | -4.90 | - | -410.50 |
+| plane x=1 | lognormal | mu=-6.555 sig=0.559 | 8.4236e+03 | 56.73 | 410.50 | - |
+| volume | GPD/Pareto | xi=0.018 sig=2.82e-03 | 9.6362e+03 | - | 2.17 | -87.85 |
+| volume | Weibull | beta=2.242 c=3.73e+02 | 9.4760e+03 | -2.17 | - | -36.16 |
+| volume | lognormal | mu=-5.805 sig=0.185 | 1.1417e+04 | 87.85 | 36.16 | - |
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
