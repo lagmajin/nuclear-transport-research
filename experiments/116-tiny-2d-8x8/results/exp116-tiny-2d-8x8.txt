@@ -1,0 +1,19 @@
+﻿Exp116: 2D 8x8 windowed operator - Collatz rho vs analog
+Collatz-certified rho, dense u vs MC E[sum W^2] (no-cross) and E[(sum W)^2]
+S=5 x H=100000 histories
+
+T_ref=1.60339e-02
+
+| m | nb | D | rho analog | rho window [lo, hi] | <1? | u dense/T^2 | MC sumW^2/T^2 | MC (sumW)^2/T^2 |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 4 | 256 | 2.2069 | [1.008209e+00, 1.008297e+00] | no | -1.5753e+01 | 7.6771e-01 | 9.3592e+00 |
+| 8 | 8 | 512 | 2.2069 | [8.268822e-01, 8.268822e-01] | yes | 8.4323e-01 | 7.6771e-01 | 9.3592e+00 |
+| 10 | 4 | 256 | 1.1749 | [1.009412e+00, 1.009509e+00] | no | -5.1633e+00 | 1.0079e+00 | 2.0866e+00 |
+| 10 | 8 | 512 | 1.1749 | [8.475476e-01, 8.475476e-01] | yes | 1.2817e+00 | 1.0079e+00 | 2.0866e+00 |
+| 12 | 4 | 256 | 0.9755 | [9.755473e-01, 9.755473e-01] | yes | 1.9549e+00 | 1.0617e+00 | 1.2851e+00 |
+| 12 | 8 | 512 | 0.9755 | [9.166313e-01, 9.166313e-01] | yes | 1.4094e+00 | 1.0617e+00 | 1.2851e+00 |
+
+=== notes ===
+- the no-cross operator should match MC sumW^2; MC (sumW)^2 is the full
+  second moment, which additionally needs the (blocked) cross terms.
+- Collatz [lo,hi] with hi<1 certifies a finite second moment.
