@@ -1,0 +1,158 @@
+# 参考文献・出典一覧
+
+調査日: 2026-12-23
+分類方針: 【一次確認】= 出版社・著者・研究機関の一次ページまたは全文を `web_fetch` で取得して書誌・URL を確認。【二次確認】= 検索結果スニペット、または取得した二次資料の参考文献リストで書誌を確認。【要一次確認】= 書誌は既知だが今回 URL/DOI を取得できなかったもの（検索障害）。推測 URL/DOI は記録しない。
+
+---
+
+## A. 核輸送・ハイブリッド VR（CADIS / FW-CADIS / 決定論的随伴）
+
+- **[R1]【二次確認】CADIS 原点**
+  J. C. Wagner, A. Haghighat,
+  "Automated Variance Reduction of Monte Carlo Shielding Calculations Using the Discrete Ordinates Adjoint Function",
+  *Nuclear Science and Engineering*, **128** (1998), pp. 186–208.
+  - 確認経路: Matijević, Pevec, Ječmenica, "I2S-LWR Activation Analysis ... SCALE6.1", *Journal of Energy* 65-1 (2016), pp. 138–150 の参考文献 [7] および本文。全文: <https://hrcak.srce.hr/en/file/293970>
+  - ORNL SCALE/MAVRIC の CADIS/FW-CADIS 解説ページ（検索スニペットでは確認、直接 fetch は 521）: <https://www.ornl.gov/scale/scale/radiation-shielding>
+  - 要点: 離散 ordinates(S_N) 随伴フラックスで空間・エネルギー依存の重要度マップ（weight windows）と源バイアスを一貫生成し、局所検出器応答の分散を低減する。
+
+- **[R2]【二次確認】FW-CADIS 原著（会議）**
+  J. C. Wagner, E. D. Blakeman, D. E. Peplow,
+  "Forward-Weighted CADIS Method for Global Variance Reduction",
+  *Transactions of the American Nuclear Society*, **97** (2007), pp. 630–633.
+  - 確認経路: hrcak 全文 PDF の参考文献 [12]。<https://hrcak.srce.hr/en/file/293970>
+
+- **[R3]【二次確認】FW-CADIS 拡張版（全球・領域的 VR、学術誌）**
+  J. C. Wagner, D. E. Peplow, S. W. Mosher,
+  "FW-CADIS Method for Global and Regional Variance Reduction of Monte Carlo Radiation Transport Calculations",
+  *Nuclear Science and Engineering*, **176** (2014), pp. 37–57.
+  - 確認経路: hrcak 全文 PDF の参考文献 [13]。<https://hrcak.srce.hr/en/file/293970>
+  - FW-CADIS の機構（hrcak 本文による確認）: 追加の前進 S_N 計算で前進フラックス φ を求め、随伴源を「逆前進フラックス重み」で再分布（DOAS）。これにより実際にはフラックスの小さい深遮蔽領域へ MC 粒子を「ブースト」し、領域全体のメッシュ・タリーで相対誤差を均一化する。CADIS が局所随伴源で「空間的影（spatial shadowing）」を生じる問題を緩和する。粒子の平均重みは随伴フラックス（重要度）に逆比例する。
+
+- **[R4]【二次確認】ORNL ハイブリッド法レビュー**
+  J. C. Wagner, D. E. Peplow, S. W. Mosher, T. M. Evans,
+  "Review of Hybrid (Deterministic/Monte Carlo) Radiation Transport Methods, Codes, and Applications at Oak Ridge National Laboratory",
+  *Progress in Nuclear Science and Technology*, **2** (2011), pp. 808–814.
+  - 確認経路: hrcak 参考文献 [14]。<https://hrcak.srce.hr/en/file/293970>
+
+- **[R5]【二次確認】決定論的 S_N ソルバ Denovo**
+  T. M. Evans, A. S. Stafford, R. N. Slaybaugh, K. T. Clarno,
+  "Denovo: A New Three-Dimensional Parallel Discrete Ordinates Code in SCALE",
+  *Nuclear Technology*, **171** (2010), pp. 171–200.
+  - 確認経路: hrcak 参考文献 [8]。Koch–Baker–Alcouffe 輸送スイープ、Krylov 多群反復、Step Characteristic 陽性性など。CADIS/FW-CADIS の随伴・前進フラックス計算に使用。
+
+- **[R14]【二次確認】輸送理論の古典的教科書（hrcak 参考文献内で確認）**
+  - G. I. Bell, S. Glasstone, *Nuclear Reactor Theory*, Van Nostrand Reinhold, 1970.（hrcak [5]）
+  - E. E. Lewis, W. F. Miller Jr., *Computational Methods of Neutron Transport*, American Nuclear Society, 1993.（hrcak [6]）
+  - URL（両書誌を確認した二次資料）: <https://hrcak.srce.hr/en/file/293970>
+
+- **[R13]【一次確認: arXiv API】核 MC の分散低減・相関（関連研究、CG ではない）**
+  K. Fröhlicher, E. Dumonteil, L. Thulliez, J. Taforeau, M. Brovchenko,
+  "Generational variance reduction in Monte Carlo criticality simulations as a way of mitigating unwanted correlations",
+  arXiv:2301.03882 (2023).
+  - URL: <https://arxiv.org/abs/2301.03882> （arXiv Export API で 200 確認）
+  - 要点: 臨界計算の power iteration を Adaptive Multilevel Splitting として再定式化し、随伴フラックス推定で除去/分裂の空間・世代・スペクトル属性を最適化、中性子クラスタリング相関を緩和。独立粒子・線形輸送の VR でも相関制御は先端的論点。
+
+---
+
+## B. CG / レンダリング側の先行研究（重複確認の核心）
+
+- **[R6]【一次確認】ADRRS — 核→CG の随伴 RR/分割・weight window の橋渡し（最重要重複）**
+  J. Vorba, J. Křivánek,
+  "Adjoint-Driven Russian Roulette and Splitting in Light Transport Simulation",
+  *ACM Transactions on Graphics* **35**(4), 2016 (Proc. ACM SIGGRAPH 2016).
+  - 一次ページ（200 取得）: <https://cgg.mff.cuni.cz/~jaroslav/papers/2016-adrrs/index.htm>
+  - DOI: <https://doi.org/10.1145/2897824.2925912>
+  - PDF: <https://cgg.mff.cuni.cz/~jaroslav/papers/2016-adrrs/2016-vorba-adrrs-paper.pdf>
+  - 要点（一次ページ抄録）: 「ロシアンルーレットと分割は中性子輸送では基本的重要度サンプリングだが、光輸送では注目が薄かった」と明記。経路の期待寄与を **経路重み × 随伴輸送解の事前計算値** として推定し、weight window を生成。重要でない領域では早期終了、重要領域では分割。ゼロ分散ランダムウォーク理論との関連付け、パスガイディング（Vorba et al. 2014）との相補性を述べる。
+  - **重複判定**: 「随伴重要度による RR/分割・重み窓・ゼロ分散理論を CG に持ち込む」基本アイデアは ADRRS が既に公表済み。CADIS/weight window/ADRRS の中核は新規ではない。Exp001 は新規手法ではなく、その厳密性を自前ハーネスで検証する基礎実験と位置付ける。
+
+- **[R8]【一次確認】Practical Path Guiding（重要度/随伴駆動サンプリング側の先行）**
+  T. Müller, M. Gross, J. Novák,
+  "Practical Path Guiding for Efficient Light-Transport Simulation",
+  *Computer Graphics Forum* **36**(4) (Proc. EGSR 2017).
+  - URL（著者出版リスト 200 で確認）: <https://jannovak.info/publications/PathGuide/index.html>
+  - 関連: 随伴/入射重要度に基づく方向サンプリング。CADIS の「源・方向バイアス + 尤度比重み補正」に概念的に対応する部分は、パスガイディングとして CG に既に存在する。ADRRS は RR/分割（窓）側、PG はサンプリング方向側を担い、組合せが有効と ADRRS ページにも記載。
+
+- **[R7]【一次確認】残差比トラッキング（不均質媒質の距離サンプリング）**
+  J. Novák, A. Selle, W. Jarosz,
+  "Residual Ratio Tracking for Estimating Attenuation in Participating Media",
+  *ACM Transactions on Graphics* **33**(6) (Proc. SIGGRAPH Asia 2014), Shenzhen.
+  - プロジェクト: <https://jannovak.info/publications/RRTracking/index.html>
+  - PDF: <https://jannovak.info/publications/RRTracking/RRTracking.pdf>
+  - BibTeX: <https://jannovak.info/publications/RRTracking/RRTracking.bib>
+  - 関連: 核輸送のウッドコック/デルタトラッキングとその分散低減・重み付き変種に対応。CG 側でも不均質体積レンダリングで普及・拡張済み。
+
+- **[R9]【一次確認】体積 MC の STAR サーベイ（二次資料として有用）**
+  J. Novák, I. Georgiev, J. Hanika, W. Jarosz,
+  "Monte Carlo Methods for Volumetric Light Transport Simulation",
+  *Computer Graphics Forum* **37**(2) (Eurographics 2018 State of the Art Reports).
+  - URL: <https://jannovak.info/publications/VolumeSTAR/index.html>
+
+- **[R10]【一次確認】ゼロ分散トランスミッタンス推定**
+  E. d'Eon, J. Novák,
+  "Zero-variance Transmittance Estimation", Proc. EGSR 2021.
+  - URL: <https://jannovak.info/publications/ZeroVarTrans/index.html>
+  - 関連: ゼロ分散ランダムウォーク/輸送推定の理論がレンダリングでも研究されている。ADRRS のゼロ分散理論接続と合わせ、「新しい計算省略・分散低減の数学」の先行枠組み。
+
+- **[R11]【一次確認】不偏レイマーチング・トランスミッタンス**
+  M. Kettunen, E. d'Eon, J. Pantaleoni, J. Novák,
+  "An Unbiased Ray-marching Transmittance Estimator",
+  *ACM Transactions on Graphics* **40**(4) (SIGGRAPH 2021).
+  - URL: <https://jannovak.info/publications/URM/index.html>
+
+- **[R12]【一次確認】スペクトル/分解トラッキング**
+  P. Kutz, R. Habel, Y. K. Li, J. Novák,
+  "Spectral and Decomposition Tracking for Rendering Heterogeneous Volumes",
+  *ACM Transactions on Graphics* **36**(4) (SIGGRAPH 2017).
+  - URL: <https://jannovak.info/publications/SDTracking/index.html>
+
+> [R7]–[R12] の URL はすべて Jan Novák 氏の公式出版リスト <https://jannovak.info/> の `web_fetch`（200）で書誌・巻号・会議・リンクを確認した。
+
+---
+
+## C. 要一次確認（今回 URL/DOI 未取得。推測しない）
+
+- **[P1] DSA / 決定論的反復加速の古典的レビュー**
+  M. L. Adams, E. W. Larsen,
+  "Fast iterative methods for discrete-ordinates particle transport calculations",
+  *Progress in Nuclear Energy* **40**(1), 2002, pp. 3–159.
+  - 状況: 書誌は確度の高い既知情報だが、今回 URL/DOI を取得できず。理由は下記「検索・取得失敗ログ」。arXiv API は学術誌論文に不向きで無関係なノイズが多く、ORNL ページは 521、`web_search` は exact-title クエリでも 502 だった。次回、ScienceDirect/DOI/安定リポジトリで一次確認する。DOI の推測は行わない。
+
+- **[P2] 暗黙的捕獲 / 生存バイアスの専用一次・教科書**
+  例: I. Lux, L. Koblinger, *Monte Carlo Particle Transport Methods: Neutron and Photon Calculations*, CRC Press, 1991. または MCNP/OpenMC ドキュメントの survival biasing / implicit capture 節。
+  - 状況: 今回専用ソースを fetch できず（`web_search` 502）。ただし重み補正の不偏性は Exp001 で解析参照解に対し数値検証済み（`experiments/001-implicit-capture-rr/`）。次回公式ドキュメント/教科書 URL を補う。
+
+- **[P3] 流体・DSMC 橋渡し（長期・高リスク）**
+  G. A. Bird, *Molecular Gas Dynamics and the Direct Simulation of Gas Flows*, Oxford University Press, 1994.
+  - 状況: 今回 URL/版を一次確認できず。DSMC は非線形ボルツマン方程式を粒子間衝突で解き、中性子 MC のような独立・線形輸送粒子ではないため、RR/分割/weight window の前提（独立粒子・線形）が崩れる。転用は自明でなく未解決課題。Exp006 候補。
+
+- **[P4] FW-CADIS 的「大域的均一相対誤差」の CG 側新規性確認（最重要の未確認重複調査）**
+  核側 FW-CADIS は前進フラックスで随伴源を逆重み付けし、領域全体の相対誤差を均一化する [R2][R3]。ADRRS の weight window は経路の局所的期待寄与（w×随伴解）をほぼ一定に保つ CADIS 的・局所重要度寄りであり [R6]、画像空間の適応サンプリング/再構成は観測ノイズを目標にするが前進+随伴の決定論的ハイブリッド解を使わない。「FW-CADIS のような前進重み付き大域的 VR がレンダリングで未開拓か」は、TOG/EG/EGSR/STAR を横断する専用 related-work 検索が必要だが、`web_search` 502 と arXiv HTML 504 のため今回は完結できず。**新規性は暫定的な仮説にとどめ、主張しない。** Exp000（文献フォローアップ）として検索回復後に確認する。
+
+---
+
+## D. 検索・取得失敗ログ（理由の報告）
+
+- `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。
+  - 失敗クエリ例: 初回6件並列（CADIS/FW-CADIS/ADRRS/DSA/残差/暗黙的捕獲）の全件、DSA・残差・暗黙的捕獲の3件並列、global-VR/FW-CADIS-in-rendering と DSA の2件並列。単発リトライでも DSA・残差・暗黙的捕獲・global-VR は 502 だった。
+  - 成功したクエリ: CADIS 単独、FW-CADIS、ADRRS、"residual ratio tracking Novak ..."（jannovak.info とコース資料を返した）。並列バーストで顕著だが単発でも失敗があり、クエリ内容ではなく検索バックエンド側の障害/レート制限と判断した。
+- `web_fetch` の arxiv.org HTML 検索（`arxiv.org/search/?query=...`）3件は **`504 upstream error: Request timed out fetching the URL`**。回避策として arXiv Export API（`export.arxiv.org/api/query`）を使用し 200 を確認。ただし引用符なしの AND 検索は語が全文マッチしてノイズが多く（残差トラッキングは無関係な信号処理論文が上位）、有用な一次ヒットは [R13] のみだった。
+- `web_fetch` の ORNL 遮蔽ページは **`521`**（Cloudflare/オリジン側の到達不能）。回避策として、CADIS/FW-CADIS/Denovo/ORNL レビューの書誌と FW-CADIS 機構を全文 PDF（hrcak, 200）で確認した。
+- 一次ページ取得に成功したもの: ADRRS（cgg.mff.cuni.cz, 200）、Jan Novák 出版リスト（jannovak.info, 200）、hrcak 全文 PDF（200）、arXiv API（200）。
+
+## E. 今回確認した URL まとめ
+
+- <https://hrcak.srce.hr/en/file/293970> （CADIS/FW-CADIS/Denovo/ORNL の二次だが全文・参考文献）
+- <https://www.ornl.gov/scale/scale/radiation-shielding> （検索スニペット確認のみ、fetch 521）
+- <https://cgg.mff.cuni.cz/~jaroslav/papers/2016-adrrs/index.htm>
+- <https://doi.org/10.1145/2897824.2925912>
+- <https://cgg.mff.cuni.cz/~jaroslav/papers/2016-adrrs/2016-vorba-adrrs-paper.pdf>
+- <https://jannovak.info/publications/RRTracking/index.html>
+- <https://jannovak.info/publications/RRTracking/RRTracking.pdf>
+- <https://jannovak.info/publications/PathGuide/index.html>
+- <https://jannovak.info/publications/VolumeSTAR/index.html>
+- <https://jannovak.info/publications/ZeroVarTrans/index.html>
+- <https://jannovak.info/publications/URM/index.html>
+- <https://jannovak.info/publications/SDTracking/index.html>
+- <https://jannovak.info/>
+- <https://arxiv.org/abs/2301.03882>

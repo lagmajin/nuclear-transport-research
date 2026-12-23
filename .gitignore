@@ -1,0 +1,10 @@
+build/
+out/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+compile_commands.json
+.cache/
+.commandcode/

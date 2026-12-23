@@ -1,0 +1,53 @@
+# nuclear-transport-research
+
+原子力工学・放射線輸送分野で発展した数学的手法・高速化技術を、CG・レンダリング・流体シミュレーションに転用する研究リポジトリ。
+
+随伴輸送、Weight Windows、CADIS、FW-CADIS、DSA、Implicit Capture、決定論的輸送法、分散低減法などを調査し、これらに限定せず有望な技術を自律的に探索する。既存 CG 分野で普及していない技術、異なる手法の組合せ、新しい数学的な計算省略手法の考案を重視する。数学的証明・誤差上界・数値検証・既存手法との性能比較を行い、**厳密同値・不偏推定・近似** を明確に区別する。C++17 を優先し、将来的な CUDA・HLSL 移植を考慮する。外部論文は出典と URL を記録し、検索できなかった場合はその理由を残す。研究結果は実験ごとに整理し、失敗や未解決課題も記録する。
+
+## 区別規則（最重要）
+
+- **A. 厳密同値**: 方程式・測度・推定子が数学的に同一。
+- **B. 不偏推定**: 正しい重み・尤度比・RR ブースト・等重分割の補正により期待値が不変。近似随伴は効率にのみ影響し、補正が正しければ不偏性は保たれる。
+- **C. 近似・バイアス**: 補正欠落、クランプ、早期打ち切り、決定論的離散化誤差など。意図的近似と誤りは区別する。
+
+FOM（分散・時間の効率指標）は不偏推定に対してのみ意味があり、バイアスのある手法は bias/z で判定する。
+
+## ディレクトリ構成
+
+```
+docs/
+  01-survey.md        # 手法サーベイ、A/B/C 分類、重複判定、有望な組合せ（仮説）
+  02-roadmap.md       # 実験バックログ Exp000–006 と継続方針
+  references.md       # 出典・URL・一次/二次/要確認・検索失敗ログ
+experiments/
+  README.md           # 実験管理ルール
+  _template/README.md # 実験雛形
+  001-implicit-capture-rr/  # 完了: 暗黙的捕獲/RR/補正欠落バイアスの検証
+    src/main.cpp
+    results/
+```
+
+## 現在の状況
+
+- **Exp001 完了（2026-12-23, H=2,000,000）**: 1D スラブ輸送でアナログ・暗黙的捕獲・IC+RR が解析参照解 `T_ref=0.037866` と `|z|≤2` で整合。重み補正を外した対照は吸収なしギャンブラー値 `0.461538` に一致し強いバイアス（z≈1202）。IC+RR は衝突数 42→25、FOM 改善。初回 H=400k で IC+RR の z=-2.71（95% CI がわずかに参照解を外れる）を H=2M で収束確認した経緯も記録。詳細は `experiments/001-implicit-capture-rr/README.md`。
+- **文献調査**: CADIS [Wagner & Haghighat 1998]、FW-CADIS [Wagner/Blakeman/Peplow 2007; Wagner/Peplow/Mosher 2014]、ADRRS [Vorba & Křivánek, ACM TOG 2016]、残差比トラッキング [Novák/Selle/Jarosz, TOG 2014]、パスガイディング、ゼロ分散理論、ORNL ハイブリッド法などの書誌・URL を `docs/references.md` に記録。
+- **重要な重複判定**: 随伴重要度による weight window・RR/分割・ゼロ分散理論の核→CG 橋渡しは ADRRS が既に実施済み。「CADIS/窓/随伴 RR&S を CG に新規導入する」という主張は行わない。新規性の候補は FW-CADIS 的大域的均一誤差、決定論ハイブリッド/DSA 的前処理、トラッキングとの組合せ、流体/DSMC 橋渡しに絞り、専用 related-work と証明・数値検証の後に主張する（`docs/01-survey.md` §4–§5、`docs/02-roadmap.md`）。
+- **検索障害**: `web_search` の 502、arXiv HTML の 504、ORNL の 521 により DSA/暗黙的捕獲専用一次/DSMC/FW-CADIS-in-rendering 新規性確認が一部未了。理由と回避策・取得 URL は `docs/references.md` §C/§D。
+
+## ビルドと実行
+
+検証済み（Windows + MSYS2 UCRT64 g++、標準 C++17 のみ）:
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
+& "C:\msys64\ucrt64\bin\g++.exe" -std=c++17 -O2 -Wall -Wextra -Wpedantic `
+  -static-libgcc -static-libstdc++ `
+  "experiments\001-implicit-capture-rr\src\main.cpp" -o "build\exp001.exe"
+& "build\exp001.exe"
+```
+
+トップレベルと実験ディレクトリに CMakeLists も同梱（CMake は `C:\Program Files\CMake\bin\cmake.exe`、MSVC 18 Community も導入済み。`cl` は PATH 上にないため vcvars 経由が必要）。CUDA/HLSL 移植は未着手だが、状態遷移を RNG/パラメータから分離した pure な関数構造で移植しやすい形にしている。
+
+## 継続的な研究・コミット・プッシュ
+
+実験単位で証明・数値検証・失敗記録・出典を整えてコミットする。ロードマップは Exp000（文献フォローアップ）→ Exp002（2D 随伴窓/分割の再現検証）→ Exp003（FW-CADIS 的大域化、新規性確認後）→ Exp004/005/006 の順。現在このリポジトリには git リモートが未設定（`git init` 済み、`git remote -v` は空）。リモート URL が提供され次第 `git remote add origin <url>` とプッシュを行う。

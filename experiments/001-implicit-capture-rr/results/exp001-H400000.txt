@@ -1,0 +1,17 @@
+Exp001: implicit capture / Russian roulette weight-correction check
+L=12 a=0.1 s=0.9 source=6 H=400000 rrLower=0.05 rrSurvive=0.2 baseSeed=20261223
+T_ref (tridiagonal solve) = 0.037866
+gambler no-absorption s0/(L+1) = 0.461538
+
+| method | mean | SE | CI95_half | bias_vs_Tref | z | coll_per_hist | us_per_hist | FOM |
+|---|---|---|---|---|---|---|---|---|
+| Analog | 0.037645 | 0.000301 | 0.000590 | -0.000221 | -0.735146 | 8.990070 | 0.126358 | 309576.015464 |
+| ImplicitCapture | 0.038018 | 0.000138 | 0.000271 | 0.000152 | 1.098357 | 41.975450 | 0.336506 | 563187.590366 |
+| ImplicitCapture+RR | 0.037489 | 0.000139 | 0.000273 | -0.000377 | -2.711433 | 25.337692 | 0.191220 | 949929.127527 |
+| BiasedNoCorrection | 0.461572 | 0.000788 | 0.001545 | 0.423706 | 537.539958 | 41.983002 | 0.280859 | 3052277.639356 |
+
+checks (rough, finite-sample CLT thresholds):
+- Analog: z=-0.735146 mean=0.037645 T_ref=0.037866 -> OK (within ~3 SE of reference)
+- ImplicitCapture: z=1.098357 mean=0.038018 T_ref=0.037866 -> OK (within ~3 SE of reference)
+- ImplicitCapture+RR: z=-2.711433 mean=0.037489 T_ref=0.037866 -> OK (within ~3 SE of reference)
+- BiasedNoCorrection: mean=0.461572 gambler=0.461538 T_ref=0.037866 matches_gambler=yes clearly_biased_vs_Tref=yes
