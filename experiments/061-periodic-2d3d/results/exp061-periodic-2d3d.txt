@@ -1,0 +1,27 @@
+﻿Exp061: periodic boundaries - y-periodic 2D and a 3D periodic box
+certified rule: delay 1.25x, spacing 1.25, probe 40 gated at prev upper bound < 1.20,
+accept when rhoHigh<=0.95; the +x move from x=gx always scores (detector plane)
+
+=== 2D 32x32 (N=1024, barrier x=20, b=0.15) ===
+| boundaries | T_ref | m_pos | m_cert | certified | probe | minQ(cert) | m(1e-6) | rho(1e-6) | MC at cert: sd 比, z, maxW/T_ref |
+|---|---|---|---|---|---|---|---|---|---|
+| absorbing (baseline) | 8.08984e-06 | 32 | 79 | [6.3186e-01,9.4914e-01] | 7 | 5.30e-02 | 91 | 0.9020 | 0.9674, -0.881, 1.718 |
+| x periodic | 2.11478e-05 | 17 | 44 | [7.4866e-01,9.4986e-01] | 29 | 5.15e-02 | 91 | 0.8894 | 1.0323, 0.810, 33.071 |
+| y periodic | 8.09044e-06 | 32 | 79 | [7.1210e-01,9.4914e-01] | 7 | 5.37e-02 | 91 | 0.9020 | 0.9678, -0.739, 1.718 |
+| x+y periodic | 2.11495e-05 | 17 | 44 | [7.7383e-01,9.4986e-01] | 29 | 5.25e-02 | 91 | 0.8894 | 1.0326, 0.860, 33.075 |
+
+=== 3D 16x16x16 (N=4096, barrier x=10, b=0.15) ===
+| boundaries | T_ref | m_pos | m_cert | certified | probe | minQ(cert) | m(1e-6) | rho(1e-6) |
+|---|---|---|---|---|---|---|---|
+| absorbing (baseline) | 3.62361e-04 | 16 | 40 | [7.5306e-01,9.4953e-01] | 32 | 2.53e-02 | 79 | 0.8702 |
+| x periodic | 9.71604e-04 | 9 | 24 | [9.2600e-01,9.4967e-01] | 40 | 2.39e-02 | 84 | 0.8700 |
+| y periodic | 3.63093e-04 | 16 | 40 | [7.6309e-01,9.4972e-01] | 32 | 2.63e-02 | 79 | 0.8702 |
+| z periodic | 3.69366e-04 | 16 | 40 | [9.4074e-01,9.4993e-01] | 0 | 2.70e-02 | 81 | 0.8753 |
+| xyz periodic | 9.94880e-04 | 9 | 24 | [9.4168e-01,9.4987e-01] | 40 | 2.55e-02 | 86 | 0.8751 |
+
+=== notes ===
+- the +x move from x=gx always scores; every other face wraps when periodic,
+  otherwise it is absorbing with score 0.
+- 2D cases are MC-validated at m_cert against the theoretical variance; 3D cases
+  report the certified m_cert only (dense M2 variance would cost ~5 s per case).
+- MC |z|<=3 at rho>=1 is a false positive (Exp046/047).
