@@ -1,0 +1,45 @@
+Exp024: 3D scaling, required-mode-count scaling, setup scaling, nonnegativity/support
+
+[A] setup scaling (dense O(N^3) vs separable O(GY^3 + GX*GY*GZ*active))
+| gx | gy | gz | N | dense (us) | separable (us) | speedup | max|T_sep-T_dense| |
+|---|---|---|---|---|---|---|---|
+| 8 | 8 | 8 | 512 | 2779.520000 | 15.895000 | 1.749e+02 | 1.277e-15 |
+| 16 | 8 | 8 | 1024 | 20977.100000 | 15.435000 | 1.359e+03 | 1.665e-15 |
+| 32 | 8 | 8 | 2048 | 189425.400000 | 23.865000 | 7.937e+03 | 1.943e-15 |
+| 8 | 16 | 8 | 1024 | 27911.650000 | 64.310000 | 4.340e+02 | 3.392e-14 |
+| 8 | 8 | 16 | 1024 | 17092.400000 | 32.540000 | 5.253e+02 | 1.665e-15 |
+| 8 | 16 | 16 | 2048 | 121530.700000 | 113.420000 | 1.072e+03 | 3.392e-14 |
+| 64 | 8 | 8 | 4096 | 1904737.200000 | 35.135000 | 5.421e+04 | 2.498e-15 |
+
+[B] required mode count K for field error tolerance (gx=8, separable exact reference)
+| gy | gz | active modes | K(err<1e-2) | min(I)@K | K(err<1e-3) | min(I)@K | I(src) |
+|---|---|---|---|---|---|---|---|
+| 8 | 8 | 16 | 11 | 3.137e-05 | 15 | 3.137e-05 | 0.011411 |
+| 16 | 8 | 32 | 22 | 1.429e-05 | 30 | 1.429e-05 | 0.015156 |
+| 16 | 16 | 64 | 42 | 1.446e-05 | 58 | 1.446e-05 | 0.017372 |
+| 32 | 16 | 129 | 84 | 1.090e-05 | 117 | 1.090e-05 | 0.018550 |
+| 32 | 32 | 257 | 165 | 1.090e-05 | 228 | 1.090e-05 | 0.018663 |
+
+[C] nonnegativity/support + MC validation at 16x8x8 (source 8,4,4)
+  field Kmc: min=1.115e-08 nonpos=0 support(sumI>0 everywhere)=OK
+  field Kall: min=1.115e-08 nonpos=0 support(sumI>0 everywhere)=OK
+  Kmc=8 (active=16), T_ref=0.000249
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.000450 | 0.000150 | 1.342803 | 8.180400 | 0.161800 | 2.782e+03 |
+  check Analog: T_ref=0.000249 z=1.342803 -> OK
+| ImplicitCapture | 0.000278 | 0.000031 | 0.927631 | 33.163850 | 0.484065 | 8.190e+03 |
+  check ImplicitCapture: T_ref=0.000249 z=0.927631 -> OK
+| DirBias-exact | 0.000249 | 0.000000 | -0.000061 | 27.068450 | 0.491470 | 2.174e+18 |
+  check DirBias-exact: T_ref=0.000249 z=-0.000061 -> OK
+| DirBias-Kmc | 0.000249 | 0.000000 | -0.375181 | 26.870600 | 0.475160 | 1.086e+09 |
+  check DirBias-Kmc: T_ref=0.000249 z=-0.375181 -> OK
+| DirBias-Kall | 0.000249 | 0.000000 | -0.000061 | 26.973400 | 0.478750 | 2.232e+18 |
+  check DirBias-Kall: T_ref=0.000249 z=-0.000061 -> OK
+
+note: Part A verifies T_sep=T_dense at each size (A exact equivalence).
+      Part B reports minimal active-mode count K to reach field error < 1e-2 / 1e-3
+      vs the separable exact field (which is validated against dense up to 16x16).
+      Part C checks nonnegativity and support (sum of 6-direction importance > 0 at
+      every node; losing boundaries contribute 0, right escape contributes 1).
