@@ -1,0 +1,46 @@
+Exp019: robustness of K-mode closed-form adjoint to an approximate/perturbed eigenbasis
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+absorption (true): top/bottom rows 0.20, middle 0.10
+T_ref(source) = 0.024451
+basis diagnostics (kappa_eff = acosh(lam_0/2), field errors vs true T):
+| basis | kappa_eff | K=1 err | K=5 err | K=7 err | I5(src) | I7(src) |
+|---|---|---|---|---|---|---|
+| true | 0.789013 | 1.922e-01 | 1.209e-02 | 2.609e-15 | 0.024453 | 0.024451 |
+| homog(s=0.9) | 0.735045 | 9.805e-02 | 9.720e-02 | 8.348e-02 | 0.030308 | 0.030304 |
+| a+0.05 | 0.927867 | 2.122e-01 | 6.914e-02 | 6.812e-02 | 0.012136 | 0.012135 |
+| a-0.05 | 0.633361 | 1.941e-01 | 9.304e-02 | 9.215e-02 | 0.053395 | 0.053392 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.173122 | 147863.574864 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.359448 | 281834.591056 |
+| DirBias-exact | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.240188 | 1405745862024805632.000000 |
+| DirBias-true-K5 | 0.024448 | 0.000003 | -1.132405 | 13.036920 | 0.214148 | 8838846351.485668 |
+| DirBias-homog-K1 | 0.024493 | 0.000027 | 1.569612 | 13.861520 | 0.221700 | 76144192.148093 |
+| DirBias-homog-K5 | 0.024425 | 0.000032 | -0.805149 | 13.958260 | 0.214606 | 53306944.490472 |
+| DirBias-homog-K7 | 0.024420 | 0.000032 | -0.981227 | 13.967180 | 0.213266 | 55157605.065888 |
+| DirBias-a+0.05-K5 | 0.024402 | 0.000040 | -1.213719 | 11.293460 | 0.179482 | 40867388.728767 |
+| DirBias-a-0.05-K5 | 0.024429 | 0.000039 | -0.580854 | 15.797200 | 0.281672 | 28410738.089277 |
+| DirBias-exp-kMid | 0.024493 | 0.000062 | 0.675144 | 15.360940 | 0.272538 | 11635266.446597 |
+| DirBias-linear | 0.024662 | 0.000215 | 0.981011 | 41.062380 | 0.740864 | 356755.492513 |
+| DirBias-const-3to1 | 0.024268 | 0.000133 | -1.378966 | 13.621360 | 0.200570 | 3329849.799777 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-true-K5: mean=0.024448 T_ref=0.024451 se=0.000003 z=-1.132405 -> OK
+- DirBias-homog-K1: mean=0.024493 T_ref=0.024451 se=0.000027 z=1.569612 -> OK
+- DirBias-homog-K5: mean=0.024425 T_ref=0.024451 se=0.000032 z=-0.805149 -> OK
+- DirBias-homog-K7: mean=0.024420 T_ref=0.024451 se=0.000032 z=-0.981227 -> OK
+- DirBias-a+0.05-K5: mean=0.024402 T_ref=0.024451 se=0.000040 z=-1.213719 -> OK
+- DirBias-a-0.05-K5: mean=0.024429 T_ref=0.024451 se=0.000039 z=-0.580854 -> OK
+- DirBias-exp-kMid: mean=0.024493 T_ref=0.024451 se=0.000062 z=0.675144 -> OK
+- DirBias-linear: mean=0.024662 T_ref=0.024451 se=0.000215 z=0.981011 -> OK
+- DirBias-const-3to1: mean=0.024268 T_ref=0.024451 se=0.000133 z=-1.378966 -> OK
+
+note: MC always runs on the TRUE model; only the importance-field basis is
+      built from an approximate s~(y) (homog: all 0.9; +-: a +-0.05).
+      K-mode field of a wrong basis is the exact solution of the wrong model,
+      so it is an approximation (C as a field) but the estimator is unbiased (B).
+      All DirBias methods apply the 0.25/q likelihood-ratio correction.
