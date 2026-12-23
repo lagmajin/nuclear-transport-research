@@ -1,0 +1,42 @@
+Exp016: separable spectral adjoint and principal transverse-mode closed form (2D layered)
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451
+transverse eigenproblem (8x8): lambda_0 = 2.655515 -> kappa_eff = acosh(lambda_0/2) = 0.789013 (dispersion kMid = 0.654900)
+phi_0(y=1..8): 0.091900 0.215459 0.413240 0.523798 0.523798 0.413240 0.215459 0.091900
+b_0=<phi_0,1> = 2.488795
+separable T_sep vs dense T: max|diff| = 2.609e-15, T_sep(source) = 0.024451
+Imode(source) = 0.025179, Imode(8,4) = 0.592227 (T(8,4) = 0.497057)
+T(x=4,y=1..8): 0.005350 0.011318 0.020080 0.024451 0.024451 0.020080 0.011318 0.005350
+T(x=1..8,y=4): 0.001861 0.004925 0.011150 0.024451 0.052992 0.113630 0.240145 0.497057
+setup dense 64x64 GE = 11.788000 us; separable 8x8 eigensolve + expansion = 11.743000 us (avg of 100)
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.137648 | 185970.285131 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.346280 | 292551.923547 |
+| DirBias-exact | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.190934 | 1768376963285816320.000000 |
+| DirBias-exp-k0.5 | 0.024353 | 0.000092 | -1.061874 | 19.646600 | 0.284746 | 4879596.306033 |
+| DirBias-exp-kMid | 0.024493 | 0.000062 | 0.675144 | 15.360940 | 0.228234 | 13893864.397165 |
+| DirBias-exp-kEff | 0.024525 | 0.000054 | 1.354513 | 13.010380 | 0.191758 | 21237551.256215 |
+| DirBias-exp-mode | 0.024345 | 0.000052 | -2.043510 | 12.928660 | 0.179234 | 24374056.710327 |
+| DirBias-linear | 0.024662 | 0.000215 | 0.981011 | 41.062380 | 0.620654 | 425852.892602 |
+| DirBias-const-3to1 | 0.024268 | 0.000133 | -1.378966 | 13.621360 | 0.168178 | 3971197.031368 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-exp-k0.5: mean=0.024353 T_ref=0.024451 se=0.000092 z=-1.061874 -> OK
+- DirBias-exp-kMid: mean=0.024493 T_ref=0.024451 se=0.000062 z=0.675144 -> OK
+- DirBias-exp-kEff: mean=0.024525 T_ref=0.024451 se=0.000054 z=1.354513 -> OK
+- DirBias-exp-mode: mean=0.024345 T_ref=0.024451 se=0.000052 z=-2.043510 -> OK
+- DirBias-linear: mean=0.024662 T_ref=0.024451 se=0.000215 z=0.981011 -> OK
+- DirBias-const-3to1: mean=0.024268 T_ref=0.024451 se=0.000133 z=-1.378966 -> OK
+
+note: separable solver: M_y phi_k = lam_k phi_k (diag 4/s(y), off -1, Dirichlet y=0,9),
+      lam_k = 2 cosh(kappa_k), T_sep = sum_k phi_k(y) b_k sinh(kappa_k x)/sinh(kappa_k (GX+1)).
+      It is an exact (A) discrete solution; max|T_sep - T_dense| printed above.
+      DirBias-exp-kEff uses flat-y exp(-kappa_eff (GX+1-x)) with kappa_eff = acosh(lam_0/2).
+      DirBias-exp-mode uses the principal mode phi_0(y) b_0 sinh(kappa_eff x)/sinh(9 kappa_eff).
+      All DirBias methods apply 0.25/q likelihood-ratio correction -> unbiased (B).
