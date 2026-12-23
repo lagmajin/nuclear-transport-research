@@ -1,0 +1,580 @@
+﻿Exp044: scaling of the rho(M2)=1 boundary m* for zero-start Jacobi fields
+Model: layered absorbing medium (boundary layers a=0.20, bulk a=0.10), barrier plane x=bx with strength b;
+directions = 2*dim (2D 4 dirs, 3D 6 dirs), source at the center, score on the right face.
+M2[i][j] = sum_{d->j} (s_i/dirs)^2/q_d(i); finite variance iff rho(M2)<1.
+m* = first admissible m >= m_pos with rho(M2(m))<1; support requires m>=m_pos.
+
+=== cross-checks against Exp041/042/043 ===
+  [exact] rho(unclamped)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+  [exact] min positive q=5.305e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+--- 2D L=32 (N=1024, bx=20, b=0.150000, aScale=1.000000) ---
+  T_src=8.089838e-06, Jacobi iters (rel.res 9.463847e-14): 365
+  m_pos=32 (minQ=6.705e-05), m(1e-4)=54, m(1e-6)=91
+  rho(exact field)=8.8901e-01
+  rho(m=49)=1.2053e+00 bounds=[1.2053e+00,1.2053e+00] residual=5.0384e-11 iters=549
+  rho(m=66)=9.7774e-01 bounds=[9.7774e-01,9.7774e-01] residual=3.3828e-10 iters=817
+  ladder: m=32 rho=1.1470e+01
+  ladder: m=36 rho=2.4326e+00
+  ladder: m=40 rho=1.6911e+00
+  ladder: m=44 rho=1.3933e+00
+  ladder: m=49 rho=1.2053e+00
+  ladder: m=54 rho=1.1004e+00
+  ladder: m=60 rho=1.0248e+00
+  ladder: m=66 rho=9.7774e-01
+  bisect: m=63 rho=9.9868e-01
+  bisect: m=61 rho=1.0154e+00
+  bisect: m=62 rho=1.0067e+00
+  m* = 62.84 (bracket [62,63], rho 1.0067e+00 -> 9.9868e-01)
+  minQ(m*)=4.721e-02
+  tail: m=67 rho=9.7170e-01
+  tail: m=71 rho=9.5124e-01
+  CHECK 2D L=32: T_src rel.diff=1.86e-07, rho(exact)=8.89e-01 vs ref 8.89e-01
+  [exact] rho(unclamped)=8.968876e-01 bounds=[8.968876e-01,8.968876e-01] residual=9.973169e-12 iters=15288 zeros=0
+  [exact] min positive q=5.249e-02, below 1e-12: 0 / 16192
+  [exact] rho(q clamped as in the sampler)=8.968876e-01 bounds=[8.968876e-01,8.968876e-01] residual=9.973169e-12 iters=15288 zeros=0
+--- 2D L=64 (N=4096, bx=40, b=0.150000, aScale=1.000000) ---
+  T_src=2.463135e-10, Jacobi iters (rel.res 9.613565e-14): 539
+  m_pos=64 (minQ=8.549e-07), m(1e-4)=56, m(1e-6)=95
+  rho(exact field)=8.9689e-01
+  rho(m=128)=1.0226e+00 bounds=[1.0226e+00,1.0226e+00] residual=1.0555e-10 iters=1712
+  rho(m=176)=9.1705e-01 bounds=[9.1705e-01,9.1705e-01] residual=8.0748e-11 iters=2566
+  rho(m=258)=8.9707e-01 bounds=[8.9695e-01,8.9707e-01] residual=1.3942e-06 iters=4000
+  ladder: m=64 rho=9.3692e+01
+  ladder: m=71 rho=3.0914e+00
+  ladder: m=79 rho=1.9389e+00
+  ladder: m=87 rho=1.5338e+00
+  ladder: m=96 rho=1.3098e+00
+  ladder: m=106 rho=1.1717e+00
+  ladder: m=117 rho=1.0807e+00
+  ladder: m=129 rho=1.0183e+00
+  ladder: m=142 rho=9.7455e-01
+  bisect: m=135 rho=9.9582e-01
+  bisect: m=132 rho=1.0065e+00
+  bisect: m=133 rho=1.0028e+00
+  bisect: m=134 rho=9.9927e-01
+  m* = 133.79 (bracket [133,134], rho 1.0028e+00 -> 9.9927e-01)
+  minQ(m*)=5.088e-02
+  tail: m=142 rho=9.7455e-01
+  tail: m=150 rho=9.5531e-01
+  CHECK 2D L=64: T_src rel.diff=1.98e-06, rho(exact)=8.97e-01 vs ref 8.97e-01
+  [exact] rho(unclamped)=8.694569e-01 bounds=[8.694569e-01,8.694569e-01] residual=5.581969e-11 iters=2452 zeros=0
+  [exact] min positive q=2.542e-02, below 1e-12: 0 / 23296
+  [exact] rho(q clamped as in the sampler)=8.694569e-01 bounds=[8.694569e-01,8.694569e-01] residual=5.581969e-11 iters=2452 zeros=0
+--- 3D L=16 (N=4096, bx=10, b=0.150000, aScale=1.000000) ---
+  T_src=3.623608e-04, Jacobi iters (rel.res 9.661828e-14): 266
+  m_pos=16 (minQ=2.400e-04), m(1e-4)=49, m(1e-6)=79
+  rho(exact field)=8.6946e-01
+  rho(m=49)=8.9236e-01 bounds=[8.9236e-01,8.9236e-01] residual=1.6640e-10 iters=1076
+  rho(m=79)=8.7019e-01 bounds=[8.7019e-01,8.7019e-01] residual=5.9304e-11 iters=2230
+  rho(m=205)=8.6946e-01 bounds=[8.6946e-01,8.6946e-01] residual=5.5817e-11 iters=1995
+  ladder: m=16 rho=6.4792e+00
+  ladder: m=18 rho=2.6227e+00
+  ladder: m=20 rho=1.8469e+00
+  ladder: m=22 rho=1.5110e+00
+  ladder: m=25 rho=1.2592e+00
+  ladder: m=28 rho=1.1260e+00
+  ladder: m=31 rho=1.0456e+00
+  ladder: m=35 rho=9.7972e-01
+  bisect: m=33 rho=1.0084e+00
+  bisect: m=34 rho=9.9313e-01
+  m* = 33.55 (bracket [33,34], rho 1.0084e+00 -> 9.9313e-01)
+  minQ(m*)=2.395e-02
+  tail: m=36 rho=9.6786e-01
+  tail: m=38 rho=9.4800e-01
+  CHECK 3D L=16: T_src rel.diff=8.93e-08, rho(exact)=8.69e-01 vs ref 8.70e-01
+
+=== main scaling runs ===
+[2D]  [exact] rho(unclamped)=8.650746e-01 bounds=[8.650746e-01,8.650746e-01] residual=7.747751e-11 iters=1696 zeros=0
+  [exact] min positive q=5.355e-02, below 1e-12: 0 / 976
+  [exact] rho(q clamped as in the sampler)=8.650746e-01 bounds=[8.650746e-01,8.650746e-01] residual=7.747751e-11 iters=1696 zeros=0
+--- 2D L=16 (N=256, bx=10, b=0.150000, aScale=1.000000) ---
+  T_src=1.347307e-03, Jacobi iters (rel.res 9.445200e-14): 244
+  m_pos=16 (minQ=7.560e-04), m(1e-4)=46, m(1e-6)=75
+  rho(exact field)=8.6507e-01
+  ladder: m=16 rho=4.2735e+00
+  ladder: m=18 rho=1.9424e+00
+  ladder: m=20 rho=1.4565e+00
+  ladder: m=22 rho=1.2432e+00
+  ladder: m=25 rho=1.0839e+00
+  ladder: m=28 rho=1.0015e+00
+  ladder: m=31 rho=9.5335e-01
+  bisect: m=29 rho=9.8269e-01
+  m* = 28.08 (bracket [28,29], rho 1.0015e+00 -> 9.8269e-01)
+  minQ(m*)=4.248e-02
+  tail: m=31 rho=9.5335e-01
+  tail: m=33 rho=9.3193e-01
+  [exact] rho(unclamped)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+  [exact] min positive q=5.305e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+--- 2D L=32 (N=1024, bx=20, b=0.150000, aScale=1.000000) ---
+  T_src=8.089838e-06, Jacobi iters (rel.res 9.463847e-14): 365
+  m_pos=32 (minQ=6.705e-05), m(1e-4)=54, m(1e-6)=91
+  rho(exact field)=8.8901e-01
+  ladder: m=32 rho=1.1470e+01
+  ladder: m=36 rho=2.4326e+00
+  ladder: m=40 rho=1.6911e+00
+  ladder: m=44 rho=1.3933e+00
+  ladder: m=49 rho=1.2053e+00
+  ladder: m=54 rho=1.1004e+00
+  ladder: m=60 rho=1.0248e+00
+  ladder: m=66 rho=9.7774e-01
+  bisect: m=63 rho=9.9868e-01
+  bisect: m=61 rho=1.0154e+00
+  bisect: m=62 rho=1.0067e+00
+  m* = 62.84 (bracket [62,63], rho 1.0067e+00 -> 9.9868e-01)
+  minQ(m*)=4.721e-02
+  tail: m=67 rho=9.7170e-01
+  tail: m=71 rho=9.5124e-01
+  [exact] rho(unclamped)=8.946970e-01 bounds=[8.946970e-01,8.946970e-01] residual=1.597964e-11 iters=9490 zeros=0
+  [exact] min positive q=5.263e-02, below 1e-12: 0 / 9072
+  [exact] rho(q clamped as in the sampler)=8.946970e-01 bounds=[8.946970e-01,8.946970e-01] residual=1.597964e-11 iters=9490 zeros=0
+--- 2D L=48 (N=2304, bx=30, b=0.150000, aScale=1.000000) ---
+  T_src=4.529831e-08, Jacobi iters (rel.res 9.525009e-14): 457
+  m_pos=48 (minQ=7.303e-06), m(1e-4)=55, m(1e-6)=94
+  rho(exact field)=8.9470e-01
+  ladder: m=48 rho=3.2690e+01
+  ladder: m=53 rho=2.9891e+00
+  ladder: m=59 rho=1.8902e+00
+  ladder: m=65 rho=1.5025e+00
+  ladder: m=72 rho=1.2820e+00
+  ladder: m=80 rho=1.1454e+00
+  ladder: m=88 rho=1.0641e+00
+  ladder: m=97 rho=1.0060e+00
+  ladder: m=107 rho=9.6461e-01
+  bisect: m=102 rho=9.8305e-01
+  bisect: m=99 rho=9.9622e-01
+  bisect: m=98 rho=1.0010e+00
+  m* = 98.21 (bracket [98,99], rho 1.0010e+00 -> 9.9622e-01)
+  minQ(m*)=5.010e-02
+  tail: m=105 rho=9.7151e-01
+  tail: m=111 rho=9.5243e-01
+  [exact] rho(unclamped)=8.968876e-01 bounds=[8.968876e-01,8.968876e-01] residual=9.973169e-12 iters=15288 zeros=0
+  [exact] min positive q=5.249e-02, below 1e-12: 0 / 16192
+  [exact] rho(q clamped as in the sampler)=8.968876e-01 bounds=[8.968876e-01,8.968876e-01] residual=9.973169e-12 iters=15288 zeros=0
+--- 2D L=64 (N=4096, bx=40, b=0.150000, aScale=1.000000) ---
+  T_src=2.463135e-10, Jacobi iters (rel.res 9.613565e-14): 539
+  m_pos=64 (minQ=8.549e-07), m(1e-4)=56, m(1e-6)=95
+  rho(exact field)=8.9689e-01
+  ladder: m=64 rho=9.3692e+01
+  ladder: m=71 rho=3.0914e+00
+  ladder: m=79 rho=1.9389e+00
+  ladder: m=87 rho=1.5338e+00
+  ladder: m=96 rho=1.3098e+00
+  ladder: m=106 rho=1.1717e+00
+  ladder: m=117 rho=1.0807e+00
+  ladder: m=129 rho=1.0183e+00
+  ladder: m=142 rho=9.7455e-01
+  bisect: m=135 rho=9.9582e-01
+  bisect: m=132 rho=1.0065e+00
+  bisect: m=133 rho=1.0028e+00
+  bisect: m=134 rho=9.9927e-01
+  m* = 133.79 (bracket [133,134], rho 1.0028e+00 -> 9.9927e-01)
+  minQ(m*)=5.088e-02
+  tail: m=142 rho=9.7455e-01
+  tail: m=150 rho=9.5531e-01
+  [exact] rho(unclamped)=8.985554e-01 bounds=[8.985554e-01,8.985554e-01] residual=4.912593e-12 iters=30569 zeros=0
+  [exact] min positive q=5.254e-02, below 1e-12: 0 / 36576
+  [exact] rho(q clamped as in the sampler)=8.985554e-01 bounds=[8.985554e-01,8.985554e-01] residual=4.912593e-12 iters=30569 zeros=0
+--- 2D L=96 (N=9216, bx=60, b=0.150000, aScale=1.000000) ---
+  T_src=7.051314e-15, Jacobi iters (rel.res 9.966531e-14): 690
+  m_pos=96 (minQ=1.340e-08), m(1e-4)=56, m(1e-6)=95
+  rho(exact field)=8.9856e-01
+  ladder: m=96 rho=7.3919e+02
+  ladder: m=106 rho=3.6272e+00
+  ladder: m=117 rho=2.1126e+00
+  ladder: m=129 rho=1.6214e+00
+  ladder: m=142 rho=1.3688e+00
+  ladder: m=157 rho=1.2096e+00
+  ladder: m=173 rho=1.1091e+00
+  ladder: m=191 rho=1.0383e+00
+  ladder: m=211 rho=9.8768e-01
+  bisect: m=201 rho=1.0102e+00
+  bisect: m=206 rho=9.9837e-01
+  bisect: m=203 rho=1.0053e+00
+  bisect: m=204 rho=1.0030e+00
+  bisect: m=205 rho=1.0006e+00
+  m* = 205.29 (bracket [205,206], rho 1.0006e+00 -> 9.9837e-01)
+  minQ(m*)=5.254e-02
+  tail: m=218 rho=9.7443e-01
+  tail: m=230 rho=9.5558e-01
+  [exact] rho(unclamped)=8.991693e-01 bounds=[8.991693e-01,8.991693e-01] residual=3.580657e-12 iters=50000 zeros=0
+  [exact] min positive q=5.264e-02, below 1e-12: 0 / 65152
+  [exact] rho(q clamped as in the sampler)=8.991693e-01 bounds=[8.991693e-01,8.991693e-01] residual=3.580657e-12 iters=50000 zeros=0
+--- 2D L=128 (N=16384, bx=80, b=0.150000, aScale=1.000000) ---
+  T_src=1.992122e-19, Jacobi iters (rel.res 9.891489e-14): 833
+  m_pos=128 (minQ=2.339e-10), m(1e-4)=56, m(1e-6)=95
+  rho(exact field)=8.9917e-01
+  ladder: m=128 rho=5.5672e+03
+  ladder: m=141 rho=4.1138e+00
+  ladder: m=156 rho=2.1685e+00
+  ladder: m=172 rho=1.6518e+00
+  ladder: m=190 rho=1.3811e+00
+  ladder: m=210 rho=1.2190e+00
+  ladder: m=232 rho=1.1139e+00
+  ladder: m=256 rho=1.0423e+00
+  ladder: m=282 rho=9.9193e-01
+  bisect: m=269 rho=1.0145e+00
+  bisect: m=275 rho=1.0035e+00
+  bisect: m=278 rho=9.9841e-01
+  bisect: m=276 rho=1.0018e+00
+  bisect: m=277 rho=1.0001e+00
+  m* = 277.05 (bracket [277,278], rho 1.0001e+00 -> 9.9841e-01)
+  minQ(m*)=5.264e-02
+  tail: m=294 rho=9.7469e-01
+  tail: m=310 rho=9.5590e-01
+
+[3D]  [exact] rho(unclamped)=8.087411e-01 bounds=[8.087411e-01,8.087411e-01] residual=8.385918e-11 iters=879 zeros=0
+  [exact] min positive q=2.439e-02, below 1e-12: 0 / 2752
+  [exact] rho(q clamped as in the sampler)=8.087411e-01 bounds=[8.087411e-01,8.087411e-01] residual=8.385918e-11 iters=879 zeros=0
+--- 3D L=8 (N=512, bx=5, b=0.150000, aScale=1.000000) ---
+  T_src=7.062077e-03, Jacobi iters (rel.res 9.536512e-14): 157
+  m_pos=8 (minQ=1.209e-03), m(1e-4)=33, m(1e-6)=54
+  rho(exact field)=8.0874e-01
+  ladder: m=8 rho=3.2430e+00
+  ladder: m=9 rho=1.9020e+00
+  ladder: m=10 rho=1.4640e+00
+  ladder: m=11 rho=1.2492e+00
+  ladder: m=13 rho=1.0425e+00
+  ladder: m=15 rho=9.4665e-01
+  bisect: m=14 rho=9.8671e-01
+  m* = 13.76 (bracket [13,14], rho 1.0425e+00 -> 9.8671e-01)
+  minQ(m*)=1.809e-02
+  tail: m=16 rho=9.1697e-01
+  tail: m=18 rho=8.7712e-01
+  [exact] rho(unclamped)=8.528852e-01 bounds=[8.528852e-01,8.528852e-01] residual=9.826164e-11 iters=1241 zeros=0
+  [exact] min positive q=2.440e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=8.528852e-01 bounds=[8.528852e-01,8.528852e-01] residual=9.826164e-11 iters=1241 zeros=0
+--- 3D L=12 (N=1728, bx=8, b=0.150000, aScale=1.000000) ---
+  T_src=1.645720e-03, Jacobi iters (rel.res 9.541662e-14): 219
+  m_pos=12 (minQ=4.894e-04), m(1e-4)=42, m(1e-6)=67
+  rho(exact field)=8.5289e-01
+  ladder: m=12 rho=4.8699e+00
+  ladder: m=14 rho=2.0513e+00
+  ladder: m=16 rho=1.4895e+00
+  ladder: m=18 rho=1.2504e+00
+  ladder: m=20 rho=1.1204e+00
+  ladder: m=22 rho=1.0404e+00
+  ladder: m=25 rho=9.6791e-01
+  bisect: m=23 rho=1.0115e+00
+  bisect: m=24 rho=9.8770e-01
+  m* = 23.48 (bracket [23,24], rho 1.0115e+00 -> 9.8770e-01)
+  minQ(m*)=2.198e-02
+  tail: m=26 rho=9.5132e-01
+  tail: m=28 rho=9.2549e-01
+  [exact] rho(unclamped)=8.694569e-01 bounds=[8.694569e-01,8.694569e-01] residual=5.581969e-11 iters=2452 zeros=0
+  [exact] min positive q=2.542e-02, below 1e-12: 0 / 23296
+  [exact] rho(q clamped as in the sampler)=8.694569e-01 bounds=[8.694569e-01,8.694569e-01] residual=5.581969e-11 iters=2452 zeros=0
+--- 3D L=16 (N=4096, bx=10, b=0.150000, aScale=1.000000) ---
+  T_src=3.623608e-04, Jacobi iters (rel.res 9.661828e-14): 266
+  m_pos=16 (minQ=2.400e-04), m(1e-4)=49, m(1e-6)=79
+  rho(exact field)=8.6946e-01
+  ladder: m=16 rho=6.4792e+00
+  ladder: m=18 rho=2.6227e+00
+  ladder: m=20 rho=1.8469e+00
+  ladder: m=22 rho=1.5110e+00
+  ladder: m=25 rho=1.2592e+00
+  ladder: m=28 rho=1.1260e+00
+  ladder: m=31 rho=1.0456e+00
+  ladder: m=35 rho=9.7972e-01
+  bisect: m=33 rho=1.0084e+00
+  bisect: m=34 rho=9.9313e-01
+  m* = 33.55 (bracket [33,34], rho 1.0084e+00 -> 9.9313e-01)
+  minQ(m*)=2.395e-02
+  tail: m=36 rho=9.6786e-01
+  tail: m=38 rho=9.4800e-01
+  [exact] rho(unclamped)=8.796536e-01 bounds=[8.796536e-01,8.796536e-01] residual=5.552840e-11 iters=2822 zeros=0
+  [exact] min positive q=2.534e-02, below 1e-12: 0 / 46000
+  [exact] rho(q clamped as in the sampler)=8.796536e-01 bounds=[8.796536e-01,8.796536e-01] residual=5.552840e-11 iters=2822 zeros=0
+--- 3D L=20 (N=8000, bx=13, b=0.150000, aScale=1.000000) ---
+  T_src=7.765682e-05, Jacobi iters (rel.res 9.903526e-14): 306
+  m_pos=20 (minQ=1.272e-04), m(1e-4)=52, m(1e-6)=85
+  rho(exact field)=8.7965e-01
+  ladder: m=20 rho=8.2682e+00
+  ladder: m=22 rho=3.1864e+00
+  ladder: m=25 rho=1.9495e+00
+  ladder: m=28 rho=1.5276e+00
+  ladder: m=31 rho=1.3158e+00
+  ladder: m=35 rho=1.1587e+00
+  ladder: m=39 rho=1.0671e+00
+  ladder: m=43 rho=1.0087e+00
+  ladder: m=48 rho=9.6169e-01
+  bisect: m=45 rho=9.8726e-01
+  bisect: m=44 rho=9.9749e-01
+  m* = 43.78 (bracket [43,44], rho 1.0087e+00 -> 9.9749e-01)
+  minQ(m*)=2.510e-02
+  tail: m=46 rho=9.7794e-01
+  tail: m=48 rho=9.6169e-01
+  [exact] rho(unclamped)=8.848273e-01 bounds=[8.848273e-01,8.848273e-01] residual=3.619673e-11 iters=4454 zeros=0
+  [exact] min positive q=2.583e-02, below 1e-12: 0 / 80064
+  [exact] rho(q clamped as in the sampler)=8.848273e-01 bounds=[8.848273e-01,8.848273e-01] residual=3.619673e-11 iters=4454 zeros=0
+--- 3D L=24 (N=13824, bx=15, b=0.150000, aScale=1.000000) ---
+  T_src=1.639930e-05, Jacobi iters (rel.res 9.894777e-14): 341
+  m_pos=24 (minQ=7.022e-05), m(1e-4)=54, m(1e-6)=89
+  rho(exact field)=8.8483e-01
+  ladder: m=24 rho=1.0992e+01
+  ladder: m=27 rho=3.0024e+00
+  ladder: m=30 rho=2.0262e+00
+  ladder: m=33 rho=1.6263e+00
+  ladder: m=37 rho=1.3574e+00
+  ladder: m=41 rho=1.2089e+00
+  ladder: m=46 rho=1.0983e+00
+  ladder: m=51 rho=1.0299e+00
+  ladder: m=57 rho=9.7756e-01
+  bisect: m=54 rho=1.0007e+00
+  bisect: m=55 rho=9.9241e-01
+  m* = 54.09 (bracket [54,55], rho 1.0007e+00 -> 9.9241e-01)
+  minQ(m*)=2.574e-02
+  tail: m=58 rho=9.7091e-01
+  tail: m=61 rho=9.5362e-01
+
+=== barrier / absorption variations ===
+  [exact] rho(unclamped)=8.900776e-01 bounds=[8.900776e-01,8.900776e-01] residual=2.140903e-11 iters=5541 zeros=0
+  [exact] min positive q=6.138e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=8.900776e-01 bounds=[8.900776e-01,8.900776e-01] residual=2.140903e-11 iters=5541 zeros=0
+--- 2D L=32 b=0.050 (N=1024, bx=20, b=0.050000, aScale=1.000000) ---
+  T_src=1.107253e-05, Jacobi iters (rel.res 9.960087e-14): 369
+  m_pos=32 (minQ=6.775e-05), m(1e-4)=54, m(1e-6)=91
+  rho(exact field)=8.9008e-01
+  ladder: m=32 rho=1.1425e+01
+  ladder: m=36 rho=2.4404e+00
+  ladder: m=40 rho=1.6964e+00
+  ladder: m=44 rho=1.3975e+00
+  ladder: m=49 rho=1.2088e+00
+  ladder: m=54 rho=1.1034e+00
+  ladder: m=60 rho=1.0274e+00
+  ladder: m=66 rho=9.7999e-01
+  bisect: m=63 rho=1.0011e+00
+  bisect: m=64 rho=9.9355e-01
+  m* = 63.14 (bracket [63,64], rho 1.0011e+00 -> 9.9355e-01)
+  minQ(m*)=4.812e-02
+  tail: m=68 rho=9.6819e-01
+  tail: m=72 rho=9.4886e-01
+  [exact] rho(unclamped)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+  [exact] min positive q=5.305e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=8.890134e-01 bounds=[8.890134e-01,8.890134e-01] residual=2.917845e-11 iters=4958 zeros=0
+--- 2D L=32 (N=1024, bx=20, b=0.150000, aScale=1.000000) ---
+  T_src=8.089838e-06, Jacobi iters (rel.res 9.463847e-14): 365
+  m_pos=32 (minQ=6.705e-05), m(1e-4)=54, m(1e-6)=91
+  rho(exact field)=8.8901e-01
+  ladder: m=32 rho=1.1470e+01
+  ladder: m=36 rho=2.4326e+00
+  ladder: m=40 rho=1.6911e+00
+  ladder: m=44 rho=1.3933e+00
+  ladder: m=49 rho=1.2053e+00
+  ladder: m=54 rho=1.1004e+00
+  ladder: m=60 rho=1.0248e+00
+  ladder: m=66 rho=9.7774e-01
+  bisect: m=63 rho=9.9868e-01
+  bisect: m=61 rho=1.0154e+00
+  bisect: m=62 rho=1.0067e+00
+  m* = 62.84 (bracket [62,63], rho 1.0067e+00 -> 9.9868e-01)
+  minQ(m*)=4.721e-02
+  tail: m=67 rho=9.7170e-01
+  tail: m=71 rho=9.5124e-01
+  [exact] rho(unclamped)=8.886222e-01 bounds=[8.886222e-01,8.886222e-01] residual=3.361416e-11 iters=4507 zeros=0
+  [exact] min positive q=3.552e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=8.886222e-01 bounds=[8.886222e-01,8.886222e-01] residual=3.361416e-11 iters=4507 zeros=0
+--- 2D L=32 b=0.300 (N=1024, bx=20, b=0.300000, aScale=1.000000) ---
+  T_src=5.143955e-06, Jacobi iters (rel.res 9.239329e-14): 362
+  m_pos=32 (minQ=6.531e-05), m(1e-4)=54, m(1e-6)=91
+  rho(exact field)=8.8862e-01
+  ladder: m=32 rho=1.1591e+01
+  ladder: m=36 rho=2.4213e+00
+  ladder: m=40 rho=1.6837e+00
+  ladder: m=44 rho=1.3876e+00
+  ladder: m=49 rho=1.2008e+00
+  ladder: m=54 rho=1.0966e+00
+  ladder: m=60 rho=1.0217e+00
+  ladder: m=66 rho=9.7513e-01
+  bisect: m=63 rho=9.9582e-01
+  bisect: m=61 rho=1.0124e+00
+  bisect: m=62 rho=1.0038e+00
+  m* = 62.47 (bracket [62,63], rho 1.0038e+00 -> 9.9582e-01)
+  minQ(m*)=3.544e-02
+  tail: m=67 rho=9.6915e-01
+  tail: m=71 rho=9.4899e-01
+  [exact] rho(unclamped)=9.393039e-01 bounds=[9.393039e-01,9.393039e-01] residual=5.813803e-11 iters=4983 zeros=0
+  [exact] min positive q=8.037e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=9.393039e-01 bounds=[9.393039e-01,9.393039e-01] residual=5.813803e-11 iters=4983 zeros=0
+--- 2D L=32 aScale=0.50 (N=1024, bx=20, b=0.150000, aScale=0.500000) ---
+  T_src=2.040793e-04, Jacobi iters (rel.res 9.892291e-14): 593
+  m_pos=32 (minQ=2.342e-04), m(1e-4)=105, m(1e-6)=171
+  rho(exact field)=9.3930e-01
+  ladder: m=32 rho=9.1839e+00
+  ladder: m=36 rho=2.7063e+00
+  ladder: m=40 rho=1.8805e+00
+  ladder: m=44 rho=1.5479e+00
+  ladder: m=49 rho=1.3373e+00
+  ladder: m=54 rho=1.2190e+00
+  ladder: m=60 rho=1.1329e+00
+  ladder: m=66 rho=1.0782e+00
+  ladder: m=73 rho=1.0363e+00
+  ladder: m=81 rho=1.0050e+00
+  ladder: m=90 rho=9.8212e-01
+  bisect: m=85 rho=9.9358e-01
+  bisect: m=83 rho=9.9900e-01
+  bisect: m=82 rho=1.0019e+00
+  m* = 82.66 (bracket [82,83], rho 1.0019e+00 -> 9.9900e-01)
+  minQ(m*)=7.458e-02
+  tail: m=87 rho=9.8866e-01
+  tail: m=91 rho=9.8014e-01
+  [exact] rho(unclamped)=7.895272e-01 bounds=[7.895272e-01,7.895272e-01] residual=1.493609e-11 iters=4888 zeros=0
+  [exact] min positive q=2.222e-02, below 1e-12: 0 / 4000
+  [exact] rho(q clamped as in the sampler)=7.895272e-01 bounds=[7.895272e-01,7.895272e-01] residual=1.493609e-11 iters=4888 zeros=0
+--- 2D L=32 aScale=2.00 (N=1024, bx=20, b=0.150000, aScale=2.000000) ---
+  T_src=4.933064e-08, Jacobi iters (rel.res 8.724566e-14): 220
+  m_pos=32 (minQ=6.473e-07), m(1e-4)=26, m(1e-6)=44
+  rho(exact field)=7.8953e-01
+  ladder: m=32 rho=6.4807e+01
+  ladder: m=36 rho=1.9371e+00
+  ladder: m=40 rho=1.3497e+00
+  ladder: m=44 rho=1.1156e+00
+  ladder: m=49 rho=9.7008e-01
+  bisect: m=46 rho=1.0453e+00
+  bisect: m=47 rho=1.0169e+00
+  bisect: m=48 rho=9.9203e-01
+  m* = 47.68 (bracket [47,48], rho 1.0169e+00 -> 9.9203e-01)
+  minQ(m*)=1.535e-02
+  tail: m=52 rho=9.1779e-01
+  tail: m=56 rho=8.7012e-01
+  [exact] rho(unclamped)=8.576196e-01 bounds=[8.576196e-01,8.576196e-01] residual=7.258689e-11 iters=1347 zeros=0
+  [exact] min positive q=2.927e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=8.576196e-01 bounds=[8.576196e-01,8.576196e-01] residual=7.258689e-11 iters=1347 zeros=0
+--- 3D L=12 b=0.050 (N=1728, bx=8, b=0.050000, aScale=1.000000) ---
+  T_src=2.301439e-03, Jacobi iters (rel.res 9.768846e-14): 226
+  m_pos=12 (minQ=4.842e-04), m(1e-4)=44, m(1e-6)=72
+  rho(exact field)=8.5762e-01
+  ladder: m=12 rho=4.9093e+00
+  ladder: m=14 rho=2.0678e+00
+  ladder: m=16 rho=1.5010e+00
+  ladder: m=18 rho=1.2595e+00
+  ladder: m=20 rho=1.1280e+00
+  ladder: m=22 rho=1.0471e+00
+  ladder: m=25 rho=9.7341e-01
+  bisect: m=23 rho=1.0177e+00
+  bisect: m=24 rho=9.9355e-01
+  m* = 23.73 (bracket [23,24], rho 1.0177e+00 -> 9.9355e-01)
+  minQ(m*)=2.162e-02
+  tail: m=26 rho=9.5651e-01
+  tail: m=28 rho=9.3014e-01
+  [exact] rho(unclamped)=8.528852e-01 bounds=[8.528852e-01,8.528852e-01] residual=9.826164e-11 iters=1241 zeros=0
+  [exact] min positive q=2.440e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=8.528852e-01 bounds=[8.528852e-01,8.528852e-01] residual=9.826164e-11 iters=1241 zeros=0
+--- 3D L=12 (N=1728, bx=8, b=0.150000, aScale=1.000000) ---
+  T_src=1.645720e-03, Jacobi iters (rel.res 9.541662e-14): 219
+  m_pos=12 (minQ=4.894e-04), m(1e-4)=42, m(1e-6)=67
+  rho(exact field)=8.5289e-01
+  ladder: m=12 rho=4.8699e+00
+  ladder: m=14 rho=2.0513e+00
+  ladder: m=16 rho=1.4895e+00
+  ladder: m=18 rho=1.2504e+00
+  ladder: m=20 rho=1.1204e+00
+  ladder: m=22 rho=1.0404e+00
+  ladder: m=25 rho=9.6791e-01
+  bisect: m=23 rho=1.0115e+00
+  bisect: m=24 rho=9.8770e-01
+  m* = 23.48 (bracket [23,24], rho 1.0115e+00 -> 9.8770e-01)
+  minQ(m*)=2.198e-02
+  tail: m=26 rho=9.5132e-01
+  tail: m=28 rho=9.2549e-01
+  [exact] rho(unclamped)=8.505221e-01 bounds=[8.505221e-01,8.505221e-01] residual=1.199060e-10 iters=1093 zeros=0
+  [exact] min positive q=1.606e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=8.505221e-01 bounds=[8.505221e-01,8.505221e-01] residual=1.199060e-10 iters=1093 zeros=0
+--- 3D L=12 b=0.300 (N=1728, bx=8, b=0.300000, aScale=1.000000) ---
+  T_src=1.023978e-03, Jacobi iters (rel.res 8.915091e-14): 215
+  m_pos=12 (minQ=4.947e-04), m(1e-4)=41, m(1e-6)=64
+  rho(exact field)=8.5052e-01
+  ladder: m=12 rho=4.8120e+00
+  ladder: m=14 rho=2.0275e+00
+  ladder: m=16 rho=1.4737e+00
+  ladder: m=18 rho=1.2383e+00
+  ladder: m=20 rho=1.1106e+00
+  ladder: m=22 rho=1.0323e+00
+  ladder: m=25 rho=9.6149e-01
+  bisect: m=23 rho=1.0040e+00
+  bisect: m=24 rho=9.8076e-01
+  m* = 23.17 (bracket [23,24], rho 1.0040e+00 -> 9.8076e-01)
+  minQ(m*)=1.588e-02
+  tail: m=26 rho=9.4538e-01
+  tail: m=28 rho=9.2037e-01
+  [exact] rho(unclamped)=9.047371e-01 bounds=[9.047371e-01,9.047371e-01] residual=1.214015e-10 iters=1247 zeros=0
+  [exact] min positive q=3.711e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=9.047371e-01 bounds=[9.047371e-01,9.047371e-01] residual=1.214015e-10 iters=1247 zeros=0
+--- 3D L=12 aScale=0.50 (N=1728, bx=8, b=0.150000, aScale=0.500000) ---
+  T_src=7.078147e-03, Jacobi iters (rel.res 9.482102e-14): 324
+  m_pos=12 (minQ=6.349e-04), m(1e-4)=65, m(1e-6)=111
+  rho(exact field)=9.0474e-01
+  ladder: m=12 rho=5.4309e+00
+  ladder: m=14 rho=2.2937e+00
+  ladder: m=16 rho=1.6626e+00
+  ladder: m=18 rho=1.3926e+00
+  ladder: m=20 rho=1.2447e+00
+  ladder: m=22 rho=1.1530e+00
+  ladder: m=25 rho=1.0683e+00
+  ladder: m=28 rho=1.0171e+00
+  ladder: m=31 rho=9.8402e-01
+  bisect: m=29 rho=1.0045e+00
+  bisect: m=30 rho=9.9356e-01
+  m* = 29.41 (bracket [29,30], rho 1.0045e+00 -> 9.9356e-01)
+  minQ(m*)=3.565e-02
+  tail: m=32 rho=9.7564e-01
+  tail: m=34 rho=9.6176e-01
+  [exact] rho(unclamped)=7.538078e-01 bounds=[7.538078e-01,7.538078e-01] residual=5.044891e-11 iters=1220 zeros=0
+  [exact] min positive q=1.012e-02, below 1e-12: 0 / 9648
+  [exact] rho(q clamped as in the sampler)=7.538078e-01 bounds=[7.538078e-01,7.538078e-01] residual=5.044891e-11 iters=1220 zeros=0
+--- 3D L=12 aScale=2.00 (N=1728, bx=8, b=0.150000, aScale=2.000000) ---
+  T_src=1.559337e-04, Jacobi iters (rel.res 8.413218e-14): 138
+  m_pos=12 (minQ=1.600e-04), m(1e-4)=24, m(1e-6)=38
+  rho(exact field)=7.5381e-01
+  ladder: m=12 rho=4.5450e+00
+  ladder: m=14 rho=1.6300e+00
+  ladder: m=16 rho=1.1893e+00
+  ladder: m=18 rho=1.0049e+00
+  ladder: m=20 rho=9.0714e-01
+  bisect: m=19 rho=9.4918e-01
+  m* = 18.09 (bracket [18,19], rho 1.0049e+00 -> 9.4918e-01)
+  minQ(m*)=8.725e-03
+  tail: m=21 rho=8.7476e-01
+  tail: m=23 rho=8.2956e-01
+
+=== summary table (main runs) ===
+| dim | L | N | m_pos | m(1e-4) | m(1e-6) | m* | m*/m_pos | m*/m(1e-6) | rho(exact) |
+|---|---|---|---|---|---|---|---|---|---|
+| 2D | 16 | 256 | 16 | 46 | 75 | 28.08 | 1.75 | 0.37 | 8.6507e-01 |
+| 2D | 32 | 1024 | 32 | 54 | 91 | 62.84 | 1.96 | 0.69 | 8.8901e-01 |
+| 2D | 48 | 2304 | 48 | 55 | 94 | 98.21 | 2.05 | 1.04 | 8.9470e-01 |
+| 2D | 64 | 4096 | 64 | 56 | 95 | 133.79 | 2.09 | 1.41 | 8.9689e-01 |
+| 2D | 96 | 9216 | 96 | 56 | 95 | 205.29 | 2.14 | 2.16 | 8.9856e-01 |
+| 2D | 128 | 16384 | 128 | 56 | 95 | 277.05 | 2.16 | 2.92 | 8.9917e-01 |
+| 3D | 8 | 512 | 8 | 33 | 54 | 13.76 | 1.72 | 0.25 | 8.0874e-01 |
+| 3D | 12 | 1728 | 12 | 42 | 67 | 23.48 | 1.96 | 0.35 | 8.5289e-01 |
+| 3D | 16 | 4096 | 16 | 49 | 79 | 33.55 | 2.10 | 0.42 | 8.6946e-01 |
+| 3D | 20 | 8000 | 20 | 52 | 85 | 43.78 | 2.19 | 0.52 | 8.7965e-01 |
+| 3D | 24 | 13824 | 24 | 54 | 89 | 54.09 | 2.25 | 0.61 | 8.8483e-01 |
+
+=== scaling fits m* = C * L^alpha ===
+2D: alpha=1.099 C=1.368 R^2=0.999 (alpha_N = 0.549 vs N=L^2)
+3D: alpha=1.246 C=1.045 R^2=0.999 (alpha_N = 0.415 vs N=L^3)
+
+=== variation summary (base L: 2D 32, 3D 12) ===
+| dim | case | m_pos | m(1e-6) | m* | rho(exact) |
+|---|---|---|---|---|---|
+| 2D | 2D L=32 b=0.050 | 32 | 91 | 63.14 | 8.9008e-01 |
+| 2D | 2D L=32 | 32 | 91 | 62.84 | 8.8901e-01 |
+| 2D | 2D L=32 b=0.300 | 32 | 91 | 62.47 | 8.8862e-01 |
+| 2D | 2D L=32 aScale=0.50 | 32 | 171 | 82.66 | 9.3930e-01 |
+| 2D | 2D L=32 aScale=2.00 | 32 | 44 | 47.68 | 7.8953e-01 |
+| 3D | 3D L=12 b=0.050 | 12 | 72 | 23.73 | 8.5762e-01 |
+| 3D | 3D L=12 | 12 | 67 | 23.48 | 8.5289e-01 |
+| 3D | 3D L=12 b=0.300 | 12 | 64 | 23.17 | 8.5052e-01 |
+| 3D | 3D L=12 aScale=0.50 | 12 | 111 | 29.41 | 9.0474e-01 |
+| 3D | 3D L=12 aScale=2.00 | 12 | 38 | 18.09 | 7.5381e-01 |
+
+=== notes ===
+- rho is the dominant eigenvalue of M2 by damped power iteration (residual checked per run).
+- m* is interpolated in log10(rho) inside the final bracket; the bracket itself is reported per run.
+- m(1e-4)/m(1e-6) use max|f-T| (same error measure as Exp036/037); T is converged
+  to a 1e-13 relative residual (absolute residual leaves the deep absorbing
+  layers relatively inaccurate and distorts q there).
+- support minQ is the same measure as Exp042/043 (unclamped q, required transitions only).
