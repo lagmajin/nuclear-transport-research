@@ -167,6 +167,10 @@
 
 - **結果（3 格子 8×8/16×16/32×32, H=50k MC は 16×16, `experiments/031-optimized-multigrid-scaling/`）**: 事前確保 + スパース 5 点 Galerkin + ν=1/ω=0.7 で MG を最適化。**V-cycle 比が 11.6–13.0 → 5.9–6.8 Jacobi-step に短縮（~2 倍改善）**。反復数は依然 MG 有利 (32×32 err<1e-6: Jacobi 66 vs MG 9)。**実時間: 8×8 は Jacobi 1.6× 速い (0.59–0.64)、16×16 ほぼ同等 (0.84–0.98)、32×32 はタイト許容 (1e-4/1e-6) で MG ~1.07–1.10× 速い**（実行間変動あり）。MG setup 14/93/1508us は単一フィールドでは未償却。**32×32 で MG(1e-4) 場が 384 ノード負値 → support FAIL**（Exp030 の正値修復が必要）。16×16 MC 全 |z|≤1.0、MG(1e-4) FOM 1.127e10 (yavg の ~657 倍)、exact=inf。Exp032 候補: (A) 正値保持 MG (floor/damping/kpos 統合) 、(B) MG 階層の再利用で setup 償却を実測、(C) 64×64/3D scaling・ω/ν tuning・双一次 prolongation・W-cycle。
 
+## Exp032 — 正値保持マルチグリッド残差補正（32×32）と setup 償却【完了 2026-12-23】
+
+- **結果（16×16/32×32, 32×32 で H=50k MC, `experiments/032-positivity-mg-amortization/`）**: **32×32 の MG 補正は c=2..8 の有用域全域で負値ノードあり** (c=4: np384, min -4.15e-7, support FAIL)。**一方 Jacobi(1e-4) は min 2.5e-13/np0 で正値**（MG 粗補正のみがオーバーシュート）。正値修復: naive clamp0 は z=-4.74 の有意バイアス（CHECK FAILED）。固定 floor 0.1%/1% は不偏 (z0.82/0.96) だが ~12 桁のダイナミックレンジで FOM 崩壊 (5.98e3/6.22e2 vs yavg 7.62e6)。damped は α=0.00305 で利得なし (FOM 6.13e6≈yavg)。cpos(c=1) は err1.50e-3 と改善するも FOM 3.37e5 で yavg より悪い。**Jacobi(1e-4) が最良の正値実用場 (FOM 5.016e8, z=1.31, yavg の 66 倍)**、exact=inf。setup 償却: 32×32 の crossover K は V-cycle 比 7.26 で 1e-4: 319 / 1e-6: 466、比 5.93 の別実行で 58/29（タイミング変動大）。16×16 は比 6.10 で -1。総合: 32×32 非分離では正値・高精度なら Jacobi が MG より実用的。MG 逆転には V-cycle 比低減・非負 MG・多数フィールド再利用が必要。Exp033 候補: (A) 32×32 で Jacobi m=30→66→128 の非負性/FOM、(B) 非負制約付き MG (monotone V-cycle / 非負 prolongation / log 補正)、(C) 双一次 prolongation/W-cycle で比≲5、(D) 64×64・3D 非分離 scaling。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

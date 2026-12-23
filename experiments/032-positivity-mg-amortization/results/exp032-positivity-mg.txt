@@ -1,0 +1,66 @@
+Exp032: positivity-preserving MG residual correction (32x32) and setup amortization
+omega=0.7 nu=1 H=50000 baseSeed=20261223
+2D layered + barrier column (x=5/8*gx, b=0.15), source center
+
+=== grid 16x16 (N=256, T_ref=0.001347) ===
+timing: MG setup=99.320000 us, Jacobi step=0.985600 us, V-cycle=6.011500 us (6.099330 step units)
+MG per-cycle (c, err, min, nonpos): [1 3.33e-03 2.95e-05 np0] [2 1.18e-03 -7.91e-06 np20] [3 4.38e-04 -2.28e-06 np18] [4 1.66e-04 -2.07e-07 np6] [5 6.35e-05 1.33e-07 np0] [6 2.45e-05 2.00e-07 np0] [7 9.47e-06 2.11e-07 np0] [8 3.68e-06 2.12e-07 np0]  (cpos=5)
+field diagnostics:
+| field | max|I-T| | minRaw | nonpos | minEff | support |
+|---|---|---|---|---|---|
+| yavg(I0) | 1.602e-02 | 2.051e-07 | 0 | 2.051e-07 | OK |
+| MG(1e-4) | 6.349e-05 | 1.334e-07 | 0 | 1.334e-07 | OK |
+| Jacobi(1e-4) | 9.247e-05 | 2.145e-07 | 0 | 2.145e-07 | OK |
+| MG-floor0.1% | 5.163e-04 | 5.165e-04 | 0 | 5.165e-04 | OK |
+| MG-floor1% | 5.164e-03 | 5.165e-03 | 0 | 5.165e-03 | OK |
+| MG-floor5% | 2.582e-02 | 2.582e-02 | 0 | 2.582e-02 | OK |
+| MG-damped(alpha=1.000000) | 6.349e-05 | 1.334e-07 | 0 | 1.334e-07 | OK |
+| MG-cpos(c=5) | 6.349e-05 | 1.334e-07 | 0 | 1.334e-07 | OK |
+amortization (setup + K * correction time; crossover K where MG total < Jacobi total):
+| target | Jacobi m | Jacobi us/field | MG c | MG us/field | MG total K=1 | crossover K |
+|---|---|---|---|---|---|---|
+| 1.0e-03 | 15 | 14.784000 | 3 | 18.034500 | 117.354500 | -1.000000 |
+| 1.0e-04 | 29 | 28.582400 | 5 | 30.057500 | 129.377500 | -1.000000 |
+| 1.0e-06 | 57 | 56.179200 | 10 | 60.115000 | 159.435000 | -1.000000 |
+
+=== grid 32x32 (N=1024, T_ref=0.000008) ===
+timing: MG setup=1267.600000 us, Jacobi step=4.146200 us, V-cycle=30.103000 us (7.260383 step units)
+MG per-cycle (c, err, min, nonpos): [1 1.50e-03 1.90e-06 np0] [2 4.99e-04 -4.07e-06 np360] [3 1.81e-04 -1.43e-06 np492] [4 6.73e-05 -4.15e-07 np384] [5 2.53e-05 -8.19e-08 np106] [6 9.59e-06 -2.82e-10 np2] [7 3.66e-06 -8.71e-11 np10] [8 1.40e-06 -9.77e-11 np36]  (cpos=1)
+field diagnostics:
+| field | max|I-T| | minRaw | nonpos | minEff | support |
+|---|---|---|---|---|---|
+| yavg(I0) | 8.641e-03 | 2.107e-13 | 0 | 2.107e-13 | OK |
+| MG(1e-4) | 6.729e-05 | -4.148e-07 | 384 | 0.000e+00 | FAIL |
+| Jacobi(1e-4) | 9.066e-05 | 2.500e-13 | 0 | 2.500e-13 | OK |
+| MG-floor0.1% | 5.194e-04 | 5.194e-04 | 0 | 5.194e-04 | OK |
+| MG-floor1% | 5.194e-03 | 5.194e-03 | 0 | 5.194e-03 | OK |
+| MG-floor5% | 2.597e-02 | 2.597e-02 | 0 | 2.597e-02 | OK |
+| MG-damped(alpha=0.003050) | 8.615e-03 | 1.054e-13 | 0 | 1.054e-13 | OK |
+| MG-cpos(c=1) | 1.497e-03 | 1.902e-06 | 0 | 1.902e-06 | OK |
+amortization (setup + K * correction time; crossover K where MG total < Jacobi total):
+| target | Jacobi m | Jacobi us/field | MG c | MG us/field | MG total K=1 | crossover K |
+|---|---|---|---|---|---|---|
+| 1.0e-03 | 13 | 53.900600 | 2 | 60.206000 | 1327.806000 | -1.000000 |
+| 1.0e-04 | 30 | 124.386000 | 4 | 120.412000 | 1388.012000 | 318.973327 |
+| 1.0e-06 | 66 | 273.649200 | 9 | 270.927000 | 1538.527000 | 465.652781 |
+
+--- MC validation at 32x32 (source 16,16), H=50000 ---
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| ImplicitCapture | 0.000009 | 0.000001 | 0.873136 | 322.210600 | 4.898020 | 2.285e+02 |
+| DirBias-yavg | 0.000008 | 0.000000 | -1.478341 | 51.298620 | 1.284312 | 7.620e+06 |
+| DirBias-MG-naive | 0.000008 | 0.000000 | -4.743483 | 50.297620 | 1.208454 | 9.831e+06 | CHECK FAILED
+| DirBias-MG-floor0.1% | 0.000008 | 0.000000 | 0.823068 | 551.088740 | 13.515342 | 5.981e+03 |
+| DirBias-MG-floor1% | 0.000008 | 0.000000 | 0.964211 | 867.904960 | 32.331878 | 6.219e+02 |
+| DirBias-MG-damped | 0.000008 | 0.000000 | 0.043934 | 51.371600 | 1.615292 | 6.128e+06 |
+| DirBias-MG-cpos | 0.000008 | 0.000000 | 0.153427 | 76.068160 | 2.430948 | 3.366e+05 |
+| DirBias-Jacobi(1e-4) | 0.000008 | 0.000000 | 1.307534 | 50.700600 | 2.615220 | 5.016e+08 |
+| DirBias-exact | 0.000008 | 0.000000 | inf | 50.821600 | 3.292486 | inf |
+
+checks (MC |z|<=3): FAILED: DirBias-MG-naive
+
+note: naive MG field at 32x32 has negative nodes -> clamp0 violates support -> expected bias.
+      floor f multiplies max(MG field); damped uses I0+alpha*(MG-I0) with positivity line search;
+      cpos = largest MG cycle count c <= cNeed(1e-4) with strictly positive field
+      (falls back to 0=I0 if none).
+      crossover K = setup / (Jacobi us/field - MG us/field) when J>MG else -1.
