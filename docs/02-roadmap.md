@@ -191,6 +191,10 @@
 
 - **結果（3D 16×16×16 N=4096、6 方向、S=5×20k=100k、`experiments/038-zero-start-3d/`）**: T_ref=3.623608e-04, Jacobi step=13.471µs, dense setup=1622630.7µs (~1.62s)。零初期化 f^m≥0、**m_pos=16** (min 8.107e-15; m=15 support FAIL)。thresholds m(1e-4)=49, m(1e-6)=79, m(1e-10)=140, m(1e-14)=205。setup dense/zero: 1e-4 2458×, 1e-6 1525×, 1e-10 860×, 1e-14 588×。**MC 全手法 |z|≤3 (ALL OK)**: IC z-0.931 FOM5.02e3 (3D では 100k で収束、coll 96.5); zero(m49) FOM7.17e8; zero(m79) 1.13e12; zero(m140) 1.45e19; zero(m205) 8.02e26; exact inf。T: rel1e-2 zero(m49) 674.4µs 最良; rel1e-3/1e-4 zero(m79) 1065/1154µs 最良 (H_needed=111) → dense exact 1.623e6µs より **1406× 高速**（zero(m140) 1887µs でも 860×）。2D 64×64 の 175× から 3D で優位拡大。総合: 高次元・大規模ほど反復零初期化 Jacobi が dense 直接解法より有利。Exp039 候補: Issue #2 の残差ベース分散予測指標の初版検証（次フェーズ予定）。
 
+## Exp039 — 随伴残差から分散悪化を予測できるか（GitHub Issue #2 の初版検証）【完了 2026-12-23】
+
+- **結果（32×32, 3 バリア配置 × 9 場, S=5×10k=50k/場, `experiments/039-residual-variance-predictor/`）**: m1=max|r|/T_ref, m2=max|r_i|/max(|f_i|,δ=1e-9), m3=Σv_i|r_i|/(v.b), m3s=|Σv_i r_i|/(v.b) (v は L^T v=e_src; v.b=T_ref を diff≤3.4e-21 で確認)。全 27 場 support OK、**MC pooled |z|≤3 ALL OK**。**順位予測**: 配置内 m1/m3/m3s Spearman 1.000 (A/B/C)、m2 0.976/1.000/0.976; pooled n=24: **m3/m3s 0.999, m1 0.982, m2 0.962**。**大きさ(log)予測**: Pearson(log10) m2 0.982–0.985 最良、m1 0.973–0.980、m3 0.930–0.935。m3 と m3s は全場で数値一致（符号がほぼ揃う）。δ=1e-9 固定は m2 の順位を飽和させ得る（負の側面）。v の dense 求解は T と同程度コスト → 安価な MC/代理近似が必要（未解決）。**上界の証明なし（経験的指標）**。Issue #2 の二次モーメント方程式の実モデル照合は未実施。Exp040 候補: (A) v の MC/代理近似で m3 の予測性能・コスト検証、(B) 二次モーメント方程式の実モデル照合、(C) 多様な近似場・3D・分布源での頑健性と反例、(D) PR #3 (Exp034) リベース後レビュー。
+
 ## フィードバック（GitHub Issue/PR）バックログ
 
 - **Issue #1 (OPEN, 2026-12-23, @lagmajin)**: 「Exp031: 32×32 の負値384点に対し、遷移確率の混合で支持を確保する対照実験」（無害な研究提案としてバックログ追加、**対応済み: Exp033, commit 57a8fee, 結果コメント済み**）。
