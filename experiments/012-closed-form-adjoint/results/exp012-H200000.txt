@@ -1,0 +1,32 @@
+Exp012: closed-form approximate adjoint for direction biasing (computation saving)
+L=16 source=3 H=200000 qConst=0.75 baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref = 0.000903
+setup time exact adjoint (tridiagonal solve): 0.800000 us
+setup time approx (exp/linear): ~0 us (O(1) per node)
+
+| method | mean | SE | z | coll/root | us/root (MC only) | setup (us) | total us/root | FOM (MC only) | FOM (incl setup) |
+|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.001000 | 0.000071 | 1.373479 | 9.028660 | 0.172744 | 0.000000 | 0.172744 | 5794.695580 | 5794.695580 |
+| ImplicitCapture | 0.000901 | 0.000015 | -0.131837 | 42.276000 | 0.396878 | 0.000000 | 0.396878 | 45612.664900 | 45612.664900 |
+| DirBias-exact | 0.000903 | 0.000000 | -0.000415 | 30.629230 | 0.415558 | 0.800000 | 0.415562 | 433553311402459648.000000 | 433549138221725696.000000 |
+| DirBias-exp-decay | 0.000903 | 0.000002 | 0.088018 | 30.067850 | 0.410728 | 0.000000 | 0.410728 | 4311654.597026 | 4311654.597026 |
+| DirBias-linear | 0.000904 | 0.000006 | 0.101936 | 93.222790 | 1.081639 | 0.000000 | 1.081639 | 101587.214960 | 101587.214960 |
+| DirBias-const-q0.75 | 0.000903 | 0.000002 | -0.053354 | 26.730510 | 0.325518 | 0.000000 | 0.325518 | 2457157.927809 | 2457157.927809 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.001000 T_ref=0.000903 z=1.373479 -> OK
+- ImplicitCapture: mean=0.000901 T_ref=0.000903 z=-0.131837 -> OK
+- DirBias-exact: mean=0.000903 T_ref=0.000903 z=-0.000415 -> OK
+- DirBias-exp-decay: mean=0.000903 T_ref=0.000903 z=0.088018 -> OK
+- DirBias-linear: mean=0.000904 T_ref=0.000903 z=0.101936 -> OK
+- DirBias-const-q0.75: mean=0.000903 T_ref=0.000903 z=-0.053354 -> OK
+
+note: DirBias-exact uses I=T (tridiagonal solve, O(N) setup).
+      DirBias-exp-decay uses I=exp(-0.5*(L+1-i)) (O(1) per node, no solve).
+      DirBias-linear uses I=i/(L+1) (O(1) per node, no solve).
+      DirBias-const uses constant q=0.75 (no adjoint needed at all).
+      FOM (MC only) excludes setup cost. FOM (incl setup) includes tridiagonal solve.
+      In 1D setup cost is negligible (microseconds); the comparison is on per-history FOM.
+      In 2D/3D, exact adjoint solve is O(N^3) or iterative; cheap approximations may win
+      on total cost despite worse per-history FOM. This is the computation-saving tradeoff.

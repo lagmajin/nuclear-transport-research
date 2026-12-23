@@ -87,6 +87,10 @@
 
 - **結果（H=50k, `experiments/011-2d-deep-source-bias/`）**: SourceBias+DirBias が **ゼロ分散**を達成 (SE≈0, 全サンプル=T_src=0.000655, z≈-0.00005, FOM~2.14e18)。高吸収源領域 (a=0.30) でも完全ゼロ分散が頑健。SourceBias+DirBias+WW もゼロ分散 (窓不活性)。DirBias 単独は SE~0 (非ゼロ、z=-0.60) で source node 変動が残る。Analog (z=0.04)、IC (z=-0.88)、SourceBias (z=-0.65) は通常の確率的挙動。**完全なゼロ分散ランダムウォーク（源+遷移）には源バイアスと遷移バイアスの両方が必要**。SourceBias 単独は IC よりやや悪い (FOM 26.5k vs 30.7k)。Exp012 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 流体/DSMC。
 
+## Exp012 — 閉形式近似随伴による方向バイアスの計算省略とトレードオフ【完了 2026-12-23】
+
+- **結果（H=200k, `experiments/012-closed-form-adjoint/`）**: 全6手法が `|z|≤1.37` で参照 T=0.000903 と整合し不偏を確認。DirBias-exact がゼロ分散 (SE~0, FOM~4.34e17, setup 0.8us)。DirBias-exp-decay は SE 2e-6, FOM 4.31M（DirBias-const 2.46M の 1.75 倍、DirBias-linear 102k の 42 倍）。DirBias-linear は定数 q より悪い (FOM 102k < 2.46M)。**悪い随伴は単純なヒューリスティックより効率が悪い場合がある**（Exp004/008/010 と同じ教訓）。setup コストは 1D では negligible (0.8us)。2D/3D では exact solve が高コストで cheap approximations が total cost で勝つ可能性。Exp013 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing の効果が大きい条件での検証, (C) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
