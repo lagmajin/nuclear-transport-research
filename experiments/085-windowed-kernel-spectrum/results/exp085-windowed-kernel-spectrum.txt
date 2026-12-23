@@ -1,0 +1,21 @@
+﻿Exp085: second-moment operator of the windowed (RR/splitting) walk
+3D 16x16x16 xyz periodic, window W=f [0.1,4], state (node, log w' bin)
+E[W^2] finite iff rho_window < 1; analog rho(M2) for reference
+
+T_ref=9.94880e-04
+
+| m | rho analog | nb | rho window | iters | E[W^2]/T^2 (window) | MC relvar Exp076 (1+relvar) |
+|---|---|---|---|---|---|---|
+| 16 | 1.1474 | 32 | 1.1474 | 148 | 0.000e+00 | - |
+| 16 | 1.1474 | 64 | 1.1474 | 148 | 0.000e+00 | - |
+| 20 | 1.0087 | 32 | 1.0087 | 140 | 0.000e+00 | 2.161 |
+| 20 | 1.0087 | 64 | 1.0087 | 135 | 0.000e+00 | 2.161 |
+| 24 | 0.9465 | 32 | 0.9465 | 248 | 7.574e+05 | 1.499 |
+| 24 | 0.9465 | 64 | 0.9465 | 182 | 7.148e+05 | 1.499 |
+
+=== notes ===
+- the operator acts on (node, w') with w' = w*f(pos)/f(src) binned in log
+  space over [0.1,4]; split and RR factors are 1/n and alpha/w'.
+- rho window < 1 would prove finite second moment for the windowed walk
+  (the binning makes this a numerical approximation, checked by nb=32 vs 64).
+- MC relvar values are from Exp076 (window, 1+relvar = E[W^2]/T^2 estimate).
