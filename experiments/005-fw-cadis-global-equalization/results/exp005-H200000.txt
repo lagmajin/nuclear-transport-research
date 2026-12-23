@@ -1,0 +1,39 @@
+Exp005: FW-CADIS global equalization - multi-tally (right & left escape)
+L=16 source=3 H=200000 cLow=0.5 cUp=2 baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref(right escape)=0.000903  R_ref(left escape)=0.356525
+A_ref(absorb)=0.642572
+K_CADIS_right=0.000903 K_CADIS_left=0.356525 K_naive=0.178714 K_FWsmooth=17.125000
+Phi[source]=2.576087 Phi[node16]=0.001901
+
+=== Right-tally (transmission) ===
+| method | meanR | SE_R | z_R | FOM_R |
+|---|---|---|---|---|
+=== Left-tally (reflection) ===
+| method | meanL | SE_L | z_L | FOM_L |
+|---|---|---|---|---|
+=== Uniformity summary ===
+| method | relErr_R | relErr_L | unif(relR/relL) | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root |
+|---|---|---|---|---|---|---|---|---|---|
+ROW Analog | meanR=0.001000 seR=0.000071 zR=1.373479 | meanL=0.356655 seL=0.001071 zL=0.121390 | relR=0.070675 relL=0.003003 unif=23.533414 | coll=9.028660 rrKill=0 rrSurv=0 split=0 daug=0.000000 us=0.122755 FOM_R=8154.388162 FOM_L=4516076.143496
+ROW ImplicitCapture | meanR=0.000901 seR=0.000015 zR=-0.131837 | meanL=0.355588 seL=0.000761 zL=-1.230921 | relR=0.016619 relL=0.002141 unif=7.761693 | coll=42.276000 rrKill=0 rrSurv=0 split=0 daug=0.000000 us=0.278750 FOM_R=64942.289579 FOM_L=3912375.248127
+ROW WW-CADIS-right | meanR=0.000890 seR=0.000006 zR=-2.089731 | meanL=0.358123 seL=0.002287 zL=0.698448 | relR=0.006879 relL=0.006387 unif=1.077095 | coll=27.524480 rrKill=640779 rrSurv=391502 split=574944 daug=5.749440 us=0.341851 FOM_R=309059.428199 FOM_L=358550.141185
+ROW WW-CADIS-left | meanR=0.000000 seR=0.000000 zR=inf | meanL=0.357022 seL=0.000983 zL=0.506106 | relR=0.000000 relL=0.002753 unif=0.000000 | coll=7.820935 rrKill=133116 rrSurv=85440 split=31619 daug=0.316190 us=0.118236 FOM_R=0.000000 FOM_L=5580364.494531
+ROW WW-naive-global | meanR=0.000999 seR=0.000093 zR=1.037840 | meanL=0.358077 seL=0.000977 zL=1.589642 | relR=0.092835 relL=0.002727 unif=34.042081 | coll=7.898345 rrKill=132572 rrSurv=86952 split=31756 daug=0.317560 us=0.117838 FOM_R=4923.313414 FOM_L=5705447.129975
+ROW WW-FW-smooth | meanR=0.000910 seR=0.000009 zR=0.756967 | meanL=0.356151 seL=0.001768 zL=-0.211611 | relR=0.010210 relL=0.004964 unif=2.056939 | coll=16.166470 rrKill=283710 rrSurv=180000 split=135818 daug=1.358180 us=0.199531 FOM_R=240370.857568 FOM_L=1017008.513499
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: zR=1.373479 (OK), zL=0.121390 (OK)
+- ImplicitCapture: zR=-0.131837 (OK), zL=-1.230921 (OK)
+- WW-CADIS-right: zR=-2.089731 (OK), zL=0.698448 (OK)
+- WW-CADIS-left: zR=inf (CHECK), zL=0.506106 (OK)
+- WW-naive-global: zR=1.037840 (OK), zL=1.589642 (OK)
+- WW-FW-smooth: zR=0.756967 (OK), zL=-0.211611 (OK)
+
+note: Right-tally = P(right escape) ~ 0.000903 (rare, deep-penetration-ish for right).
+      Left-tally  = P(left escape) ~ 0.356525 (more common).
+      WW-CADIS-right optimizes right detector (I=T); WW-CADIS-left optimizes left (I=R).
+      WW-naive-global uses I=(T+R)/2 (global importance, no forward weighting).
+      WW-FW-smooth uses I=adjoint solve with source 1/Phi (FW-CADIS-like, forward-weighted).
+      Uniformity = relErr_R/relErr_L; closer to 1.0 = more uniform relative error.
+      Each root scores both tallies (right on right-escape, left on left-escape); IC/WW suppress absorption.

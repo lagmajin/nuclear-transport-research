@@ -59,6 +59,10 @@
 
 - **結果（H=200k, `experiments/004-adjoint-driven-direction-bias/`）**: 7手法すべて `|z|≤1.4` で参照 T=9.03e-4 と整合し不偏を確認。DirBias-adjoint が最高 FOM 1.97e8（SE≈2.2e-7, z=+0.68）、DirBias-const 3.47M の ~57倍。DirBias-adjoint+WW は 1.79e8 とやや低下（窓オーバーヘッド）。DirBias-adjoint-approx は不偏（z=0.83）だが FOM 102k と大幅低下。**随伴解の品質が効率を大きく左右するが、不偏性は I の選択に依存しない**。WW-CADIS は 226k で安定。WW-FW（Exp003 の D）は継続 D のまま。Exp005 候補: (A) FW 重要度の正則化/クリップ + 多検出器均一相対誤差、(B) 2D、(C) トラッキング+窓、(D) 随伴駆動 q の approx 品質改善。
 
+## Exp005 — FW-CADIS 的「大域的均一相対誤差」の 1D 多検出器検証【完了 2026-12-23】
+
+- **結果（H=200k, `experiments/005-fw-cadis-global-equalization/`）**: 2検出器（右透過 T=9.03e-4、左反射 R=0.3565）で WW-CADIS-right が最良の均一化（unif=1.08、FOM_R 309k）。WW-CADIS-left は右検出器を餓死（meanR≈0, z=inf）→ 単一検出器重要度の多検出器での D。WW-naive-global `(T+R)/2` は unif 34.0 と明確に悪い。WW-FW-smooth（随伴 with source 1/Φ）は不偏・well-behaved（coll 16, us 0.20, overflow 0）だが unif 2.06 / FOM_R 240k で CADIS-right に及ばず。**FW-CADIS の大域的優位性は 1D 2検出器では示されず**; raw T/Φ の D（Exp003）は平滑化で消失したが、優位性の実証には 2D 多検出器・遮蔽が必要。Exp006 候補: (A) 2D 格子, (B) source biasing + weight window, (C) トラッキング+窓, (D) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

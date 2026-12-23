@@ -141,6 +141,7 @@
 - 一次ページ取得に成功したもの: ADRRS（cgg.mff.cuni.cz, 200）、Jan Novák 出版リスト（jannovak.info, 200）、hrcak 全文 PDF（200）、arXiv API（200）。
 - **2026-12-23 追加リトライ**: DSA/Adams–Larsen exact-title クエリと FW-CADIS の global VR-in-rendering 新規性クエリの `web_search` が再び `502 upstream error` で失敗。[P1] と [P4] は継続阻塞。Exp002 は一次 URL 未取得の DSA/FW-CADIS 新規性主張には依存せず、CADIS/FW-CADIS/ADRRS の既確認書誌 [R1][R2][R3][R6][R8] に基づく再現・厳密性検証として実施した。
 - **Exp003 (2026-12-23)**: WW-FW（raw `T/Φ` 重要度、狭帯域）は不偏だが runaway 分割で FOM が analog 以下 → **D 判定**。FW-CADIS の CG 転用は重要度の正則化/平滑化・source biasing・多検出器均一相対誤差を含む再設計が必要。[P4] の related-work 確認も依然阻塞。
+- **Exp005 (2026-12-23)**: 多検出器（右/左脱出）で WW-CADIS-right が最良の均一化（unif=1.08）を示し、WW-CADIS-left は右検出器を餓死（meanR≈0, z=inf）→ 単一検出器重要度の多検出器での D。WW-FW-smooth（随伴 with source 1/Φ）は unbiased・well-behaved（coll 16, us 0.20, overflow 0）だが unif 2.06 / FOM_R 240k で CADIS-right に及ばず。**FW-CADIS の大域的優位性は 1D 2検出器では示されず**; 2D 多検出器・遮蔽が必要。新規引用の追加なし（検索 502 継続）。
 
 ## E. 今回確認した URL まとめ
 
