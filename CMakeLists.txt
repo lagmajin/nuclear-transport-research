@@ -6,3 +6,4 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_subdirectory(experiments/001-implicit-capture-rr)
+add_subdirectory(experiments/002-adjoint-weight-window)

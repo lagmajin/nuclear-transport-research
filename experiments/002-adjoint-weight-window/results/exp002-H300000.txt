@@ -1,0 +1,22 @@
+Exp002: adjoint-driven weight window (RR + equal-weight splitting), heterogeneous 1D slab
+L=16 source=3 H=300000 cLow=0.5 cUp=2 baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref(source) exact tridiagonal = 0.000903
+K_exact=T[source]=0.000903  K_approx=I_lin[source]=0.176471
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000960 | 0.000057 | 1.009371 | 9.016823 | 0 | 0 | 0 | 0.000000 | 0.123440 | 7784.504881 |
+| ImplicitCapture | 0.000909 | 0.000012 | 0.451667 | 42.177710 | 0 | 0 | 0 | 0.000000 | 0.289609 | 62303.985327 |
+| WW-exact-adjoint | 0.000895 | 0.000005 | -1.495506 | 27.607660 | 963557 | 589449 | 865723 | 5.771487 | 0.343752 | 308268.658006 |
+| WW-approx-adjoint | 0.000924 | 0.000021 | 1.010170 | 11.446650 | 293347 | 184558 | 34317 | 0.228780 | 0.157344 | 42653.284162 |
+
+checks (finite-sample CLT, |z|<=3 OK; WW methods are unbiased for ANY positive importance I):
+- Analog: mean=0.000960 T_ref=0.000903 z=1.009371 -> OK
+- ImplicitCapture: mean=0.000909 T_ref=0.000903 z=0.451667 -> OK
+- WW-exact-adjoint: mean=0.000895 T_ref=0.000903 z=-1.495506 -> OK
+- WW-approx-adjoint: mean=0.000924 T_ref=0.000903 z=1.010170 -> OK
+
+note: WW-exact uses I=T (tridiagonal adjoint). WW-approx uses I=i/(L+1) (free no-absorption
+gambler importance, ignores shield absorption). RR survival w'=K/I and p=(wI)/K give
+p*w'=w for either I, so branching preserves expected weight; approximate I changes efficiency only.

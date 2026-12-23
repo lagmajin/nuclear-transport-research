@@ -139,6 +139,7 @@
 - `web_fetch` の arxiv.org HTML 検索（`arxiv.org/search/?query=...`）3件は **`504 upstream error: Request timed out fetching the URL`**。回避策として arXiv Export API（`export.arxiv.org/api/query`）を使用し 200 を確認。ただし引用符なしの AND 検索は語が全文マッチしてノイズが多く（残差トラッキングは無関係な信号処理論文が上位）、有用な一次ヒットは [R13] のみだった。
 - `web_fetch` の ORNL 遮蔽ページは **`521`**（Cloudflare/オリジン側の到達不能）。回避策として、CADIS/FW-CADIS/Denovo/ORNL レビューの書誌と FW-CADIS 機構を全文 PDF（hrcak, 200）で確認した。
 - 一次ページ取得に成功したもの: ADRRS（cgg.mff.cuni.cz, 200）、Jan Novák 出版リスト（jannovak.info, 200）、hrcak 全文 PDF（200）、arXiv API（200）。
+- **2026-12-23 追加リトライ**: DSA/Adams–Larsen exact-title クエリと FW-CADIS の global VR-in-rendering 新規性クエリの `web_search` が再び `502 upstream error` で失敗。[P1] と [P4] は継続阻塞。Exp002 は一次 URL 未取得の DSA/FW-CADIS 新規性主張には依存せず、CADIS/FW-CADIS/ADRRS の既確認書誌 [R1][R2][R3][R6][R8] に基づく再現・厳密性検証として実施した。
 
 ## E. 今回確認した URL まとめ
 
