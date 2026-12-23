@@ -95,6 +95,10 @@
 
 - **結果（`experiments/013-dsmc-vr-obstruction/`）**: 1D 箱 (L=20, N=200) の玩具 DSMC で no-VR (flux 5.0) vs naive-kill (N=160, flux 4.0) vs compensated (N=160, pColl scaled, flux 4.0) を比較。naive な粒子殺傷は質量保存を破りフラックスを比例的に変える。ただし本玩具モデルではフラックスが `N/(2L)` で決定論的であり、衝突がフラックスに影響しない自明な系。**D 判定: この玩具モデルは VR 障壁の本質を捉えられていない**。保存則を維持する重み付き DSMC（衝突確率の重みスケーリング、運動量/エネルギーの再配分）は未実装。流体/DSMC への VR 転用は長期・高リスク課題として記録し、当面は CG/レンダリング側に研究を集中する。Exp014 候補: (A) 保存則を維持する重み付き DSMC の実装, (B) 2D source biasing の効果が大きい条件での検証, (C) 新規計算省略手法の考案（閉形式随伴の 2D 拡張等）。
 
+## Exp014 — 2D での閉形式近似随伴と setup コストのトレードオフ【完了 2026-12-23】
+
+- **結果（H=50k, `experiments/014-2d-closed-form-adjoint/`）**: Exp010 と同一の 8×8 2D 格子で Analog/IC/DirBias-exact/DirBias-exp-decay/DirBias-linear/DirBias-const-3to1 を比較。全6手法が `|z|≤1.38` で T_ref=0.024451 と整合し不偏 (B)。DirBias-exact はゼロ分散 (SE≈0, FOM 1.41e18, setup 41.2us)。cheap では DirBias-exp-decay が最高 FOM 3.80M、DirBias-const-3to1 が 3.14M で肉薄 (1D の exp/const 1.75 倍→2D 1.21 倍; exp の内部 q がほぼ位置不変 + 既知境界ゼロ化のため)。DirBias-linear は FOM 0.341M で const より 9.2 倍悪い。**setup は H=50k で 0.000824 us/root に償却され FOM(incl setup) は -0.34% のみ → setup-cost-matters 仮説は 8×8 では棄却（負の結果）**。共有4手法の mean/SE/z/coll は Exp010 の生データと6桁一致（再現性確認）。あわせて Exp013 の CMakeLists のターゲット名コピペミス (exp012→exp013) を修正。Exp015 候補: (A) setup scaling 実測 (n=8..32 で O(n^6) と crossover)、(B) 領域別 κ / 適応閉形式 / 拡散近似、(C) 2D 分布源 + closed-form。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
