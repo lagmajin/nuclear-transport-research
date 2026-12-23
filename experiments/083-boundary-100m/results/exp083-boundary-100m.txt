@@ -1,0 +1,16 @@
+﻿Exp083: m=49 boundary field tail at H up to 100,000,000
+2D 32x32, S=5, streaming top-K heap (K=1000001); snapshots after complete seeds (20M..100M)
+E[W^2] finite iff xi<0.5; rho(m=49)=1.205 (divergent)
+
+| H | Hill (1%) | GPD xi (k=2000) | 95% CI | maxW/mean | q99.9/mean | GPD verdict |
+|---|---|---|---|---|---|---|
+| 20000000 | 0.309 | 0.483 | [0.418, 0.548] | 3.344e+02 | 14.765 | undecided |
+| 40000000 | 0.309 | 0.453 | [0.389, 0.516] | 3.343e+02 | 19.552 | undecided |
+| 60000000 | 0.309 | 0.408 | [0.347, 0.470] | 3.344e+02 | 23.482 | finite |
+| 80000000 | 0.309 | 0.428 | [0.365, 0.490] | 3.541e+02 | 26.144 | finite |
+| 100000000 | 0.309 | 0.438 | [0.375, 0.501] | 4.718e+02 | 28.371 | undecided |
+
+=== notes ===
+- the top-K heap keeps the largest weights only; the mean uses all histories.
+- Hill uses k=n/100 of the kept top-K (K=n/100 at the 100M snapshot).
+- maxW/mean and q99.9/mean use the sample mean as the T_ref estimate.
