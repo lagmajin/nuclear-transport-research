@@ -1,0 +1,52 @@
+Exp023: 3D layered separable spectral adjoint (double-mode: y-eigen x z-sine)
+GX=8 GY=8 GZ=8 src=(4,4,4) H=50000 baseSeed=20261223
+absorption (y layers): y<=2 or y>=7 -> 0.20, middle -> 0.10
+T_ref(source) = 0.011411
+6/s(y) y-eigenvalues: 4.903713 5.521582 6.242290 6.810828 7.376681 8.093476 8.810650 8.907448
+min sigma = lambda_m - mu_l = 3.024327 (all > 2 -> hyperbolic)
+active (nonzero-contribution) double modes = 16
+first modes (my, l, sigma, kappa, W):
+  1: my=1 l=1 sigma=3.024327 kappa=0.973225 W=6.462471
+  2: my=1 l=3 sigma=3.903713 kappa=1.288705 W=1.973686
+  3: my=3 l=1 sigma=4.362904 kappa=1.415901 W=3.482434
+  4: my=3 l=3 sigma=5.242290 kappa=1.618206 W=1.063561
+  5: my=1 l=5 sigma=5.251009 kappa=1.620004 W=0.956161
+  6: my=5 l=1 sigma=5.497296 kappa=1.669391 W=1.774651
+  7: my=5 l=3 sigma=6.376681 kappa=1.827095 W=0.541991
+  8: my=1 l=7 sigma=6.435802 kappa=1.836809 W=0.414747
+separable T_sep vs dense T: max|diff| = 1.221e-15
+truncation accuracy (K, min(I_K), I_K(src), max|I_K-T|):
+  K=1 min=0.000027 I(src)=0.012460 maxdiff=1.902e-01
+  K=2 min=0.000028 I(src)=0.011768 maxdiff=1.870e-01
+  K=4 min=0.000031 I(src)=0.011326 maxdiff=8.221e-02
+  K=8 min=0.000031 I(src)=0.011416 maxdiff=3.288e-02
+  K=16 min=0.000031 I(src)=0.011411 maxdiff=1.221e-15
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.011620 | 0.000479 | 0.436502 | 7.986440 | 0.182054 | 64576.316352 |
+| ImplicitCapture | 0.011543 | 0.000223 | 0.593661 | 26.121420 | 0.479306 | 111917.294849 |
+| DirBias-exact | 0.011411 | 0.000000 | inf | 15.320440 | 0.422526 | inf |
+| DirBias-mode-K1 | 0.011365 | 0.000037 | -1.228129 | 15.186180 | 0.373616 | 5044152.007799 |
+| DirBias-mode-K2 | 0.011480 | 0.000038 | 1.818141 | 15.306000 | 0.371572 | 4829620.022037 |
+| DirBias-mode-K4 | 0.011420 | 0.000010 | 0.848073 | 15.304860 | 0.381078 | 64422395.501509 |
+| DirBias-mode-K8 | 0.011411 | 0.000002 | -0.011497 | 15.299600 | 0.389714 | 1525621718.700366 |
+| DirBias-mode-K16 | 0.011411 | 0.000000 | inf | 15.250000 | 0.397520 | inf |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.011620 T_ref=0.011411 se=0.000479 z=0.436502 -> OK
+- ImplicitCapture: mean=0.011543 T_ref=0.011411 se=0.000223 z=0.593661 -> OK
+- DirBias-exact: mean=0.011411 T_ref=0.011411 se=0.000000 z=inf -> OK
+- DirBias-mode-K1: mean=0.011365 T_ref=0.011411 se=0.000037 z=-1.228129 -> OK
+- DirBias-mode-K2: mean=0.011480 T_ref=0.011411 se=0.000038 z=1.818141 -> OK
+- DirBias-mode-K4: mean=0.011420 T_ref=0.011411 se=0.000010 z=0.848073 -> OK
+- DirBias-mode-K8: mean=0.011411 T_ref=0.011411 se=0.000002 z=-0.011497 -> OK
+- DirBias-mode-K16: mean=0.011411 T_ref=0.011411 se=0.000000 z=inf -> OK
+
+note: 3D transport T=(s/6)*sum_6 V; multiplying by 6/s(y) gives
+      M_y T = T(x+-1)+T(z+-1), M_y=diag(6/s(y))-y-adj (Dirichlet y=0,9).
+      z is diagonalized by sine modes (Dirichlet z=0,9); sigma=lambda_m-mu_l>2
+      for all modes, so x is hyperbolic sinh with kappa=acosh(sigma/2).
+      T_sep = sum_{m,l} phi_m(y) psi_l(z) b_m d_l sinh(kappa x)/sinh(kappa 9).
+      K-mode fields use the first K active modes ordered by ascending sigma.
+      DirBias: q_d ~ imp[d]/sum with (1/6)/q correction -> unbiased (B).
