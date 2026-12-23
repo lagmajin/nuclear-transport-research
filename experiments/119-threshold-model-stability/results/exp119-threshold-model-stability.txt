@@ -1,0 +1,21 @@
+﻿Exp119: threshold stability of the tail-model choice (point source)
+3D 16x16x16 xyz periodic, m_cert=24, point source, 200k histories, thresholds k=n/1000, n/100, n/10
+pairwise Vuong z: >0 favors the row model over the column model
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD k=200 | xi=0.528 sig=2.74e-03 | 8.7391e+02 | - | 1.24 | -63.30 |
+| point | Weibull k=200 | beta=0.119 c=3.92e+01 | 8.7120e+02 | -1.24 | - | -274.80 |
+| point | lognormal k=200 | mu=-7.501 sig=1.125 | 1.0533e+03 | 63.30 | 274.80 | - |
+| point | GPD k=2000 | xi=-0.292 sig=1.70e-02 | 7.9171e+03 | - | -45.80 | -81.74 |
+| point | Weibull k=2000 | beta=0.135 c=3.94e+01 | 1.0265e+04 | 45.80 | - | -591.43 |
+| point | lognormal k=2000 | mu=-7.752 sig=1.052 | 1.2098e+04 | 81.74 | 591.43 | - |
+| point | GPD k=20000 | xi=-0.382 sig=2.31e-02 | 7.4752e+04 | - | -239.72 | -336.44 |
+| point | Weibull k=20000 | beta=0.114 c=4.40e+01 | 1.1958e+05 | 239.72 | - | -1618.68 |
+| point | lognormal k=20000 | mu=-8.597 sig=1.074 | 1.3787e+05 | 336.44 | 1618.68 | - |
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (per threshold).
+- Vuong z: z>0 favors the ROW model over the COLUMN model; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.

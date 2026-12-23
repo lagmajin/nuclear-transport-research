@@ -516,6 +516,10 @@
 
 - **結果（3D 16³ xyz 周期、m_cert=24、3 源 × 200k 履歴、k=n/100、`experiments/118-preasymptotic-models/`）**: 3 つの尾モデルを同じ超過分に MLE で当てはめ Vuong 検定で比較。**lognormal 型が 3 源すべてで圧勝**: 対数尤度は GPD より 1,200–2,700、Weibull より 1,000–1,700 大きく、Vuong z は 36–591 で有意（点源: z vs GPD=81.7、vs Weibull=591）。GPD vs Weibull は混在（面源 z=4.9・体積源 2.2 は GPD、点源 45.8 は Weibull）。GPD の ξ は不安定（点源 −0.29、面源 0.42、体積源 0.018; Hill は 0.40/0.02/0.007）。**事前漸近の重み分布は lognormal 型でよく記述され、Pareto 型推定が互いに食い違う理由を説明する**。漸近的な有限性は ρ(M2) の厳密判定が担う。Exp119 候補: (A) 閾値 k を変えた安定性、(B) 推定 lognormal からの E[W²] と ρ の整合、(C) 他媒質・次元、(D) y 周期。
 
+## Exp119 — 尾モデル選択の閾値安定性（点源）【完了 2026-12-24】
+
+- **結果（3D 16³ xyz 周期、m_cert=24、点源、200k 履歴、k=n/1000・n/100・n/10、`experiments/119-threshold-model-stability/`）**: **lognormal 型が全 3 閾値で圧勝**（Vuong z は GPD に対し 63–336、Weibull に対し 275–1619）→ Exp118 の結論は閾値に安定。**GPD の ξ は閾値で激変**（+0.528 → −0.292 → −0.382）し、Pareto 型推定を尾指数の定量に使えないことの強い証拠。Weibull の β は 0.11–0.14 で安定だが lognormal 型に有意に劣る。GPD vs Weibull は k=200 で互角、k を増やすと Weibull が大差。漸近的有限性は ρ(M2) の厳密判定が担う。Exp120 候補: (A) 面源・体積源での閾値安定性、(B) 推定 lognormal からの E[W²] と ρ の整合、(C) 他媒質・次元、(D) y 周期。
+
 ## フィードバック（GitHub Issue/PR）バックログ
 
 - **Issue #1 (OPEN, 2026-12-23, @lagmajin)**: 「Exp031: 32×32 の負値384点に対し、遷移確率の混合で支持を確保する対照実験」（無害な研究提案としてバックログ追加、**対応済み: Exp033, commit 57a8fee, 結果コメント済み**）。
