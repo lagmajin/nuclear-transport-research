@@ -1,0 +1,22 @@
+﻿Exp060: certified rule with a periodic left face (2D 32x32)
+periodic: -x from x=1 wraps to x=gx; +x from x=gx still scores. S=5 x H=10000 MC per validated field
+
+--- absorbing left face (T_ref=8.08984e-06) ---
+  m_pos=32, m_cert=79 (certified [6.3186e-01,9.4914e-01], probe 7, cert iters 165), m(1e-6)=91
+| field | minQ | rho | var_th | sd_MC/sd_th | z | maxW/T_ref |
+|---|---|---|---|---|---|---|
+| 91 (1e-6) | 5.30e-02 | 9.0203e-01 | 6.0927e-15 | 9.9601e-01 | 4.086e-01 | 1.276e+00 |
+| 79 (cert) | 5.30e-02 | 9.2351e-01 | 5.8390e-14 | 9.6735e-01 | -8.811e-01 | 1.718e+00 |
+
+--- periodic left face (T_ref=2.11478e-05) ---
+  m_pos=17, m_cert=44 (certified [7.4866e-01,9.4986e-01], probe 29, cert iters 154), m(1e-6)=91
+| field | minQ | rho | var_th | sd_MC/sd_th | z | maxW/T_ref |
+|---|---|---|---|---|---|---|
+| 91 (1e-6) | 5.31e-02 | 8.8941e-01 | 2.7718e-14 | 9.9059e-01 | -1.518e+00 | 1.075e+00 |
+| 44 (cert) | 5.15e-02 | 9.3477e-01 | 1.7047e-10 | 1.0323e+00 | 8.100e-01 | 3.307e+01 |
+
+=== notes ===
+- periodic wraps only the -x move from x=1 to x=gx; the +x move from x=gx still
+  scores, so the detector plane is embedded in the periodic x direction.
+- y faces stay absorbing (score 0), as in Exp041-059.
+- MC |z|<=3 at rho>=1 is a false positive (Exp046/047).
