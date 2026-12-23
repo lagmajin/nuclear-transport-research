@@ -1,0 +1,28 @@
+﻿Exp056: threshold 1.50 vs the Exp053 baseline (1.20) on the full shape set
+probe 40, delay 1.25x, spacing x1.25, accept when rhoHigh<=0.95
+
+| case | N | m_pos | m_cert | cert iters t1.20 | cert iters t1.50 | ratio | probe at accept (1.50) |
+|---|---|---|---|---|---|---|---|
+| 1D L=64 | 64 | 64 | 125 | 390 | 35 | 0.090 | 3 |
+| 1D L=128 | 128 | 128 | 250 | 829 | 31 | 0.037 | 3 |
+| 1D L=256 | 256 | 256 | 500 | 2570 | 29 | 0.011 | 3 |
+| 1D L=512 | 512 | 512 | 1000 | 4174 | 28 | 0.007 | 3 |
+| 2D 32x32 | 1024 | 32 | 79 | 165 | 165 | 1.000 | 7 |
+| 2D 64x64 | 4096 | 64 | 157 | 333 | 333 | 1.000 | 31 |
+| 2D 96x96 | 9216 | 96 | 235 | 1235 | 1235 | 1.000 | 40 |
+| 2D 32x64 | 2048 | 32 | 79 | 245 | 285 | 1.163 | 9 |
+| 2D 64x32 | 2048 | 64 | 157 | 592 | 592 | 1.000 | 0 |
+| 2D 64x96 | 6144 | 64 | 157 | 442 | 442 | 1.000 | 36 |
+| 2D 96x64 | 6144 | 96 | 235 | 1007 | 1047 | 1.040 | 40 |
+| 3D 16^3 | 4096 | 16 | 40 | 113 | 113 | 1.000 | 32 |
+| 3D 32x16x16 | 8192 | 32 | 99 | 466 | 466 | 1.000 | 1 |
+| 3D 16x32x16 | 8192 | 16 | 40 | 316 | 316 | 1.000 | 40 |
+| 3D 16x16x32 | 8192 | 16 | 40 | 227 | 227 | 1.000 | 40 |
+
+total certificate iterations: t1.20 = 13104, t1.50 = 5344, ratio = 0.4078
+
+=== notes ===
+- m_cert is expected to be identical for both thresholds (same checkpoint grid
+  and accept condition); only probe usage differs (marked /DIFF if not).
+- 'probe at accept' is the probe iterations of the accepting call under t1.50.
+- the certificate is exact for any positive start; only cost differs.
