@@ -1,0 +1,33 @@
+Exp003: source/direction biasing (1D exponential transform) + adjoint weight window;
+        FW-CADIS-like forward-weighted importance; deep-penetration VR and unbiasedness
+L=16 source=3 H=200000 cLow=0.5 cUp=2 qRight=0.75 baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref(adjoint, source) = 0.000903
+K_CADIS=T[source]=0.000903  K_FW=I_fw[source]=0.000351
+forward flux Phi[source]=2.576087 Phi at node 16=0.001901
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.001000 | 0.000071 | 1.373479 | 9.028660 | 0 | 0 | 0 | 0.000000 | 0.150260 | 6661.759590 |
+| ImplicitCapture | 0.000901 | 0.000015 | -0.131837 | 42.276000 | 0 | 0 | 0 | 0.000000 | 0.345249 | 52433.568246 |
+| WW-CADIS | 0.000890 | 0.000006 | -2.089731 | 27.524480 | 640779 | 391502 | 574944 | 5.749440 | 0.442117 | 238968.959674 |
+| WW-FW | 0.000906 | 0.000003 | 0.872730 | 4886.649945 | 190426307 | 109414893 | 265522842 | 2922.500205 | 72.946262 | 6472.052256 |
+| DirBias | 0.000896 | 0.000002 | -3.273321 | 26.723800 | 0 | 0 | 0 | 0.000000 | 0.274125 | 3424405.793684 |
+| DirBias+WW-CADIS | 0.000904 | 0.000002 | 0.758147 | 29.969675 | 29198 | 26029 | 70798 | 0.707980 | 0.500110 | 2677595.881362 |
+| DirBias+WW-FW | 0.000902 | 0.000001 | -0.605372 | 4900.563395 | 8565185 | 5642542 | 234145893 | 2342.946135 | 66.665294 | 59121.350095 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.001000 T_ref=0.000903 z=1.373479 -> OK
+- ImplicitCapture: mean=0.000901 T_ref=0.000903 z=-0.131837 -> OK
+- WW-CADIS: mean=0.000890 T_ref=0.000903 z=-2.089731 -> OK
+- WW-FW: mean=0.000906 T_ref=0.000903 z=0.872730 -> OK
+- DirBias: mean=0.000896 T_ref=0.000903 z=-3.273321 -> CHECK FAILED
+- DirBias+WW-CADIS: mean=0.000904 T_ref=0.000903 z=0.758147 -> OK
+- DirBias+WW-FW: mean=0.000902 T_ref=0.000903 z=-0.605372 -> OK
+
+note: DirBias uses implicit capture + direction sampling biased right with q=0.750000 (weight *= (0.5/q) right, (0.5/(1-q)) left), no RR/split (single path).
+      DirBias+WW-* adds the m=wI window (RR/split) on top of direction bias.
+      WW-FW uses I=T/Phi (forward-flux inverse weighting, FW-CADIS-like) instead of I=T.
+      All non-analog methods use implicit capture (w*=s_pos); analog keeps absorption.
+      Direction bias and implicit capture are both importance sampling of the analog
+      transition (survival s, direction 1/2), so all remain unbiased (B) when corrections applied.
