@@ -1,0 +1,16 @@
+﻿Exp072: interior/volume source + adaptive window in the 3D periodic medium
+3D 16x16x16 xyz periodic; sources point / plane x=1 / volume-uniform
+window W=f [0.1,4], S=5 x H=10000 per source and variant
+
+m_pos=9, m_cert=24 (certified [9.4168e-01,9.4987e-01], tighten 1, scan 178); activate=yes
+
+| source | nodes | T_src | var_th | an: sd 比 | an: z | an: maxW/T | an: var×cost | win: sd 比 | win: z | win: maxW/T | win: var×cost | vc 比 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| point (8,8,8) | 1 | 9.9488e-04 | 8.2265e-07 | 0.953 | -0.133 | 6.048e+01 | 2.044e-05 | 0.754 | -0.910 | 1.289e+01 | 1.550e-05 | 0.758 |
+| plane x=1 | 256 | 1.4821e-01 | 1.9299e-03 | 0.997 | -0.298 | 2.690e+00 | 1.203e-02 | 0.997 | -0.298 | 2.690e+00 | 1.203e-02 | 1.000 |
+| volume uniform | 4096 | 5.4641e-02 | 9.8864e-03 | 0.998 | -0.018 | 9.341e+00 | 1.496e-01 | 0.999 | 0.123 | 9.341e+00 | 1.546e-01 | 1.034 |
+
+=== notes ===
+- m_cert is source-independent (the M2 kernel depends only on the field).
+- var_th = E_src[u] - T_src^2 with u = (I-M2)^-1 rhs (dense solve).
+- an = analog; win = window W=f [0.1,4]; vc 比 = window/analog var*cost.
