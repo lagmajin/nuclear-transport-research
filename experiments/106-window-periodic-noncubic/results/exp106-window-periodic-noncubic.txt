@@ -1,0 +1,17 @@
+﻿Exp106: window vs analog in a fully periodic non-cubic 3D box (24x12x12)
+3D 24x12x12 fully periodic; point source (12,6,6) and plane source (x=1)
+S=5 x H=10000 MC per source and variant, field at m_cert
+
+m_pos=13, m_cert=35 (certified [9.3153e-01,9.4084e-01], tighten 169, scan 97)
+
+| source | variant | T_src | mean/T_src | sd/sd_th | z | Hill xi | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| point (12,6,6) | analog | 2.6381e-05 | 0.9989 | 0.913 | -0.324 | 0.384 | 3.529e+01 |
+| point (12,6,6) | window | 2.6381e-05 | 0.9978 | 0.815 | -0.729 | 0.320 | 1.238e+01 |
+| plane x=1 (all y,z) | analog | 1.4725e-01 | 1.0002 | 1.000 | 0.193 | 0.003 | 1.577e+00 |
+| plane x=1 (all y,z) | window | 1.4725e-01 | 1.0002 | 1.000 | 0.193 | 0.003 | 1.577e+00 |
+
+=== notes ===
+- m_cert is source-independent (the M2 kernel depends only on the field).
+- var_th = E_src[u] - T_src^2 with u = (I-M2)^-1 rhs (dense solve).
+- maxW/T_src divides the analog max weight by the source-averaged T.
