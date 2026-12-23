@@ -1,0 +1,30 @@
+Exp004: adjoint-driven direction biasing (exponential transform) vs constant q
+L=16 source=3 H=200000 cLow=0.5 cUp=2 qConst=0.75 qClamp=[0.05,0.95] baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref(adjoint, source) = 0.000903
+K_CADIS=T[source]=0.000903  K_lin=I_lin[source]=0.176471
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.001000 | 0.000071 | 1.373479 | 9.028660 | 0 | 0 | 0 | 0.000000 | 0.140153 | 7142.140553 |
+| ImplicitCapture | 0.000901 | 0.000015 | -0.131837 | 42.276000 | 0 | 0 | 0 | 0.000000 | 0.362980 | 49872.412134 |
+| WW-CADIS | 0.000890 | 0.000006 | -2.089731 | 27.524480 | 640779 | 391502 | 574944 | 5.749440 | 0.468497 | 225513.146971 |
+| DirBias-const-q0.75 | 0.000903 | 0.000002 | -0.199441 | 26.766405 | 0 | 0 | 0 | 0.000000 | 0.259526 | 3465353.840815 |
+| DirBias-adjoint | 0.000903 | 0.000000 | 0.679696 | 30.265180 | 0 | 0 | 0 | 0.000000 | 0.436211 | 196804321.862068 |
+| DirBias-adjoint+WW | 0.000903 | 0.000000 | -0.306616 | 30.335540 | 0 | 0 | 0 | 0.000000 | 0.468185 | 179146917.522640 |
+| DirBias-adjoint-approx | 0.000908 | 0.000006 | 0.829894 | 90.637255 | 0 | 0 | 0 | 0.000000 | 1.064593 | 101888.408729 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.001000 T_ref=0.000903 z=1.373479 -> OK
+- ImplicitCapture: mean=0.000901 T_ref=0.000903 z=-0.131837 -> OK
+- WW-CADIS: mean=0.000890 T_ref=0.000903 z=-2.089731 -> OK
+- DirBias-const-q0.75: mean=0.000903 T_ref=0.000903 z=-0.199441 -> OK
+- DirBias-adjoint: mean=0.000903 T_ref=0.000903 z=0.679696 -> OK
+- DirBias-adjoint+WW: mean=0.000903 T_ref=0.000903 z=-0.306616 -> OK
+- DirBias-adjoint-approx: mean=0.000908 T_ref=0.000903 z=0.829894 -> OK
+
+note: DirBias-const uses constant q=0.75 (Exp003 baseline).
+      DirBias-adjoint uses q=I[pos+1]/(I[pos-1]+I[pos+1]) clamped to [0.050000,0.950000], with weight (0.5)/q right, (0.5)/(1-q) left.
+      The adjoint-driven q adapts: moves right more where right neighbor is more important.
+      DirBias-adjoint-approx uses the crude I=i/(L+1) to verify unbiasedness under approx importance.
+      Expected correction for either q: q*(0.5/q)+(1-q)*(0.5/(1-q)) = 0.5+0.5 = 1, so unbiased.

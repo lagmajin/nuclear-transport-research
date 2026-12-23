@@ -55,6 +55,10 @@
 
 ---
 
+## Exp004 — 随伴駆動方向バイアス（adjoint-driven exponential transform）【完了 2026-12-23】
+
+- **結果（H=200k, `experiments/004-adjoint-driven-direction-bias/`）**: 7手法すべて `|z|≤1.4` で参照 T=9.03e-4 と整合し不偏を確認。DirBias-adjoint が最高 FOM 1.97e8（SE≈2.2e-7, z=+0.68）、DirBias-const 3.47M の ~57倍。DirBias-adjoint+WW は 1.79e8 とやや低下（窓オーバーヘッド）。DirBias-adjoint-approx は不偏（z=0.83）だが FOM 102k と大幅低下。**随伴解の品質が効率を大きく左右するが、不偏性は I の選択に依存しない**。WW-CADIS は 226k で安定。WW-FW（Exp003 の D）は継続 D のまま。Exp005 候補: (A) FW 重要度の正則化/クリップ + 多検出器均一相対誤差、(B) 2D、(C) トラッキング+窓、(D) 随伴駆動 q の approx 品質改善。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
