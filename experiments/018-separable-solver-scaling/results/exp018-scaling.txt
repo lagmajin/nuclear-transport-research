@@ -1,0 +1,16 @@
+Exp018: separable spectral solver setup scaling vs dense elimination
+param layered grid: a(y)=0.20 outer GY/4 rows, 0.10 middle; src=(GX/2,GY/2)
+| GX | GY | N | dense (us) | separable (us) | speedup | max|T_sep-T_dense| |
+|---|---|---|---|---|---|---|
+| 8 | 8 | 64 | 15.186000 | 15.773000 | 9.628e-01 | 2.609e-15 |
+| 8 | 16 | 128 | 106.600000 | 75.554000 | 1.411e+00 | 1.887e-15 |
+| 8 | 32 | 256 | 454.440000 | 638.270000 | 7.120e-01 | 2.720e-15 |
+| 8 | 64 | 512 | 2165.200000 | 4848.260000 | 4.466e-01 | 8.882e-15 |
+| 16 | 32 | 512 | 2591.000000 | 663.940000 | 3.902e+00 | 3.109e-15 |
+| 32 | 32 | 1024 | 15312.300000 | 1068.836667 | 1.433e+01 | 3.109e-15 |
+| 64 | 8 | 512 | 5011.500000 | 91.911000 | 5.453e+01 | 1.416e-15 |
+
+note: dense = O((GX*GY)^3) Gaussian elimination; separable = O(GY^3) transverse
+      eigensolve + O(GX*GY^2) modal expansion (GX-independent eigenproblem).
+      max|T_sep - T_dense| verifies exact equivalence (A) at each size.
+      Timing is implementation-dependent (vector allocations, sinh, Jacobi sweeps).
