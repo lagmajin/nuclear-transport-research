@@ -1,0 +1,32 @@
+﻿Exp123 (H=1M): lognormal tail fit on the analog weight distribution
+3D 16x16x16 xyz periodic, m_cert=24, 200k histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.371 sig=4.95e-02 | 2.9716e+04 | - | -159.76 | -227.93 |
+| point | Weibull | beta=0.125 c=3.89e+01 | 5.0851e+04 | 159.76 | - | -1246.51 |
+| point | lognormal | mu=-7.757 sig=1.078 | 5.9993e+04 | 227.93 | 1246.51 | - |
+  [point analog] T_src=9.9488e-04 E_implied/T^2=1.6458e+00 E_actual/T^2=1.8311e+00 ratio=8.9878e-01 rho=0.9465 certified<1
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
+Exp123 (H=1M): lognormal tail fit on the windowed weight distribution
+3D 16x16x16 xyz periodic, m_cert=24, 200k histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.392 sig=8.72e-03 | 4.6284e+04 | - | -92.66 | -188.96 |
+| point | Weibull | beta=0.310 c=5.82e+01 | 5.5053e+04 | 92.66 | - | -13297.33 |
+| point | lognormal | mu=-8.291 sig=0.965 | 6.4233e+04 | 188.96 | 13297.33 | - |
+  [point window] T_src=9.9488e-04 E_implied/T^2=1.5155e+00 E_actual/T^2=1.8311e+00 ratio=8.2765e-01 rho=0.9465 certified<1
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
