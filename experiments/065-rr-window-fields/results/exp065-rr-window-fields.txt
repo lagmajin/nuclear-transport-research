@@ -1,0 +1,23 @@
+﻿Exp065: f-based RR/splitting window on further fields
+window on pred = w*W(pos)/W(start), W in {f, T}; S=5 x H=10000 histories per variant
+
+=== 2D 64x64 point src (N=4096, m_cert=157, T_src=2.4631e-10, var_th=4.2076e-24) ===
+| variant | mean/T_src | sd | sd/sd_th | z | maxW/T_src | mean cost | var*cost |
+|---|---|---|---|---|---|---|---|
+| analog | 1.0001 | 2.119e-12 | 1.033e+00 | 1.474e+00 | 1.376e+00 | 102.2 | 4.588e-22 |
+| W=f [0.1,2] | 1.0001 | 2.119e-12 | 1.033e+00 | 1.474e+00 | 1.376e+00 | 102.2 | 4.588e-22 |
+| W=f [0.1,4] | 1.0001 | 2.119e-12 | 1.033e+00 | 1.474e+00 | 1.376e+00 | 102.2 | 4.588e-22 |
+| W=T [0.1,2] | 1.0001 | 2.119e-12 | 1.033e+00 | 1.474e+00 | 1.376e+00 | 102.2 | 4.588e-22 |
+
+=== 2D 32x32 line src aScale=2 (N=1024, m_cert=63, T_src=1.3252e-14, var_th=5.7512e-29) ===
+| variant | mean/T_src | sd | sd/sd_th | z | maxW/T_src | mean cost | var*cost |
+|---|---|---|---|---|---|---|---|
+| analog | 0.9930 | 7.446e-15 | 9.818e-01 | -2.800e+00 | 1.045e+01 | 67.2 | 3.728e-27 |
+| W=f [0.1,2] | 0.9980 | 7.196e-15 | 9.489e-01 | -8.350e-01 | 6.358e+00 | 132.3 | 6.848e-27 |
+| W=f [0.1,4] | 0.9968 | 7.453e-15 | 9.827e-01 | -1.266e+00 | 1.024e+01 | 73.5 | 4.081e-27 |
+| W=T [0.1,2] | 0.9978 | 7.406e-15 | 9.766e-01 | -8.856e-01 | 6.774e+00 | 70.3 | 3.854e-27 |
+
+=== notes ===
+- W=f uses the Jacobi field at m_cert; W=T is the exact adjoint reference.
+- the window is scale-free (normalized by W at the history's start node).
+- splitting and RR are mean-preserving by construction.
