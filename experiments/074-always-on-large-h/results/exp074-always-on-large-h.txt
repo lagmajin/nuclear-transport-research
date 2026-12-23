@@ -1,0 +1,28 @@
+﻿Exp074: always-on window trade-off at H x4 and maxW H-dependence (3D periodic)
+3D 16x16x16 xyz periodic, field at m_cert, window W=f [0.1,4], S=5 x H=10k and 40k per source and variant
+
+m_pos=9, m_cert=24 (certified [9.4168e-01,9.4987e-01])
+
+| source | T_src | vc 比 H=10k | vc 比 H=40k | maxW/T an 10k | an 40k | win 10k | win 40k |
+|---|---|---|---|---|---|---|---|
+| point x=1 | 2.0135e-01 | 1.000 | 1.006 | 2.816e+00 | 4.896e+00 | 2.816e+00 | 5.070e+00 |
+| point x=4 | 1.7508e-02 | 0.917 | 1.008 | 1.289e+01 | 1.729e+01 | 1.092e+01 | 2.249e+01 |
+| point x=8 | 9.9488e-04 | 0.758 | 0.852 | 6.048e+01 | 6.245e+01 | 1.289e+01 | 1.695e+01 |
+| point x=12 | 1.7245e-02 | 0.818 | 0.933 | 2.073e+01 | 2.073e+01 | 1.143e+01 | 1.143e+01 |
+| point x=16 | 4.4974e-01 | 1.000 | 1.000 | 2.348e+00 | 2.443e+00 | 2.348e+00 | 2.443e+00 |
+| plane x=1 | 1.4821e-01 | 1.000 | 1.000 | 2.690e+00 | 6.245e+00 | 2.690e+00 | 6.447e+00 |
+| cube 2^3 | 1.0499e-03 | 0.968 | 0.807 | 3.984e+01 | 6.990e+01 | 1.736e+01 | 1.750e+01 |
+| cube 4^3 | 1.3903e-03 | 1.032 | 0.942 | 3.443e+01 | 7.040e+01 | 2.513e+01 | 2.986e+01 |
+| cube 8^3 | 4.4207e-03 | 0.959 | 1.026 | 7.348e+01 | 7.348e+01 | 3.872e+01 | 3.872e+01 |
+| volume uniform | 5.4641e-02 | 1.034 | 1.026 | 9.341e+00 | 1.369e+01 | 9.341e+00 | 1.369e+01 |
+
+geometric mean vc ratio over sources: H=10k 0.944, H=40k 0.957
+
+Pearson r(log10 T_src, log10 vc ratio) = 0.701 over 10 sources
+Pearson r(log10 relvar, log10 vc ratio) = -0.298
+window helps (vc ratio<1) in 4/10 sources
+
+=== notes ===
+- m_cert is source-independent; T_src = E_src[T] is available from the adjoint
+  field at the source nodes (cheap source-side indicator).
+- an = analog, win = window; vc 比 = window/analog var*cost.
