@@ -151,6 +151,10 @@
 
 - **結果（2 ケース × 13 手法, H=50k; floor/naive は H=500k, `experiments/027-wavelet-residual-correction/`）**: 非分離バリア媒質で I0=yavg-K5 の残差 R0=(I−K)I0−b を Haar 圧縮 + Jacobi 残差補正。残差は圧縮可能 (CaseA k90=16/k99=33 of 64; CaseB k90=8/k99=28)。full-16 で場誤差 3.1e-2→2.2e-4、FOM は yavgK5 の 524 倍/208 倍、expMid の 6239/2018 倍。wave4-k99 は full-4 に匹敵。**支持条件の実証: CaseB wave1-k90 は 8 ノード負 → 0 クランプ (naive) で正ペイオフ方向 q=0 → 支持条件違反 → z=-8.48 (H=500k) のバイアス (C)**。正の floor (0.1% max) で z=-0.372 と不偏回復（ただし分散増、FOM 6.2e6）。k99 は負値なし FOM 6.8e7。floor 以外 |z|≤2.42、意図した naive のみ FAILED（負の結果）。Exp028 候補: (A) 前処理込み同一精度総実行時間比較、(B) マルチグリッド/ウェーブレット粗空間補正での加速、(C) 3D 非分離/動的媒質。
 
+## Exp028 — 前処理込み同一精度総実行時間の比較（既存手法 vs 分離モード・残差補正）【完了 2026-12-23】
+
+- **結果（3 ケース, H=50k, `experiments/028-total-time-same-accuracy/`）**: setup+MC の同一相対精度 (rel=1e-2/1e-3/1e-4) 総実行時間を比較。2D 8×8 では exact/separable-exact が setup 16–21us・ゼロ分散で全目標を支配（Case1 rel1e-4: sep-K7 0.001s vs expMid 16.57s, Analog 819s。Case2: residual-full16 0.003s ≈ dense-exact 0.004s, wave4k99 0.259s, yavgK5 2.275s, expMid 23.7s）。**3D 8×8×8 では分離 exact K16 が setup 15.8us + Hn=1 で全精度目標 1.6e-5s、dense-exact (setup 5.7ms) の ~350 倍速**。K8 0.001s@1e-3、K4 0.022s、IC 13.5s、Analog 23s。近似が total time で勝つのは大規模・非分離で dense 非現実的または低レイテンシ領域に限られる。全手法 |z|≤3 (ALL OK)。Exp029 候補: (A) 大規模 3D 非現実的 dense 領域での total time と crossover 実測、(B) マルチグリッド/ウェーブレット粗空間補正での残差補正加速、(C) 非負性を保証する残差補正設計。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

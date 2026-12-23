@@ -1,0 +1,42 @@
+Exp028: total wall time to reach the SAME relative accuracy (setup included)
+H=50000 baseSeed=20261223; H_needed = max(1, H*(SE/(rel*T_ref))^2); T_total = setup + H_needed*us/root
+
+=== Case 1: 2D layered 8x8 (separable), T_ref=0.024451 ===
+| method | setup (us) | us/root | SE | z | Hn(1e-3) | Ttot(1e-2) s | Ttot(1e-3) s | Ttot(1e-4) s |
+|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000000 | 0.201260 | 6.977e-04 | 0.729 | 40707145.745 | 0.082 | 8.193 | 819.272 |
+| ImplicitCapture | 0.000000 | 0.454542 | 3.502e-04 | 1.352 | 10257078.708 | 0.047 | 4.662 | 466.227 |
+| DirBias-const-3to1 | 0.000000 | 0.252718 | 1.328e-04 | -1.379 | 1474957.533 | 0.004 | 0.373 | 37.275 |
+| DirBias-expMid | 0.000000 | 0.523516 | 6.151e-05 | 0.675 | 316424.852 | 0.002 | 0.166 | 16.565 |
+| DirBias-sep-K5 | 15.560000 | 0.446232 | 2.555e-06 | 0.062 | 546.122 | 0.000 | 0.000 | 0.024 |
+| DirBias-sep-K7 | 17.597000 | 0.400308 | 5.483e-07 | -0.575 | 25.140 | 0.000 | 0.000 | 0.001 |
+| DirBias-dense-exact | 18.295000 | 0.409968 | 4.691e-07 | -0.000 | 18.401 | 0.000 | 0.000 | 0.001 |
+
+=== Case 2: 2D non-separable barrier x5 b=0.15, T_ref=0.016034 ===
+| method | setup (us) | us/root | SE | z | Hn(1e-3) | Ttot(1e-2) s | Ttot(1e-3) s | Ttot(1e-4) s |
+|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000000 | 0.235692 | 5.663e-04 | 0.470 | 62370811.498 | 0.147 | 14.700 | 1470.030 |
+| ImplicitCapture | 0.000000 | 0.476382 | 2.577e-04 | 1.488 | 12913847.160 | 0.062 | 6.152 | 615.192 |
+| DirBias-const-3to1 | 0.000000 | 0.347988 | 8.517e-05 | -0.460 | 1410744.639 | 0.005 | 0.491 | 49.092 |
+| DirBias-expMid | 0.000000 | 0.511558 | 4.882e-05 | 0.375 | 463586.850 | 0.002 | 0.237 | 23.715 |
+| DirBias-yavg-K5 | 15.840000 | 0.388554 | 1.735e-05 | 0.298 | 58552.274 | 0.000 | 0.023 | 2.275 |
+| DirBias-residual-full16 | 20.950000 | 0.348800 | 6.525e-07 | 0.074 | 82.808 | 0.000 | 0.000 | 0.003 |
+| DirBias-residual-wave4k99 | 23.805000 | 0.343606 | 6.220e-06 | -0.292 | 7525.444 | 0.000 | 0.003 | 0.259 |
+| DirBias-dense-exact | 20.775000 | 0.393114 | 7.005e-07 | 0.346 | 95.442 | 0.000 | 0.000 | 0.004 |
+
+=== Case 3: 3D layered 8x8x8, T_ref=0.011411 ===
+| method | setup (us) | us/root | SE | z | Hn(1e-3) | Ttot(1e-2) s | Ttot(1e-3) s | Ttot(1e-4) s |
+|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000000 | 0.260744 | 4.793e-04 | 0.437 | 88207781.778 | 0.230 | 23.000 | 2299.965 |
+| ImplicitCapture | 0.000000 | 0.710140 | 2.229e-04 | 0.594 | 19076736.368 | 0.135 | 13.547 | 1354.715 |
+| DirBias-mode-K4 | 13.586000 | 0.549034 | 1.031e-05 | 0.848 | 40795.699 | 0.000 | 0.022 | 2.240 |
+| DirBias-mode-K8 | 14.138000 | 0.573274 | 2.093e-06 | -0.011 | 1681.920 | 0.000 | 0.001 | 0.096 |
+| DirBias-mode-K16 | 15.776000 | 0.667568 | 0.000e+00 | inf | 1.000 | 0.000 | 0.000 | 0.000 |
+| DirBias-dense-exact | 5697.950000 | 0.475208 | 0.000e+00 | inf | 1.000 | 0.006 | 0.006 | 0.006 |
+
+checks (all methods |z|<=3): ALL OK
+
+note: T_tot = setup + H_needed * us/root, H_needed = max(1, H*(SE/(rel*T_ref))^2).
+      Zero-variance exact fields use H_needed=1 (one sample).
+      Setup times: dense solve, separable basis+field, residual steps, Haar transforms.
+      Timing is machine/load dependent; deterministic SE values are reproducible.
