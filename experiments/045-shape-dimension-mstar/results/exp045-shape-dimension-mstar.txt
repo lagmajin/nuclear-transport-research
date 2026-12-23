@@ -1,0 +1,59 @@
+﻿Exp045: m* (rho(M2)=1 boundary) across dimension and grid shape
+Model: layered absorbing medium (boundary layers a=0.20, bulk 0.10), barrier plane(s)
+x=bx with strength b; score on the x=gx face; directions = 2*dim.
+m* = first admissible m >= m_pos with rho(M2(m))<1 (Collatz-Wielandt certified).
+
+=== [A] 1D scaling (gy=gz=1) ===
+  1D L=64 N=64: m_pos=64 rho(m_pos)=2.579e+00 -> m*=98.12 (bracket [98,99], rho 1.0006e+00 -> 9.9543e-01) minQ(m_pos)=1.48e-02 minQ(m*)=1.45e-01
+  1D L=128 N=128: m_pos=128 rho(m_pos)=3.594e+00 -> m*=203.66 (bracket [203,204], rho 1.0017e+00 -> 9.9913e-01) minQ(m_pos)=7.60e-03 minQ(m*)=1.52e-01
+  1D L=256 N=256: m_pos=256 rho(m_pos)=5.045e+00 -> m*=417.16 (bracket [417,418], rho 1.0002e+00 -> 9.9895e-01) minQ(m_pos)=3.85e-03 minQ(m*)=1.56e-01
+  1D L=512 N=512: m_pos=512 rho(m_pos)=7.107e+00 -> m*=847.49 (bracket [847,849], rho 1.0003e+00 -> 9.9910e-01) minQ(m_pos)=1.94e-03 minQ(m*)=1.59e-01
+
+=== [B] 2D cubic reference ===
+  2D 32x32 N=1024: m_pos=32 rho(m_pos)=1.147e+01 -> m*=62.84 (bracket [62,63], rho 1.0067e+00 -> 9.9868e-01) minQ(m_pos)=6.70e-05 minQ(m*)=4.72e-02
+  2D 64x64 N=4096: m_pos=64 rho(m_pos)=9.369e+01 -> m*=133.79 (bracket [133,134], rho 1.0028e+00 -> 9.9927e-01) minQ(m_pos)=8.55e-07 minQ(m*)=5.09e-02
+  2D 96x96 N=9216: m_pos=96 rho(m_pos)=7.392e+02 -> m*=205.29 (bracket [205,206], rho 1.0006e+00 -> 9.9837e-01) minQ(m_pos)=1.34e-08 minQ(m*)=5.25e-02
+
+=== [C] 2D non-cubic (gx x gy) ===
+  2D 32x64 N=2048: m_pos=32 rho(m_pos)=1.147e+01 -> m*=64.09 (bracket [64,65], rho 1.0007e+00 -> 9.9355e-01) minQ(m_pos)=6.70e-05 minQ(m*)=5.00e-02
+  2D 64x32 N=2048: m_pos=64 rho(m_pos)=9.369e+01 -> m*=131.13 (bracket [131,132], rho 1.0005e+00 -> 9.9676e-01) minQ(m_pos)=8.55e-07 minQ(m*)=5.12e-02
+  2D 64x96 N=6144: m_pos=64 rho(m_pos)=9.369e+01 -> m*=134.44 (bracket [134,135], rho 1.0015e+00 -> 9.9808e-01) minQ(m_pos)=8.55e-07 minQ(m*)=5.18e-02
+  2D 96x64 N=6144: m_pos=96 rho(m_pos)=7.392e+02 -> m*=204.29 (bracket [204,205], rho 1.0007e+00 -> 9.9836e-01) minQ(m_pos)=1.34e-08 minQ(m*)=5.33e-02
+
+=== [D] 2D 64x64 medium variations ===
+  2D 64x64 double barrier {24,40} N=4096: m_pos=64 rho(m_pos)=9.462e+01 -> m*=133.23 (bracket [133,134], rho 1.0008e+00 -> 9.9727e-01) minQ(m_pos)=8.38e-07 minQ(m*)=5.12e-02
+  2D 64x64 aScale=0.5 N=4096: m_pos=64 rho(m_pos)=2.472e+01 -> m*=180.77 (bracket [180,181], rho 1.0009e+00 -> 9.9971e-01) minQ(m_pos)=2.27e-05 minQ(m*)=7.96e-02
+  2D 64x64 aScale=2.0 N=4096: m_pos=64 rho(m_pos)=8.792e+03 -> m*=99.59 (bracket [99,100], rho 1.0067e+00 -> 9.9531e-01) minQ(m_pos)=3.43e-11 minQ(m*)=1.65e-02
+
+=== [E] 3D shape (16^3 reference + volume-8192 boxes) ===
+  3D 16x16x16 N=4096: m_pos=16 rho(m_pos)=6.479e+00 -> m*=33.55 (bracket [33,34], rho 1.0084e+00 -> 9.9313e-01) minQ(m_pos)=2.40e-04 minQ(m*)=2.39e-02
+  3D 32x16x16 N=8192: m_pos=32 rho(m_pos)=2.089e+01 -> m*=70.57 (bracket [70,71], rho 1.0041e+00 -> 9.9687e-01) minQ(m_pos)=2.26e-05 minQ(m*)=2.56e-02
+  3D 16x32x16 N=8192: m_pos=16 rho(m_pos)=6.566e+00 -> m*=34.86 (bracket [34,35], rho 1.0120e+00 -> 9.9809e-01) minQ(m_pos)=2.40e-04 minQ(m*)=2.42e-02
+  3D 16x16x32 N=8192: m_pos=16 rho(m_pos)=6.523e+00 -> m*=34.08 (bracket [34,35], rho 1.0011e+00 -> 9.8749e-01) minQ(m_pos)=2.40e-04 minQ(m*)=2.51e-02
+
+=== [F] analysis ===
+1D fit m* = C*L^alpha: alpha=1.037 C=1.324 R^2=1.000
+2D cubic fit m* = C*L^alpha: alpha=1.079 C=1.497 R^2=1.000 (Exp044 full-range values: 1.099, 1.368)
+non-cubic vs cubic prediction at the same gx:
+  2D 32x64: m*=64.09 vs cubic pred 62.97 ratio=1.02
+  2D 64x32: m*=131.13 vs cubic pred 133.03 ratio=0.99
+  2D 64x96: m*=134.44 vs cubic pred 133.03 ratio=1.01
+  2D 96x64: m*=204.29 vs cubic pred 206.03 ratio=0.99
+3D shape comparison (same volume):
+  3D 16x16x16: m*=33.55 m*/gx=2.10
+  3D 32x16x16: m*=70.57 m*/gx=2.21
+  3D 16x32x16: m*=34.86 m*/gx=2.18
+  3D 16x16x32: m*=34.08 m*/gx=2.13
+medium variations at 2D 64x64 (base m* from [B]):
+  2D 64x64 double barrier {24,40}: m*=133.23 (vs base 133.79: x1.00)
+  2D 64x64 aScale=0.5: m*=180.77 (vs base 133.79: x1.35)
+  2D 64x64 aScale=2.0: m*=99.59 (vs base 133.79: x0.74)
+
+=== notes ===
+- m_pos = gx is expected and observed: the scoring face is x=gx and one Jacobi
+  step fills one more x-column; the y/z dimensions are filled by spreading
+  from the whole face, so any target node is reached at m = gx.
+- m* depends only on the direction-bias field f^m = sum K^j b (source-independent);
+  the MC source distribution affects w0 and T, not the rho(M2) kernel.
+- rho is certified by Collatz-Wielandt bounds; every reported crossing had
+  a relative gap <= 1e-4 (no WARN lines).
