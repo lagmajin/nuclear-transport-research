@@ -1,0 +1,71 @@
+﻿Exp052: adaptive probe length (10 -> 40 while the Collatz gap narrows)
+accept when rhoHigh<=0.95, checkpoint ratio x1.25, first check at 1.25x m_pos, probe gated by prev upper bound < 1.20
+
+=== 2D A 32x32 (N=1024) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 79 | 4 | 311 | 1.00x | 153 | 0 | [9.2283e-01,9.4978e-01] |
+| p10 | 79 | 4 | 165 | 0.53x | 7 | 7 | [6.3186e-01,9.4914e-01] |
+| p40 | 79 | 4 | 165 | 0.53x | 7 | 7 | [6.3186e-01,9.4914e-01] |
+| adaptive(10%) | 79 | 4 | 165 | 0.53x | 7 | 7 | [6.3186e-01,9.4914e-01] |
+| adaptive(50%) | 79 | 4 | 165 | 0.53x | 7 | 7 | [6.3186e-01,9.4914e-01] |
+
+=== 2D B 32x32 (N=1024) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 79 | 4 | 310 | 1.00x | 150 | 0 | [9.2112e-01,9.4966e-01] |
+| p10 | 79 | 4 | 167 | 0.54x | 7 | 7 | [6.3186e-01,9.4844e-01] |
+| p40 | 79 | 4 | 167 | 0.54x | 7 | 7 | [6.3186e-01,9.4844e-01] |
+| adaptive(10%) | 79 | 4 | 167 | 0.54x | 7 | 7 | [6.3186e-01,9.4844e-01] |
+| adaptive(50%) | 79 | 4 | 167 | 0.54x | 7 | 7 | [6.3186e-01,9.4844e-01] |
+
+=== 2D C 32x32 (N=1024) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 79 | 4 | 312 | 1.00x | 155 | 0 | [9.2359e-01,9.4982e-01] |
+| p10 | 79 | 4 | 164 | 0.53x | 7 | 7 | [6.3186e-01,9.4994e-01] |
+| p40 | 79 | 4 | 164 | 0.53x | 7 | 7 | [6.3186e-01,9.4994e-01] |
+| adaptive(10%) | 79 | 4 | 164 | 0.53x | 7 | 7 | [6.3186e-01,9.4994e-01] |
+| adaptive(50%) | 79 | 4 | 164 | 0.53x | 7 | 7 | [6.3186e-01,9.4994e-01] |
+
+=== 2D A 64x64 (N=4096) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 157 | 4 | 730 | 1.00x | 428 | 0 | [9.3937e-01,9.4996e-01] |
+| p10 | 157 | 4 | 740 | 1.01x | 428 | 10 | [9.3937e-01,9.4996e-01] |
+| p40 | 157 | 4 | 333 | 0.46x | 31 | 31 | [7.5074e-01,9.4990e-01] |
+| adaptive(10%) | 157 | 4 | 333 | 0.46x | 31 | 31 | [7.5074e-01,9.4990e-01] |
+| adaptive(50%) | 157 | 4 | 750 | 1.03x | 428 | 20 | [9.3937e-01,9.4996e-01] |
+
+=== 2D B 64x64 (N=4096) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 157 | 4 | 726 | 1.00x | 423 | 0 | [9.3889e-01,9.4995e-01] |
+| p10 | 157 | 4 | 736 | 1.01x | 423 | 10 | [9.3889e-01,9.4995e-01] |
+| p40 | 157 | 4 | 332 | 0.46x | 29 | 29 | [7.4766e-01,9.4996e-01] |
+| adaptive(10%) | 157 | 4 | 332 | 0.46x | 29 | 29 | [7.4766e-01,9.4996e-01] |
+| adaptive(50%) | 157 | 4 | 746 | 1.03x | 423 | 20 | [9.3889e-01,9.4995e-01] |
+
+=== 2D C 64x64 (N=4096) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 157 | 4 | 730 | 1.00x | 431 | 0 | [9.3981e-01,9.4998e-01] |
+| p10 | 157 | 4 | 740 | 1.01x | 431 | 10 | [9.3981e-01,9.4998e-01] |
+| p40 | 157 | 4 | 332 | 0.45x | 33 | 33 | [7.5347e-01,9.4994e-01] |
+| adaptive(10%) | 157 | 4 | 332 | 0.45x | 33 | 33 | [7.5347e-01,9.4994e-01] |
+| adaptive(50%) | 157 | 4 | 750 | 1.03x | 431 | 20 | [9.3981e-01,9.4998e-01] |
+
+=== 3D A 16x16x16 (N=4096) ===
+| variant | m_cert | calls | iterations | ratio | accept call | probe used at accept | certified |
+|---|---|---|---|---|---|---|---|
+| probe0 | 40 | 4 | 170 | 1.00x | 89 | 0 | [9.2997e-01,9.4957e-01] |
+| p10 | 40 | 4 | 180 | 1.06x | 89 | 10 | [9.2997e-01,9.4957e-01] |
+| p40 | 40 | 4 | 113 | 0.66x | 32 | 32 | [7.5306e-01,9.4953e-01] |
+| adaptive(10%) | 40 | 4 | 113 | 0.66x | 32 | 32 | [7.5306e-01,9.4953e-01] |
+| adaptive(50%) | 40 | 4 | 190 | 1.12x | 89 | 20 | [9.2997e-01,9.4957e-01] |
+
+=== notes ===
+- adaptive: probe chunks of 10 up to 40; extend only while the Collatz gap shrinks
+  by at least 10% (or 50%) per chunk, otherwise fall back to the warm Perron vector.
+- 'probe used at accept' counts probe iterations inside the accepting call.
+- the certificate is exact for any positive start; only cost differs.
