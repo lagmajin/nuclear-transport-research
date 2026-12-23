@@ -1,0 +1,14 @@
+﻿Exp100: automatic shoulder removal (mean-excess linearity) + plateau selection
+3D 16x16x16 xyz periodic, m_cert=24, S=5 x 2M = 10M histories per source
+mean-excess e(u)=E[W-u|W>u] is linear for a GPD tail; R^2>=0.99 over [k,10k]
+
+| source | k_sel | u_sel | mean-excess slope xi | GPD xi at u_sel | GPD CI | Hill at k_sel | Hill CI | GPD plateau median |
+|---|---|---|---|---|---|---|---|---|
+| plane x=1 | 100 | 5.266e-01 | 0.487 | 0.600 | [0.287, 0.914] | 0.310 | [0.249, 0.370] | 0.535 |
+| volume uniform | 5481 | 4.581e-01 | 0.585 | 0.494 | [0.454, 0.534] | 0.038 | [0.037, 0.039] | 0.512 |
+
+=== notes ===
+- k_sel is the widest threshold with mean-excess R^2>=0.99 over [k,10k].
+- 'mean-excess slope xi' is slope/(1+slope), the GPD shape implied by the
+  mean-excess line.
+- the plateau median is the GPD xi median over k in [k_sel/4, 4 k_sel].
