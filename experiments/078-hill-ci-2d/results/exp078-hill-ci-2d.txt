@@ -1,0 +1,26 @@
+﻿Exp078: Hill with CI + k-selection; 2D 32x32 ladder, analog vs window
+xi with 95% asymptotic CI (xi +/- 1.96 xi/sqrt(k)); E[W^2] finite iff xi<0.5
+S=5 x H=40000 histories per (field, variant)
+
+| field | variant | positives | k* | xi | 95% CI | xi<0.5? |
+|---|---|---|---|---|---|---|
+| m=32 | analog | 200000 | 16634 | 0.600 | [0.591, 0.609] | no |
+| m=32 | window | 200000 | 1867 | 0.467 | [0.446, 0.488] | yes |
+| m=49 | analog | 200000 | 2240 | 0.301 | [0.289, 0.314] | yes |
+| m=49 | window | 200000 | 5572 | 0.293 | [0.286, 0.301] | yes |
+| m=56 | analog | 200000 | 3870 | 0.206 | [0.199, 0.212] | yes |
+| m=56 | window | 200000 | 3870 | 0.206 | [0.200, 0.213] | yes |
+| m=66 | analog | 200000 | 19960 | 0.093 | [0.092, 0.094] | yes |
+| m=66 | window | 200000 | 19960 | 0.093 | [0.092, 0.094] | yes |
+| m=79 | analog | 200000 | 1081 | 0.055 | [0.052, 0.059] | yes |
+| m=79 | window | 200000 | 1081 | 0.055 | [0.052, 0.059] | yes |
+| m=91 | analog | 200000 | 363 | 0.030 | [0.027, 0.033] | yes |
+| m=91 | window | 200000 | 363 | 0.030 | [0.027, 0.033] | yes |
+| exact | analog | 200000 | 50 | 0.000 | [0.000, 0.000] | yes |
+| exact | window | 200000 | 50 | 0.000 | [0.000, 0.000] | yes |
+
+=== notes ===
+- Hill xi_k = mean_{i<k} log(W_(i)/W_(k)) over positive weights sorted descending.
+- k* minimizes the MSE proxy (xi(k)-xi(k/2))^2 + xi(k)^2/k on a log grid.
+- the asymptotic CI ignores Hill bias; 'undecided' means the CI straddles 0.5.
+- the window is mean-preserving; it changes the weight distribution and hence xi.
