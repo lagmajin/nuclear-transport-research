@@ -1,0 +1,24 @@
+Exp042: second-moment finite-variance check for 64x64 zero-start Jacobi fields
+64x64 layered + barrier (x=40,b=0.15), 1 config x 9 fields, S=5 x H=10000 = pooled 50000/field
+u = M2 u + rhs; M2[i][j] = sum_d (s_i/4)^2 / q_d(i) (d->j), rhs_exit=(s_i/4)^2/q_exit.
+finite variance iff rho(M2)<1; E[score^2] = u_src, Var = u_src - T_ref^2.
+
+=== config A(x=40,b=0.15) (T_ref=2.46313e-10) ===
+| field | minQ | rho(M2) | var_theory | sd_theory | sd_MC | sd_MC/sd_th | relvar_MC | z | check |
+|---|---|---|---|---|---|---|---|---|---|
+| const(1) | 2.500e-01 | 8.070e-01 | 2.017e-14 | 1.420e-07 | 2.874e-09 | 2.023e-02 | 7.157e+03 | -16.524 |  CHECK FAILED |
+| linear | 1.250e-01 | 8.071e-01 | 9.928e-15 | 9.964e-08 | 2.816e-08 | 2.826e-01 | 1.527e+04 | -0.146 |  OK |
+| zero(m=64) | 8.549e-07 | 8.932e+01(>=1) | inf | inf | 7.145e-10 | n/a | 8.852e+00 | -1.929 | DIVERGENT (rho>=1) OK |
+| zero(m=80) | 8.116e-03 | 1.868e+00(>=1) | inf | inf | 2.711e-10 | n/a | 1.223e+00 | -0.932 | DIVERGENT (rho>=1) OK |
+| zero(m=95) | 2.144e-02 | 1.328e+00(>=1) | inf | inf | 1.415e-10 | n/a | 3.285e-01 | 1.034 | DIVERGENT (rho>=1) OK |
+| zero(m=128) | 4.719e-02 | 1.023e+00(>=1) | inf | inf | 1.516e-11 | n/a | 3.792e-03 | -1.129 | DIVERGENT (rho>=1) OK |
+| zero(m=176) | 5.249e-02 | 9.170e-01 | 2.138e-25 | 4.624e-13 | 4.850e-13 | 1.049e+00 | 3.877e-06 | 1.705 |  OK |
+| zero(m=258) | 5.249e-02 | 8.970e-01 | 7.346e-32 | 2.710e-16 | 3.221e-16 | 1.188e+00 | 1.710e-12 | 2.109 |  OK |
+| exact | 5.249e-02 | 8.969e-01 | 2.407e-34 | 1.552e-17 | 0.000e+00 | 0.000e+00 | 1.378e-29 | 0.000 |  OK(zero-var) |
+
+summary: total fields=9, finite-rho=5, divergent(rho>=1)=4, max |sd_MC/sd_theory - 1| (finite nonzero)=9.798e-01
+checks (pooled MC |z|<=3): FAILED: A(x=40,b=0.15):const(1)
+
+note: Exp042 verifies rho(M2)<1 and theoretical vs MC variance for 64x64 zero-start fields.
+      rho>=1 means second moment diverges -> variance infinite even though MC
+      sample variance at fixed H is finite (Issue #2/PR #3 warning).
