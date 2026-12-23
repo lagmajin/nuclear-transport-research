@@ -1,0 +1,25 @@
+Exp007: 2D grid adjoint biasing (8x8, heterogeneous absorption)
+GX=8 GY=8 src=(4,4) H=100000 cLow=0.5 cUp=2 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451  K=I[source]=0.024451
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.024890 | 0.000493 | 0.890419 | 7.534460 | 0 | 0 | 0 | 0.000000 | 0.167983 | 151950.316965 |
+| ImplicitCapture | 0.024493 | 0.000244 | 0.169501 | 23.211200 | 0 | 0 | 0 | 0.000000 | 0.363958 | 276237.043261 |
+| WW-2D | 0.024535 | 0.000191 | 0.438490 | 11.585640 | 163956 | 92672 | 112654 | 2.254090 | 0.297049 | 554738.176121 |
+| DirBias-adjoint-2D | 0.024451 | 0.000000 | inf | 13.023180 | 0 | 0 | 0 | 0.000000 | 0.215175 | 0.000000 |
+| DirBias-adjoint+WW-2D | 0.024451 | 0.000000 | inf | 12.974840 | 0 | 0 | 0 | 0.000000 | 0.291924 | 0.000000 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.024890 T_ref=0.024451 z=0.890419 -> OK
+- ImplicitCapture: mean=0.024493 T_ref=0.024451 z=0.169501 -> OK
+- WW-2D: mean=0.024535 T_ref=0.024451 z=0.438490 -> OK
+- DirBias-adjoint-2D: mean=0.024451 T_ref=0.024451 z=inf -> CHECK FAILED
+- DirBias-adjoint+WW-2D: mean=0.024451 T_ref=0.024451 z=inf -> CHECK FAILED
+
+note: 2D grid 8x8, source (4,4), detector = right boundary (x=9).
+      Left/top/bottom boundaries score 0 (absorbing). Interior absorption heterogeneous.
+      I=T (exact adjoint via dense 64x64 Gaussian elimination). K=I[source].
+      DirBias uses 4-dir adjoint-driven q=I[neighbor]/sumI (boundary score: right=1, others 0).
+      Correction (1/4)/q per chosen direction; unbiased since sum q=1 and 4*(1/4)=1.

@@ -67,6 +67,10 @@
 
 - **結果（H=200k, `experiments/006-source-bias-combination/`）**: 分布源(ノード1-5)で Analog/IC/SourceBias-exact/SourceBias+DirBias/SourceBias+DirBias+WW/SourceBias-approx を比較。全手法が `|z|<1.3` で参照 T_src=0.001000 と整合し不偏を確認。**SourceBias+DirBias が最高 FOM 2.41e8 (SE~2.4e-7)**、SourceBias+DirBias+WW は 2.28e8 とやや低下。SourceBias-exact 単独は FOM 44.6k と IC (50.4k) よりやや悪い → 源バイアス単独はこのモデルで弱い。SourceBias-approx は不偏 (z=1.06) だが FOM 48.6k。**方向バイアスが主役、源バイアスは組合せで相乗効果**。Exp007 候補: (A) 2D 格子, (B) source biasing の効果が大きい条件（不均質・深部分布源）での検証, (C) トラッキング+窓, (D) 流体/DSMC。
 
+## Exp007 — 2D 格子での随伴駆動方向バイアスとゼロ分散性【完了 2026-12-23】
+
+- **結果（H=100k, `experiments/007-2d-grid-adjoint-bias/`）**: DirBias-adjoint-2D と DirBias-adjoint+WW-2D が **SE=0 でゼロ分散**を達成。全 100,000 根が `w=T_ref=0.024451` を返した（分散厳密に 0）。窓は不活性（RR/分割カウント 0、`m=wI=K` が常に帯内）。Analog (z=0.89, FOM 152k)、IC (z=0.17, 276k)、WW-2D (z=0.44, 555k) は通常の確率的挙動。**ゼロ分散は厳密随伴 + クリップなし（q=0 で零重要度方向を決して選ばない）の条件で成立**。Exp004 1D で SE~2e-7 だったのはクリップ `[0.05,0.95]` のため。近似随伴ではゼロ分散は成立しない（Exp004-approx FOM 102k）。Exp008 候補: (A) クリップなし 1D 確認、(B) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化、(C) 2D source biasing、(D) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
