@@ -1,0 +1,40 @@
+﻿Exp081: GPD MLE with threshold stability and xi CI
+2D 32x32, 200k histories per field; exceedances over the k-th weight
+CI: xi +/- 1.96 (1+xi)/sqrt(k); E[W^2] finite iff xi < 0.5
+
+| m | rho (Exp) | k | xi MLE | 95% CI | verdict |
+|---|---|---|---|---|---|
+| 32 | 11.4700 | 200 | 0.738 | [0.497, 0.979] | undecided |
+| 32 | 11.4700 | 500 | 0.636 | [0.492, 0.779] | undecided |
+| 32 | 11.4700 | 1000 | 0.635 | [0.533, 0.736] | infinite |
+| 32 | 11.4700 | 2000 | 0.556 | [0.488, 0.624] | undecided |
+| 32 | 11.4700 | 5000 | 0.602 | [0.558, 0.647] | infinite |
+| 32 | 11.4700 | 10000 | 0.609 | [0.578, 0.641] | infinite |
+| 32 | 11.4700 | 20000 | 0.585 | [0.563, 0.607] | infinite |
+| 49 | 1.2050 | 200 | 0.383 | [0.192, 0.575] | undecided |
+| 49 | 1.2050 | 500 | 0.346 | [0.228, 0.464] | finite |
+| 49 | 1.2050 | 1000 | 0.306 | [0.225, 0.387] | finite |
+| 49 | 1.2050 | 2000 | 0.301 | [0.244, 0.358] | finite |
+| 49 | 1.2050 | 5000 | 0.327 | [0.291, 0.364] | finite |
+| 49 | 1.2050 | 10000 | 0.337 | [0.310, 0.363] | finite |
+| 49 | 1.2050 | 20000 | 0.334 | [0.316, 0.353] | finite |
+| 56 | 1.0710 | 200 | 0.201 | [0.034, 0.367] | finite |
+| 56 | 1.0710 | 500 | 0.297 | [0.183, 0.410] | finite |
+| 56 | 1.0710 | 1000 | 0.335 | [0.252, 0.418] | finite |
+| 56 | 1.0710 | 2000 | 0.311 | [0.254, 0.369] | finite |
+| 56 | 1.0710 | 5000 | 0.280 | [0.245, 0.316] | finite |
+| 56 | 1.0710 | 10000 | 0.269 | [0.245, 0.294] | finite |
+| 56 | 1.0710 | 20000 | 0.275 | [0.258, 0.293] | finite |
+| 66 | 0.9780 | 200 | 0.273 | [0.097, 0.450] | finite |
+| 66 | 0.9780 | 500 | 0.283 | [0.171, 0.396] | finite |
+| 66 | 0.9780 | 1000 | 0.257 | [0.179, 0.335] | finite |
+| 66 | 0.9780 | 2000 | 0.270 | [0.214, 0.326] | finite |
+| 66 | 0.9780 | 5000 | 0.249 | [0.215, 0.284] | finite |
+| 66 | 0.9780 | 10000 | 0.242 | [0.218, 0.266] | finite |
+| 66 | 0.9780 | 20000 | 0.229 | [0.212, 0.246] | finite |
+
+=== notes ===
+- xi MLE by profile likelihood (bisection for sigma, golden section for xi).
+- the threshold-stability plot is the table itself: a plateau in xi over k
+  indicates a reliable tail fit; drifting values indicate poor convergence.
+- the CI is asymptotic and ignores the threshold choice.
