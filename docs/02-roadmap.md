@@ -153,7 +153,7 @@
 
 ## Exp028 — 前処理込み同一精度総実行時間の比較（既存手法 vs 分離モード・残差補正）【完了 2026-12-23】
 
-- **結果（3 ケース, H=50k, `experiments/028-total-time-same-accuracy/`）**: setup+MC の同一相対精度 (rel=1e-2/1e-3/1e-4) 総実行時間を比較。2D 8×8 では exact/separable-exact が setup 16–21us・ゼロ分散で全目標を支配（Case1 rel1e-4: sep-K7 0.001s vs expMid 16.57s, Analog 819s。Case2: residual-full16 0.003s ≈ dense-exact 0.004s, wave4k99 0.259s, yavgK5 2.275s, expMid 23.7s）。**3D 8×8×8 では分離 exact K16 が setup 15.8us + Hn=1 で全精度目標 1.6e-5s、dense-exact (setup 5.7ms) の ~350 倍速**。K8 0.001s@1e-3、K4 0.022s、IC 13.5s、Analog 23s。近似が total time で勝つのは大規模・非分離で dense 非現実的または低レイテンシ領域に限られる。全手法 |z|≤3 (ALL OK)。Exp029 候補: (A) 大規模 3D 非現実的 dense 領域での total time と crossover 実測、(B) マルチグリッド/ウェーブレット粗空間補正での残差補正加速、(C) 非負性を保証する残差補正設計。
+- **結果（3 ケース, H=50k, `experiments/028-total-time-same-accuracy/`）**: setup+MC の同一相対精度 (rel=1e-2/1e-3/1e-4) 総実行時間を比較。floor を非正値場のみに修正し exact/separable-exact は真のゼロ分散 (Hn=1)。2D 8×8 では exact/separable-exact が setup ~14–21us + 1 サンプル ≈ 1.4–2.2e-5s で全目標を支配（Case1 rel1e-4: sep-K7 ~1.4e-5s vs expMid 10.6s, Analog 631s。Case2: dense-exact ~2.2e-5s, residual-full16 3.9e-4s, wave4k99 0.245s, yavgK5 1.82s, expMid 18.1s）。**3D 8×8×8 では分離 exact K16 が setup 15.4us + Hn=1 で全精度目標 1.6e-5s、dense-exact (setup 5.4ms) の ~340 倍速**。K8 0.001s@1e-3、K4 0.013s、IC 8.3s、Analog 18.9s。近似が total time で勝つのは大規模・非分離で dense 非現実的または低レイテンシ領域に限られる。全手法 |z|≤3 (ALL OK)。Exp029 候補: (A) 大規模 3D 非現実的 dense 領域での total time と crossover 実測、(B) マルチグリッド/ウェーブレット粗空間補正での残差補正加速、(C) 非負性を保証する残差補正設計。
 
 ## Exp029 — マルチグリッド（Haar スケーリング Galerkin）残差補正 vs Jacobi【完了 2026-12-23】
 

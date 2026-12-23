@@ -677,7 +677,12 @@ int main() {
             std::mt19937_64 rng(d.seed);
             long long coll = 0;
             double sum = 0.0, sq = 0.0;
-            double fl = d.I ? 0.001 * maxField2(*d.I) : 0.0;
+            double fl = 0.0;
+            if (d.I) {
+                double mn = 1e300;
+                for (double v : *d.I) mn = std::min(mn, v);
+                if (mn <= 0.0) fl = 0.001 * maxField2(*d.I);
+            }
             auto t0 = std::chrono::steady_clock::now();
             for (long long h = 0; h < H; ++h) {
                 double sc;
@@ -789,7 +794,12 @@ int main() {
             std::mt19937_64 rng(d.seed);
             long long coll = 0;
             double sum = 0.0, sq = 0.0;
-            double fl = d.I ? 0.001 * maxField2(*d.I) : 0.0;
+            double fl = 0.0;
+            if (d.I) {
+                double mn = 1e300;
+                for (double v : *d.I) mn = std::min(mn, v);
+                if (mn <= 0.0) fl = 0.001 * maxField2(*d.I);
+            }
             auto t0 = std::chrono::steady_clock::now();
             for (long long h = 0; h < H; ++h) {
                 double sc;
