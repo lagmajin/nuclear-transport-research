@@ -1,0 +1,30 @@
+﻿Exp120: threshold stability for the plane and volume sources
+3D 16x16x16 xyz periodic, m_cert=24, plane x=1 and volume sources, 200k histories, thresholds k=n/1000, n/100, n/10
+pairwise Vuong z: >0 favors the row model over the column model
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| plane x=1 | GPD k=200 | xi=0.382 sig=2.32e-02 | 4.7611e+02 | - | 1.49 | -30.85 |
+| plane x=1 | Weibull k=200 | beta=0.273 c=4.03e+01 | 4.6673e+02 | -1.49 | - | -292.74 |
+| plane x=1 | lognormal k=200 | mu=-6.415 sig=0.821 | 6.5171e+02 | 30.85 | 292.74 | - |
+| plane x=1 | GPD k=2000 | xi=0.420 sig=8.33e-03 | 6.7351e+03 | - | 4.90 | -56.73 |
+| plane x=1 | Weibull k=2000 | beta=0.356 c=7.78e+01 | 6.5690e+03 | -4.90 | - | -410.50 |
+| plane x=1 | lognormal k=2000 | mu=-6.555 sig=0.559 | 8.4236e+03 | 56.73 | 410.50 | - |
+| plane x=1 | GPD k=20000 | xi=-0.048 sig=3.49e-02 | 6.4184e+04 | - | -95.47 | -175.61 |
+| plane x=1 | Weibull k=20000 | beta=0.338 c=2.13e+02 | 8.6555e+04 | 95.47 | - | -1375.42 |
+| plane x=1 | lognormal k=20000 | mu=-6.612 sig=0.346 | 1.0503e+05 | 175.61 | 1375.42 | - |
+| volume | GPD k=200 | xi=0.582 sig=5.01e-03 | 7.4270e+02 | - | 2.01 | -9.33 |
+| volume | Weibull k=200 | beta=0.468 c=1.33e+02 | 7.0785e+02 | -2.01 | - | -156.31 |
+| volume | lognormal k=200 | mu=-5.791 sig=0.339 | 8.9363e+02 | 9.33 | 156.31 | - |
+| volume | GPD k=2000 | xi=0.018 sig=2.82e-03 | 9.6362e+03 | - | 2.17 | -87.85 |
+| volume | Weibull k=2000 | beta=2.242 c=3.73e+02 | 9.4760e+03 | -2.17 | - | -36.16 |
+| volume | lognormal k=2000 | mu=-5.805 sig=0.185 | 1.1417e+04 | 87.85 | 36.16 | - |
+| volume | GPD k=20000 | xi=-0.268 sig=1.50e-01 | 2.2913e+04 | - | 60.21 | -356.55 |
+| volume | Weibull k=20000 | beta=1.618 c=1.08e+01 | 2.2281e+04 | -60.21 | - | -374.70 |
+| volume | lognormal k=20000 | mu=-2.612 sig=0.860 | 3.9670e+04 | 356.55 | 374.70 | - |
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (per threshold).
+- Vuong z: z>0 favors the ROW model over the COLUMN model; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
