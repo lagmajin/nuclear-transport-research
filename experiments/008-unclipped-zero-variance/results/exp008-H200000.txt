@@ -1,0 +1,30 @@
+Exp008: unclipped adjoint-driven direction biasing -> zero variance in 1D
+L=16 source=3 H=200000 qConst=0.75 qClamp=[0.05,0.95] baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_ref = 0.000903
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.001000 | 0.000071 | 1.373479 | 9.028660 | 0.174648 | 5731.522043 |
+| ImplicitCapture | 0.000901 | 0.000015 | -0.131837 | 42.276000 | 0.403515 | 44862.429451 |
+| DirBias-const | 0.000902 | 0.000002 | -0.551648 | 26.708455 | 0.325368 | 2510717.121834 |
+| DirBias-exact-clipped | 0.000903 | 0.000000 | -0.099993 | 30.330810 | 0.415650 | 202340672.319396 |
+| DirBias-exact-unclipped | 0.000903 | 0.000000 | -0.000414 | 30.610020 | 0.411132 | 437616216712815936.000000 |
+| DirBias-approx-clipped | 0.000903 | 0.000006 | -0.059135 | 90.787095 | 1.012312 | 108085.661406 |
+| DirBias-approx-unclipped | 0.000904 | 0.000006 | 0.103585 | 93.203020 | 1.017242 | 107666.074899 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.001000 T_ref=0.000903 se=0.000071 z=1.373479 -> OK
+- ImplicitCapture: mean=0.000901 T_ref=0.000903 se=0.000015 z=-0.131837 -> OK
+- DirBias-const: mean=0.000902 T_ref=0.000903 se=0.000002 z=-0.551648 -> OK
+- DirBias-exact-clipped: mean=0.000903 T_ref=0.000903 se=0.000000 z=-0.099993 -> OK
+- DirBias-exact-unclipped: mean=0.000903 T_ref=0.000903 se=0.000000 z=-0.000414 -> OK
+- DirBias-approx-clipped: mean=0.000903 T_ref=0.000903 se=0.000006 z=-0.059135 -> OK
+- DirBias-approx-unclipped: mean=0.000904 T_ref=0.000903 se=0.000006 z=0.103585 -> OK
+
+note: DirBias-exact-unclipped uses q=I[pos+1]/(I[pos-1]+I[pos+1]) with NO clip.
+      Zero-importance directions (q=0) are never sampled (r < cum false), so the
+      walk can only reach the right boundary -> every sample scores T_ref exactly.
+      Clip [0.05,0.95] reintroduces small probabilities for zero-importance directions,
+      breaking zero variance (Exp004 1D: SE~2e-7). Approx I (linear) never has zero
+      importance, so unclipped approx still has variance (quality of adjoint matters).

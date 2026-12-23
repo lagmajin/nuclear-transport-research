@@ -71,6 +71,10 @@
 
 - **結果（H=100k, `experiments/007-2d-grid-adjoint-bias/`）**: DirBias-adjoint-2D と DirBias-adjoint+WW-2D が **SE=0 でゼロ分散**を達成。全 100,000 根が `w=T_ref=0.024451` を返した（分散厳密に 0）。窓は不活性（RR/分割カウント 0、`m=wI=K` が常に帯内）。Analog (z=0.89, FOM 152k)、IC (z=0.17, 276k)、WW-2D (z=0.44, 555k) は通常の確率的挙動。**ゼロ分散は厳密随伴 + クリップなし（q=0 で零重要度方向を決して選ばない）の条件で成立**。Exp004 1D で SE~2e-7 だったのはクリップ `[0.05,0.95]` のため。近似随伴ではゼロ分散は成立しない（Exp004-approx FOM 102k）。Exp008 候補: (A) クリップなし 1D 確認、(B) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化、(C) 2D source biasing、(D) 流体/DSMC。
 
+## Exp008 — クリップなし随伴駆動方向バイアスのゼロ分散確認と近似随伴の影響【完了 2026-12-23】
+
+- **結果（H=200k, `experiments/008-unclipped-zero-variance/`）**: DirBias-exact-unclipped が SE~5e-12 で**実質ゼロ分散**を達成 (z≈-0.0004, FOM~4.38e17)。DirBias-exact-clipped は SE~2.2e-7 (FOM 2.02e8) でクリップが分散を reintroduce。DirBias-approx-clipped/unclipped は SE~6e-6 (FOM ~1.08e5) で不偏。**クリップなし厳密随伴 → ゼロ分散; クリップは ~2e-7 の分散を追加; 近似随伴は ~6e-6 で 27 倍悪い**。ゼロ分散の条件（厳密随伴 + クリップなし）とトレードオフを 1D で定量化。Exp009 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing, (C) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
