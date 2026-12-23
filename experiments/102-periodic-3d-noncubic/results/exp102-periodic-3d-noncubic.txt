@@ -1,0 +1,20 @@
+﻿Exp102: periodic boundary check on 3D non-cubic boxes
+boxes 32x16x16, 16x32x16, 16x16x32 with absorbing / x-periodic / y-periodic faces
+certified rule: delay 1.25x, spacing 1.25, probe 40 gated at prev < 1.20, accept rhoHigh<=0.95
+
+| box | boundary | m_pos | m_cert | certified | cert iters |
+|---|---|---|---|---|---|
+| 32x16x16 | absorbing | 32 | 99 | [4.0000e-01,9.4386e-01] | 466 |
+| 32x16x16 | x periodic | 17 | 55 | [4.8352e-01,9.4983e-01] | 175 |
+| 32x16x16 | y periodic | 32 | 99 | [5.3333e-01,9.4391e-01] | 452 |
+| 16x32x16 | absorbing | 16 | 40 | [9.4654e-01,9.4995e-01] | 316 |
+| 16x32x16 | x periodic | 9 | 30 | [5.6167e-01,9.4828e-01] | 271 |
+| 16x32x16 | y periodic | 16 | 40 | [9.4704e-01,9.4997e-01] | 335 |
+| 16x16x32 | absorbing | 16 | 40 | [9.3264e-01,9.4970e-01] | 227 |
+| 16x16x32 | x periodic | 9 | 24 | [9.3216e-01,9.5000e-01] | 172 |
+| 16x16x32 | y periodic | 16 | 40 | [9.3309e-01,9.4978e-01] | 238 |
+
+=== notes ===
+- +x from x=gx scores; other faces wrap when periodic, else absorb with score 0.
+- z is always absorbing here; the 16^3 cube results are in Exp061.
+- the certificate is exact for any positive start; only cost differs.
