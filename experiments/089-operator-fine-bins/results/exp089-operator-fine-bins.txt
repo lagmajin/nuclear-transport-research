@@ -1,0 +1,22 @@
+﻿Exp089: fine-bin convergence of the windowed second-moment operator
+1D chain 8 nodes, m=8 (window active) and m=30 (inactive), nb=32..256
+u_src/T^2 compared with the 1M-history MC reference
+
+T_ref=1.05923e-01, T_ref^2=1.12196e-02
+
+| m | nb | rho [lo, hi] | u_src no-cross | u_src cross | MC | cross/T^2 |
+|---|---|---|---|---|---|---|
+| 8 | 32 | [0.816715, 0.816715] | 1.2259e-02 | 2.5452e-02 | 1.9314e-02 | 2.2685 |
+| 8 | 64 | [0.816347, 0.816347] | 1.2191e-02 | 2.3958e-02 | 1.9314e-02 | 2.1354 |
+| 8 | 128 | [0.816224, 0.816224] | 1.2162e-02 | 2.3408e-02 | 1.9314e-02 | 2.0864 |
+| 8 | 256 | [0.816201, 0.816201] | 1.2159e-02 | 2.2896e-02 | 1.9314e-02 | 2.0407 |
+| 30 | 32 | [0.816250, 0.816250] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+| 30 | 64 | [0.816220, 0.816220] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+| 30 | 128 | [0.816206, 0.816206] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+| 30 | 256 | [0.816199, 0.816199] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+
+=== notes ===
+- 'cross' adds the split cross terms n(n-1)E[W_1]^2 to the rhs, which the
+  second moment of the summed history score requires.
+- with nb large the interpolation error vanishes; the remaining difference
+  from MC is then structural, not discretization.
