@@ -1,0 +1,69 @@
+Exp038: 3D nonseparable zero-start Jacobi residual correction vs dense exact
+S=5 seeds x H=20000 (pooled 100000), baseSeed=20261223
+16x16x16 (N=4096), layered a(y)+barrier slab x=10 (b=0.15), source (8,8,8)
+zero start f^0=0: f^m=sum_{j<m} K^j b >=0; strict positivity for m>=m_pos.
+T_ref=3.623608e-04, dense setup=1622630.700000 us
+
+zero-start positivity: m_pos=16 (min=8.107e-15), all m>=m_pos positive=yes, min over m>=m_pos=8.107e-15
+pre-wave m=15: nonpos>0, support minQ=0.000e+00 (support FAIL expected before wave covers grid)
+thresholds zero-start: m(1e-4)=49, m(1e-6)=79, m(1e-10)=140, m(1e-14)=205
+timing: Jacobi step=13.471 us, dense setup=1622630.700 us
+
+zero-start selected fields (3D, N=4096):
+| m | max|I-T| | minRaw | min q (support) | support |
+|---|---|---|---|---|
+| 16 | 1.464e-02 | 8.107e-15 | 2.400e-04 | OK |
+| 49 | 9.059e-05 | 1.369e-09 | 2.538e-02 | OK |
+| 79 | 9.306e-07 | 2.634e-09 | 2.542e-02 | OK |
+| 140 | 8.888e-11 | 2.730e-09 | 2.542e-02 | OK |
+| 205 | 8.852e-15 | 2.730e-09 | 2.542e-02 | OK |
+
+setup cost (zero-start admissible m*step vs dense exact):
+| tol | m zero | zero setup us | dense setup us | dense/zero |
+|---|---|---|---|---|
+| 1.0e-04 | 49 | 660.079000 | 1622630.700000 | 2458.237120 |
+| 1.0e-06 | 79 | 1064.209000 | 1622630.700000 | 1524.729353 |
+| 1.0e-10 | 140 | 1885.940000 | 1622630.700000 | 860.382992 |
+| 1.0e-14 | 205 | 2761.555000 | 1622630.700000 | 587.578629 |
+
+=== MC validation 16x16x16, S=5 seeds x H=20000 (pooled 100000) ===
+done: ImplicitCapture (z=-0.931, us/root=1.672)
+done: DirBias-zero(m=49,1e-4) (z=-0.340, us/root=0.796)
+done: DirBias-zero(m=79,1e-6) (z=0.057, us/root=0.806)
+done: DirBias-zero(m=140,1e-10) (z=-0.553, us/root=0.748)
+done: DirBias-zero(m=205,1e-14) (z=-0.611, us/root=0.818)
+done: DirBias-exact (z=0.000, us/root=0.793)
+
+| method | mean | SE | z(pooled) | z per-seed [min,max] | coll/root | us/root | FOM | check |
+|---|---|---|---|---|---|---|---|---|
+| ImplicitCapture | 3.5108e-04 | 1.2119e-05 | -0.931 | [-2.081, 0.516] | 96.503 | 1.672 | 5.0203e+03 | OK |
+| DirBias-zero(m=49,1e-4) | 3.6234e-04 | 4.7960e-08 | -0.340 | [-1.664, 1.454] | 29.836 | 0.796 | 7.1666e+08 | OK |
+| DirBias-zero(m=79,1e-6) | 3.6236e-04 | 1.2025e-09 | 0.057 | [-1.126, 0.809] | 30.075 | 0.806 | 1.1272e+12 | OK |
+| DirBias-zero(m=140,1e-10) | 3.6236e-04 | 3.4793e-13 | -0.553 | [-1.128, 0.389] | 30.079 | 0.748 | 1.4510e+19 | OK |
+| DirBias-zero(m=205,1e-14) | 3.6236e-04 | 4.4725e-17 | -0.611 | [-1.118, 0.403] | 30.079 | 0.818 | 8.0234e+26 | OK |
+| DirBias-exact | 3.6236e-04 | 0.0000e+00 | 0.000 | [0.000, 0.000] | 30.079 | 0.793 | inf | OK(zero-var) |
+
+path-weight quantiles (pooled 100000 histories):
+| method | q50 | q90 | q99 | q99.9 | max | top0.1% share |
+|---|---|---|---|---|---|---|
+| ImplicitCapture | 6.6470e-06 | 6.4809e-03 | 7.1790e-02 | 1.8530e-01 | 3.4868e-01 | 0.0610 |
+| DirBias-zero(m=49,1e-4) | 3.5806e-04 | 3.7653e-04 | 4.2225e-04 | 5.0228e-04 | 8.6127e-04 | 0.0015 |
+| DirBias-zero(m=79,1e-6) | 3.6226e-04 | 3.6265e-04 | 3.6387e-04 | 3.6645e-04 | 3.7528e-04 | 0.0010 |
+| DirBias-zero(m=140,1e-10) | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6237e-04 | 0.0010 |
+| DirBias-zero(m=205,1e-14) | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 0.0010 |
+| DirBias-exact | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 3.6236e-04 | 0.0010 |
+
+total time at relative accuracy (T = setup + H_needed * us/root):
+| method | setup us | T(rel 1e-2) | T(rel 1e-3) | T(rel 1e-4) | H_needed(1e-4) |
+|---|---|---|---|---|---|
+| ImplicitCapture | 0.00 | 1.992e+06 | 1.992e+08 | 1.992e+10 | 11915725562 |
+| DirBias-zero(m=49,1e-4) | 660.08 | 6.744e+02 | 2.055e+03 | 1.402e+05 | 175193 |
+| DirBias-zero(m=79,1e-6) | 1064.21 | 1.065e+03 | 1.066e+03 | 1.154e+03 | 111 |
+| DirBias-zero(m=140,1e-10) | 1885.94 | 1.887e+03 | 1.887e+03 | 1.887e+03 | 1 |
+| DirBias-zero(m=205,1e-14) | 2761.55 | 2.762e+03 | 2.762e+03 | 2.762e+03 | 1 |
+| DirBias-exact | 1622630.70 | 1.623e+06 | 1.623e+06 | 1.623e+06 | 1 |
+
+checks (pooled MC |z|<=3): ALL OK
+
+note: 3D 6-direction model. zero-start f^m=sum_{j<m}K^j b >=0;
+      support q>0 only for m>=m_pos (wave from x=gx face covers grid).
