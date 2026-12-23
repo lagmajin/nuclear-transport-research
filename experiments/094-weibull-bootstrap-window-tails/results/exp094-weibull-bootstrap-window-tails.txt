@@ -1,0 +1,17 @@
+﻿Exp094: Weibull beta bootstrap CI + window-enabled tails for all sources
+3D 16x16x16 xyz periodic, m_cert=24 field, 200k histories per row
+Hill xi (95% CI), Weibull shape beta (top 1%) with B=100 bootstrap CI
+
+| source | window | maxW/T | Hill xi | Hill CI | Weibull beta | beta boot CI |
+|---|---|---|---|---|---|---|
+| point (8,8,8) | off | 6.247e+01 | 0.397 | [0.390, 0.403] | 0.432 | [0.398, 0.464] |
+| point (8,8,8) | on | 1.697e+01 | 0.168 | [0.139, 0.198] | 0.655 | [0.630, 0.687] |
+| plane x=1 | off | 6.242e+00 | 0.024 | [0.023, 0.024] | 1.632 | [1.357, 1.974] |
+| plane x=1 | on | 6.444e+00 | 0.024 | [0.023, 0.024] | 1.634 | [1.304, 1.918] |
+| volume uniform | off | 1.365e+01 | 0.007 | [0.007, 0.007] | 9.090 | [4.365, 12.515] |
+| volume uniform | on | 1.368e+01 | 0.007 | [0.007, 0.007] | 9.442 | [4.515, 14.323] |
+
+=== notes ===
+- window W=f [0.1,4] for every source (inert when maxW/T < beta).
+- Weibull beta > 1 suggests a light/bounded tail; a power-law tail has beta -> 0.
+- beta CI: percentile bootstrap over histories, B=100.
