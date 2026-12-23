@@ -1,0 +1,12 @@
+﻿Exp062: MC validation of the 3D periodic stops
+3D 16x16x16, absorbing / x periodic / xyz periodic, S=5 x H=10000 MC at m_cert
+
+| boundaries | m_pos | m_cert | certified | probe | rho | var_th | sd_MC | sd/sd_th | z | maxW/T_ref |
+|---|---|---|---|---|---|---|---|---|---|---|
+| absorbing | 16 | 40 | [7.5306e-01,9.4953e-01] | 32 | 0.9322 | 2.068e-09 | 4.363e-05 | 0.960 | 0.289 | 5.872 |
+| x periodic | 9 | 24 | [9.2600e-01,9.4967e-01] | 40 | 0.9383 | 6.715e-07 | 8.391e-04 | 1.024 | 0.666 | 73.118 |
+| xyz periodic | 9 | 24 | [9.4168e-01,9.4987e-01] | 40 | 0.9465 | 8.227e-07 | 1.083e-03 | 1.194 | 0.725 | 153.377 |
+
+=== notes ===
+- m_cert cross-checks Exp061 (absorbing 40, x/xyz periodic 24).
+- MC |z|<=3 at rho>=1 is a false positive (Exp046/047).
