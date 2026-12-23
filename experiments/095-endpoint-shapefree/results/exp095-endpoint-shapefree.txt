@@ -1,0 +1,21 @@
+﻿Exp095: shape-free bounded-tail check + point-source window tail at H x4
+3D 16x16x16 xyz periodic, m_cert=24 field, S=5
+endpoint stability: maxW/T at H=40k vs 160k; R^2 of Weibull vs Pareto fits (top 1%)
+
+| source | window | H | maxW/T | Hill xi | Weibull R^2 | Pareto R^2 |
+|---|---|---|---|---|---|---|
+| point | off | 40k | 6.213e-02 | 0.397 | 0.983 | 0.998 |
+| point | off | 160k | 1.372e-01 | 0.394 | 0.987 | 0.999 |
+| point | on | 40k | 1.687e-02 | 0.168 | 0.999 | 0.979 |
+| point | on | 160k | 2.623e-02 | 0.157 | 1.000 | 0.981 |
+| plane x=1 | off | 40k | 9.256e-01 | 0.024 | 0.822 | 0.899 |
+| plane x=1 | off | 160k | 1.226e+00 | 0.026 | 0.827 | 0.906 |
+| volume | off | 40k | 7.482e-01 | 0.007 | 0.587 | 0.695 |
+| volume | off | 160k | 2.356e+00 | 0.007 | 0.434 | 0.543 |
+
+=== notes ===
+- maxW is divided by nothing here; compare the same row across H (40k vs 160k):
+  a bounded tail stabilizes, a heavy tail keeps growing.
+- Weibull fit: log(-log S) vs log W; Pareto fit: log S vs log W (top 1%).
+- the higher R^2 selects the better tail family (shape-free comparison).
+- the window is mean-preserving; it changes the weight distribution only.
