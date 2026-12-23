@@ -1,0 +1,17 @@
+﻿Exp096: Weibull vs Pareto tail families by a Vuong test + endpoint CI
+3D 16x16x16 xyz periodic, m_cert=24 field, 200k histories per source, k=n/100
+Vuong z>0 favors Pareto (GPD), z<0 favors Weibull; |z|>1.96 is significant
+a finite upper endpoint requires GPD xi<0 (CI reported)
+
+| source | k | GPD xi | xi 95% CI | endpoint? | Weibull beta | Vuong z | favored |
+|---|---|---|---|---|---|---|---|
+| point (8,8,8) | 2000 | 0.330 | [0.271, 0.388] | unbounded (xi>0) | 0.432 | 4.140 | Pareto |
+| plane x=1 | 2000 | 0.421 | [0.359, 0.483] | unbounded (xi>0) | 1.632 | 11.615 | Pareto |
+| volume uniform | 2000 | 0.365 | [0.305, 0.425] | unbounded (xi>0) | 9.090 | 3.964 | Pareto |
+
+=== notes ===
+- GPD exceedances over u (k-th weight), MLE by profile likelihood; CI
+  xi +/- 1.96 (1+xi)/sqrt(k).
+- Weibull-type tail S(t)=exp(-c t^beta) with beta from the log-log slope and
+  c calibrated by S(u)=k/n.
+- Vuong z = sqrt(k) mean(d) / sd(d), d = log f_GPD - log f_Weibull.
