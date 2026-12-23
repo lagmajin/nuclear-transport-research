@@ -1,0 +1,17 @@
+﻿Exp080: GPD tail fit on the top weights vs the Hill verdict
+2D 32x32, 200k histories per field; GPD shape xi (PWM) at k=500/2000/10000
+E[W^2] finite iff xi < 0.5; Hill xi at k=1% for comparison
+
+| m | rho (Exp) | Hill (1%) | GPD xi k=500 | k=2000 | k=10000 | GPD verdict (k=2000) |
+|---|---|---|---|---|---|---|
+| 32 | 11.4700 | 0.593 | 0.977 | 0.961 | 0.933 | infinite |
+| 49 | 1.2050 | 0.301 | 0.344 | 0.305 | 0.334 | finite |
+| 56 | 1.0710 | 0.212 | 0.289 | 0.306 | 0.270 | finite |
+| 66 | 0.9780 | 0.125 | 0.284 | 0.271 | 0.243 | finite |
+
+=== notes ===
+- GPD xi from probability-weighted moments of exceedances over the k-th weight;
+  a positive xi with xi<0.5 implies a finite second moment at the fitted tail.
+- the GPD fit extrapolates the shape, but the fitted tail still comes from the
+  observed sample; it cannot invent mass beyond the largest weight.
+- Hill (1%) reproduces Exp078/079.
