@@ -29,6 +29,9 @@ experiments/
 
 ## 現在の状況
 
+- **Exp034** の補助検証は [支持と二次モーメント](experiments/034-support-and-second-moment/README.md) を参照。抽象過程では正値混合だけで分散は保証されない。
+
+
 - **Exp001 完了（2026-12-23, H=2,000,000）**: 1D スラブ輸送でアナログ・暗黙的捕獲・IC+RR が解析参照解 `T_ref=0.037866` と `|z|≤2` で整合。重み補正を外した対照は吸収なしギャンブラー値 `0.461538` に一致し強いバイアス（z≈1202）。IC+RR は衝突数 42→25、FOM 改善。初回 H=400k で IC+RR の z=-2.71（95% CI がわずかに参照解を外れる）を H=2M で収束確認した経緯も記録。詳細は `experiments/001-implicit-capture-rr/README.md`。
 - **文献調査**: CADIS [Wagner & Haghighat 1998]、FW-CADIS [Wagner/Blakeman/Peplow 2007; Wagner/Peplow/Mosher 2014]、ADRRS [Vorba & Křivánek, ACM TOG 2016]、残差比トラッキング [Novák/Selle/Jarosz, TOG 2014]、パスガイディング、ゼロ分散理論、ORNL ハイブリッド法などの書誌・URL を `docs/references.md` に記録。
 - **重要な重複判定**: 随伴重要度による weight window・RR/分割・ゼロ分散理論の核→CG 橋渡しは ADRRS が既に実施済み。「CADIS/窓/随伴 RR&S を CG に新規導入する」という主張は行わない。新規性の候補は FW-CADIS 的大域的均一誤差、決定論ハイブリッド/DSA 的前処理、トラッキングとの組合せ、流体/DSMC 橋渡しに絞り、専用 related-work と証明・数値検証の後に主張する（`docs/01-survey.md` §4–§5、`docs/02-roadmap.md`）。
