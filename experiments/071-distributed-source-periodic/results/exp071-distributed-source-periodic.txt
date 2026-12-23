@@ -1,0 +1,15 @@
+﻿Exp071: distributed source in the 3D xyz-periodic medium
+3D 16x16x16 xyz periodic; point source vs plane source (x=1, all y,z)
+S=5 x H=10000 MC per source, field at m_cert
+
+m_pos=9, m_cert=24 (certified [9.4168e-01,9.4987e-01], tighten 1, scan 178)
+
+| source | nodes | T_src | var_th | mean/T_src | sd_MC | sd/sd_th | z | maxW/T_src |
+|---|---|---|---|---|---|---|---|---|
+| point (8,8,8) | 1 | 9.9488e-04 | 8.2265e-07 | 0.9995 | 8.645e-04 | 0.953 | -0.133 | 6.048e+01 |
+| plane x=1 (all y,z) | 256 | 1.4821e-01 | 1.9299e-03 | 0.9996 | 4.378e-02 | 0.997 | -0.298 | 2.690e+00 |
+
+=== notes ===
+- m_cert is source-independent (the M2 kernel depends only on the field).
+- var_th = E_src[u] - T_src^2 with u = (I-M2)^-1 rhs (dense solve).
+- maxW/T_src divides the analog max weight by the source-averaged T.
