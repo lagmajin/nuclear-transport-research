@@ -1,0 +1,36 @@
+﻿Exp084: adapting the window from the stop field's weight statistics
+fixed [0.1,4]/[0.1,2]/[0.1,1] vs R1 beta=max(2,frac(maxW)/8), R2 beta=frac(q99.9) (alpha=0.1)
+S=5 x H=10000 histories per variant
+
+=== 3D 16^3 xyz periodic (N=4096, m_cert=24, analog maxW=6.017e-02, q99.9=9.118e-03) ===
+| window | alpha | beta | maxW | mean cost | var*cost | vs analog |
+|---|---|---|---|---|---|---|
+| [0.1,4] (baseline) | 0.100 | 4.000e+00 | 0.013 | 33.1 | 1.5e-05 | 0.758 |
+| [0.1,2] | 0.100 | 2.000e+00 | 0.010 | 55.7 | 2.0e-05 | 0.962 |
+| [0.1,1] | 0.100 | 1.000e+00 | 0.006 | 110.0 | 2.0e-05 | 0.964 |
+| R1 maxW/8 | 0.100 | 7.564e+00 | 0.024 | 28.4 | 1.6e-05 | 0.774 |
+| R2 q99.9 | 0.100 | 9.169e+00 | 0.034 | 28.0 | 1.6e-05 | 0.801 |
+
+=== 2D 64x64 (N=4096, m_cert=157, analog maxW=3.389e-10, q99.9=2.636e-10) ===
+| window | alpha | beta | maxW | mean cost | var*cost | vs analog |
+|---|---|---|---|---|---|---|
+| [0.1,4] (baseline) | 0.100 | 4.000e+00 | 0.000 | 102.2 | 4.6e-22 | 1.000 |
+| [0.1,2] | 0.100 | 2.000e+00 | 0.000 | 102.2 | 4.6e-22 | 1.000 |
+| [0.1,1] | 0.100 | 1.000e+00 | 0.000 | 203.3 | 4.9e-22 | 1.076 |
+| R1 maxW/8 | 0.100 | 2.000e+00 | 0.000 | 102.2 | 4.6e-22 | 1.000 |
+| R2 q99.9 | 0.100 | 1.070e+00 | 0.000 | 102.4 | 4.5e-22 | 0.988 |
+
+=== 2D 32x32 line src aScale=2 (N=1024, m_cert=63, analog maxW=1.385e-13, q99.9=5.793e-14) ===
+| window | alpha | beta | maxW | mean cost | var*cost | vs analog |
+|---|---|---|---|---|---|---|
+| [0.1,4] (baseline) | 0.100 | 4.000e+00 | 0.000 | 73.5 | 4.1e-27 | 1.095 |
+| [0.1,2] | 0.100 | 2.000e+00 | 0.000 | 132.3 | 6.8e-27 | 1.837 |
+| [0.1,1] | 0.100 | 1.000e+00 | 0.000 | 263.5 | 1.1e-26 | 2.949 |
+| R1 maxW/8 | 0.100 | 2.000e+00 | 0.000 | 132.3 | 6.8e-27 | 1.837 |
+| R2 q99.9 | 0.100 | 4.403e+00 | 0.000 | 71.3 | 4.0e-27 | 1.060 |
+
+=== notes ===
+- R1 and R2 choose beta from the analog run of the same field, in units of the
+  sample mean (frac(maxW)=maxW/T_ref, frac(q99.9)=q99.9/T_ref); alpha stays 0.1.
+- var*cost is the sample variance times mean particle steps per history;
+  'vs analog' < 1 means the window improves efficiency.
