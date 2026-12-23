@@ -1,4 +1,4 @@
-﻿Exp103: distributed source in the x-periodic-only 3D medium
+﻿Exp104: distributed source in the x-periodic-only 3D medium
 3D 16x16x16 with the x direction periodic only; point source vs plane source (x=1, all y,z)
 S=5 x H=10000 MC per source, field at m_cert
 

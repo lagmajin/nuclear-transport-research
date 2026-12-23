@@ -1,4 +1,4 @@
-# Exp103 — x 周期のみの 3D 媒質での分布源と MC 検証
+# Exp104 — x 周期のみの 3D 媒質での分布源と MC 検証
 
 - 日付: 2026-12-24
 - 状態: 完了（3D 16×16×16、x 方向のみ周期、点源・面源、各 S=5×H=10,000）。
@@ -15,7 +15,7 @@ Exp071/072 は完全周期（xyz）媒質で分布源を検証した。本実験
 - 理論分散: `u=(I−M2)^{-1}rhs` を密解し、`var_th = E_src[u] − T_src²`。
 - MC: S=5×H=10k。
 
-## 2. 結果（生データ `results/exp103-distributed-source-xperiodic.txt`）
+## 2. 結果（生データ `results/Exp104-distributed-source-xperiodic.txt`）
 
 - m_pos=9、**m_cert=24**（証明区間 [0.9329, 0.9420]、締め 25、走査 154）。x 周期が支配的で、完全周期の Exp070/071 と同じ 24。
 
@@ -54,11 +54,11 @@ Exp071/072 は完全周期（xyz）媒質で分布源を検証した。本実験
 $env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
 & "C:\msys64\ucrt64\bin\g++.exe" -std=c++17 -O2 -Wall -Wextra -Wpedantic `
   -static-libgcc -static-libstdc++ `
-  "experiments\103-distributed-source-xperiodic\src\main.cpp" -o "build\exp103.exe"
-& "build\exp103.exe"
+  "experiments\104-distributed-source-xperiodic\src\main.cpp" -o "build\exp104.exe"
+& "build\exp104.exe"
 ```
 
-トップレベル CMakeLists に `exp103` を追加済み。実行時間は約 33 秒。seed は Exp042 と同じ `20261223 + 101·(si+1)`。
+トップレベル CMakeLists に `exp104` を追加済み。実行時間は約 33 秒。seed は Exp042 と同じ `20261223 + 101·(si+1)`。
 
 ## 7. 出典
 

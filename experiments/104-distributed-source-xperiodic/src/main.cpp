@@ -1,4 +1,4 @@
-// Exp103: distributed source in the x-periodic-only 3D medium.
+// Exp104: distributed source in the x-periodic-only 3D medium.
 // +x from x=gx scores, x=1 wraps, y/z faces absorb. Sources: point, plane x=1,
 // volume-uniform. MC (S=5 x H=10k) vs the source-averaged theoretical variance
 // E_src[u]-T_src^2 from the dense second-moment solve.
@@ -309,7 +309,7 @@ int main() {
     const std::uint64_t baseSeed = 20261223ULL;
     const double rhoTol = 0.95;
 
-    std::cout << "Exp103: distributed source in the x-periodic-only 3D medium\n";
+    std::cout << "Exp104: distributed source in the x-periodic-only 3D medium\n";
     std::cout << "3D 16x16x16 with the x direction periodic only; point source vs plane source (x=1, all y,z)\n";
     std::cout << "S=" << S << " x H=" << H << " MC per source, field at m_cert\n";
     std::cout << std::setprecision(6) << std::fixed;
