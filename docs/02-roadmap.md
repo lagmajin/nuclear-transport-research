@@ -155,6 +155,10 @@
 
 - **結果（3 ケース, H=50k, `experiments/028-total-time-same-accuracy/`）**: setup+MC の同一相対精度 (rel=1e-2/1e-3/1e-4) 総実行時間を比較。2D 8×8 では exact/separable-exact が setup 16–21us・ゼロ分散で全目標を支配（Case1 rel1e-4: sep-K7 0.001s vs expMid 16.57s, Analog 819s。Case2: residual-full16 0.003s ≈ dense-exact 0.004s, wave4k99 0.259s, yavgK5 2.275s, expMid 23.7s）。**3D 8×8×8 では分離 exact K16 が setup 15.8us + Hn=1 で全精度目標 1.6e-5s、dense-exact (setup 5.7ms) の ~350 倍速**。K8 0.001s@1e-3、K4 0.022s、IC 13.5s、Analog 23s。近似が total time で勝つのは大規模・非分離で dense 非現実的または低レイテンシ領域に限られる。全手法 |z|≤3 (ALL OK)。Exp029 候補: (A) 大規模 3D 非現実的 dense 領域での total time と crossover 実測、(B) マルチグリッド/ウェーブレット粗空間補正での残差補正加速、(C) 非負性を保証する残差補正設計。
 
+## Exp029 — マルチグリッド（Haar スケーリング Galerkin）残差補正 vs Jacobi【完了 2026-12-23】
+
+- **結果（2 ケース × 9 手法, H=50k, `experiments/029-multigrid-residual-correction/`）**: 非分離バリア媒質で Haar スケーリング粗空間の Galerkin MG V サイクル (8→4→2→1, 減衰 Jacobi ω=0.7 ν=2) を実装し Jacobi 残差補正と比較。**反復数では MG が 5–6 倍少ない** (err<1e-6: Jacobi m=39/40 vs MG c=6; c=8 で err 8.9e-9)。**しかし V サイクルは 11.6–13.0 Jacobi-step 相当（密 16×16 粗演算・確保・4 スムージング）で、実時間では Jacobi が 1.5–2.4 倍速い（1e-3..1e-6 全閾値で負の結果）**。全補正場 nonpos=0 (floor 不要)、|z|≤2.86 (ALL OK)、exact FOM=inf。FOM mg4 1.18e13/1.47e13、full32 4.65e13/9.05e12。実装最適化・大規模格子で逆転の余地。Exp030 候補: (A) 最適化 MG (事前確保・疎粗演算・双一次 prolongation・大格子) 、(B) 非負性を保証する残差補正設計、(C) 大規模 3D 非分離 total-time crossover。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

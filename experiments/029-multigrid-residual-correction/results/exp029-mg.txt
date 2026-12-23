@@ -1,0 +1,74 @@
+Exp029: multigrid (Haar-scaling Galerkin) residual correction vs Jacobi
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+V-cycle: pre/post damped Jacobi (omega=0.7, nu=2), Galerkin P^T L P, 8->4->2->1
+
+=== case: single x5 b=0.15 (T_ref=0.016034) ===
+convergence max|I-T|: Jacobi m=1,2,4,8,16,32: 1.712e-02 1.277e-02 6.776e-03 2.052e-03 2.237e-04 4.088e-06
+                       MG cycles c=1,2,4,8: 2.463e-03 3.911e-04 1.057e-05 8.899e-09
+timing: Jacobi step=0.335200 us, V-cycle=4.359000 us (13.004177 Jacobi-step units)
+| target err | Jacobi m | Jacobi us | MG c | MG us | Jacobi/MG time |
+|---|---|---|---|---|---|
+| 1.0e-03 | 11 | 3.687200 | 2 | 8.718000 | 0.422941 |
+| 1.0e-04 | 20 | 6.704000 | 3 | 13.077000 | 0.512656 |
+| 1.0e-05 | 29 | 9.720800 | 5 | 21.795000 | 0.446011 |
+| 1.0e-06 | 39 | 13.072800 | 6 | 26.154000 | 0.499839 |
+field diagnostics:
+| field | max|I-T| | min(I) | nonpos |
+|---|---|---|---|
+| yavgK5 | 3.126e-02 | 2.284e-04 | 0 |
+| full-16 | 2.237e-04 | 2.257e-04 | 0 |
+| full-32 | 4.088e-06 | 2.263e-04 | 0 |
+| mg-1 | 2.463e-03 | 2.616e-04 | 0 |
+| mg-2 | 3.911e-04 | 2.229e-04 | 0 |
+| mg-4 | 1.057e-05 | 2.264e-04 | 0 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.016300 | 0.000566 | 0.469920 | 6.459460 | 0.166992 | 9.922e+04 |
+| ImplicitCapture | 0.016417 | 0.000258 | 1.488355 | 23.346560 | 0.363790 | 2.232e+05 |
+| DirBias-exact | 0.016034 | 0.000000 | inf | 12.047420 | 0.292768 | inf |
+| DirBias-yavgK5 | 0.016039 | 0.000017 | 0.267304 | 12.255680 | 0.310808 | 5.505e+07 |
+| DirBias-full-16 | 0.016034 | 0.000000 | 0.222830 | 12.015180 | 0.325966 | 2.522e+11 |
+| DirBias-full-32 | 0.016034 | 0.000000 | 0.839847 | 12.023800 | 0.339388 | 4.647e+13 |
+| DirBias-mg-1 | 0.016035 | 0.000005 | 0.257501 | 12.219260 | 0.307524 | 6.973e+08 |
+| DirBias-mg-2 | 0.016034 | 0.000001 | 0.403388 | 12.056020 | 0.278884 | 1.925e+10 |
+| DirBias-mg-4 | 0.016034 | 0.000000 | -0.425986 | 12.021880 | 0.283162 | 1.182e+13 |
+
+=== case: double x5,7 b=0.15 (T_ref=0.010645) ===
+convergence max|I-T|: Jacobi m=1,2,4,8,16,32: 1.609e-02 1.091e-02 5.275e-03 1.470e-03 1.878e-04 5.326e-06
+                       MG cycles c=1,2,4,8: 4.105e-03 5.526e-04 9.178e-06 3.720e-09
+timing: Jacobi step=0.328600 us, V-cycle=3.801500 us (11.568777 Jacobi-step units)
+| target err | Jacobi m | Jacobi us | MG c | MG us | Jacobi/MG time |
+|---|---|---|---|---|---|
+| 1.0e-03 | 10 | 3.286000 | 2 | 7.603000 | 0.432198 |
+| 1.0e-04 | 19 | 6.243400 | 3 | 11.404500 | 0.547451 |
+| 1.0e-05 | 30 | 9.858000 | 4 | 15.206000 | 0.648297 |
+| 1.0e-06 | 40 | 13.144000 | 6 | 22.809000 | 0.576264 |
+field diagnostics:
+| field | max|I-T| | min(I) | nonpos |
+|---|---|---|---|
+| yavgK5 | 3.705e-02 | 1.517e-04 | 0 |
+| full-16 | 1.878e-04 | 1.654e-04 | 0 |
+| full-32 | 5.326e-06 | 1.516e-04 | 0 |
+| mg-1 | 4.105e-03 | 6.793e-05 | 0 |
+| mg-2 | 5.526e-04 | 1.361e-04 | 0 |
+| mg-4 | 9.178e-06 | 1.510e-04 | 0 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.010800 | 0.000462 | 0.335312 | 6.347660 | 0.146576 | 7.448e+04 |
+| ImplicitCapture | 0.010897 | 0.000189 | 1.338696 | 23.346560 | 0.383496 | 1.741e+05 |
+| DirBias-exact | 0.010645 | 0.000000 | inf | 11.264240 | 0.276386 | inf |
+| DirBias-yavgK5 | 0.010647 | 0.000014 | 0.135623 | 11.665960 | 0.286078 | 4.139e+07 |
+| DirBias-full-16 | 0.010645 | 0.000001 | 0.391576 | 11.309620 | 0.252838 | 1.067e+10 |
+| DirBias-full-32 | 0.010645 | 0.000000 | -1.295586 | 11.253100 | 0.268712 | 9.050e+12 |
+| DirBias-mg-1 | 0.010636 | 0.000003 | -2.858808 | 11.260760 | 0.272654 | 8.639e+08 |
+| DirBias-mg-2 | 0.010645 | 0.000001 | 0.407180 | 11.231600 | 0.272920 | 1.598e+10 |
+| DirBias-mg-4 | 0.010645 | 0.000000 | 0.915094 | 11.241480 | 0.261578 | 1.470e+13 |
+
+checks (all methods |z|<=3): ALL OK
+
+note: MG solves L e = -R with L=I-K via V-cycle (Haar-scaling coarse spaces,
+      Galerkin coarse operators P^T L P, damped Jacobi pre/post smoothing).
+      Jacobi full-m = m steps of f <- f - R (error operator K^m).
+      Sampling uses support-preserving floor (0.1% max) for interior neighbors.
