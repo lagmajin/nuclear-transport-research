@@ -1,0 +1,21 @@
+﻿Exp101: periodic boundary effects on 2D non-cubic shapes
+shapes 32x64, 64x32, 96x48 with absorbing / x-periodic / y-periodic faces
+certified rule: delay 1.25x, spacing 1.25, probe 40 gated at prev < 1.20, accept rhoHigh<=0.95
+
+| shape | boundary | m_pos | m_cert | certified | cert iters |
+|---|---|---|---|---|---|
+| 32x64 | absorbing | 32 | 79 | [6.5990e-01,9.4962e-01] | 245 |
+| 32x64 | x periodic | 17 | 44 | [9.3438e-01,9.4975e-01] | 363 |
+| 32x64 | y periodic | 32 | 79 | [7.2715e-01,9.4962e-01] | 285 |
+| 64x32 | absorbing | 64 | 157 | [9.2928e-01,9.4998e-01] | 592 |
+| 64x32 | x periodic | 33 | 84 | [9.3955e-01,9.4990e-01] | 393 |
+| 64x32 | y periodic | 64 | 157 | [9.3199e-01,9.4984e-01] | 591 |
+| 96x48 | absorbing | 96 | 235 | [9.3647e-01,9.4994e-01] | 964 |
+| 96x48 | x periodic | 49 | 154 | [4.0000e-01,9.2347e-01] | 761 |
+| 96x48 | y periodic | 96 | 235 | [9.3856e-01,9.4996e-01] | 973 |
+
+=== notes ===
+- +x from x=gx scores; other faces wrap when periodic, else absorb with score 0.
+- from Exp045/061: m_pos and m_cert are controlled by gx, so only x periodicity
+  is expected to matter (m_pos ~ gx/2+1, m_cert reduced).
+- the certificate is exact for any positive start; only cost differs.
