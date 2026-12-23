@@ -195,6 +195,10 @@
 
 - **結果（32×32, 3 バリア配置 × 9 場, S=5×10k=50k/場, `experiments/039-residual-variance-predictor/`）**: m1=max|r|/T_ref, m2=max|r_i|/max(|f_i|,δ=1e-9), m3=Σv_i|r_i|/(v.b), m3s=|Σv_i r_i|/(v.b) (v は L^T v=e_src; v.b=T_ref を diff≤3.4e-21 で確認)。全 27 場 support OK、**MC pooled |z|≤3 ALL OK**。**順位予測**: 配置内 m1/m3/m3s Spearman 1.000 (A/B/C)、m2 0.976/1.000/0.976; pooled n=24: **m3/m3s 0.999, m1 0.982, m2 0.962**。**大きさ(log)予測**: Pearson(log10) m2 0.982–0.985 最良、m1 0.973–0.980、m3 0.930–0.935。m3 と m3s は全場で数値一致（符号がほぼ揃う）。δ=1e-9 固定は m2 の順位を飽和させ得る（負の側面）。v の dense 求解は T と同程度コスト → 安価な MC/代理近似が必要（未解決）。**上界の証明なし（経験的指標）**。Issue #2 の二次モーメント方程式の実モデル照合は未実施。Exp040 候補: (A) v の MC/代理近似で m3 の予測性能・コスト検証、(B) 二次モーメント方程式の実モデル照合、(C) 多様な近似場・3D・分布源での頑健性と反例、(D) PR #3 (Exp034) リベース後レビュー。
 
+## Exp040 — 訪問頻度 v の安価な Neumann 近似による残差指標（Issue #2 続き）【完了 2026-12-23】
+
+- **結果（32×32, 3 配置 × 9 場, S=5×10k=50k/場, `experiments/040-visit-frequency-approximation/`）**: v の Neumann 打ち切り v_K=Σ_{j≤K}(K^T)^j e_src を検証（ALL OK）。**K=5,10 は source-右境界距離 16 未満で vK.b=0（正規化不能、相関 0）→ K≥距離が必要**。**K=20: relErrV 8.5e-3, vK.b/T_ref 3.3–3.6e-4, コスト dense の 0.23–0.41%（ktUs ~2.0–2.5µs vs dense 14–18ms）, m1K Spearman 1.000/Pearson 0.973–0.980, m3K Spearman 1.000/Pearson 0.924–0.930（exact v 0.930–0.935 とほぼ同等）**。K=40 relErr 5.5e-4, vK.b/T 0.24–0.28, cost 0.44–0.82%；K=80 vK.b/T ~0.97；K=160 1.000。pooled n=24: K=20 m1K 0.99/0.98, m3K 1.00/0.93。注: m3 の停止指標を O(N) 近似で実用計算可能（Exp039 の v dense 求解コストの欠点を解消）。副作用: K=20 の vK.b は T_ref の 1/3000 程度で絶対値は exact m3 と不一致（順位のみ検証）。Exp041 候補: 実モデルでの二次モーメント方程式 (I−M2)u=rhs, ρ(M2)<1 判定と MC 分散照合（Issue #2 残タスク）。
+
 ## フィードバック（GitHub Issue/PR）バックログ
 
 - **Issue #1 (OPEN, 2026-12-23, @lagmajin)**: 「Exp031: 32×32 の負値384点に対し、遷移確率の混合で支持を確保する対照実験」（無害な研究提案としてバックログ追加、**対応済み: Exp033, commit 57a8fee, 結果コメント済み**）。
