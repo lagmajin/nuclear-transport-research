@@ -1,0 +1,26 @@
+﻿Exp073: source position/extent sweep vs window benefit (3D periodic)
+3D 16x16x16 xyz periodic, field at m_cert, window W=f [0.1,4], S=5 x H=10000 per source and variant
+
+m_pos=9, m_cert=24 (certified [9.4168e-01,9.4987e-01])
+
+| source | nodes | T_src | var_th | an: sd 比 | an: z | an: maxW/T | an: vc | win: sd 比 | win: z | win: maxW/T | win: vc | vc 比 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| point x=1 | 1 | 2.0135e-01 | 5.9577e-05 | 0.867 | -2.584 | 2.816e+00 | 3.223e-04 | 0.867 | -2.584 | 2.816e+00 | 3.223e-04 | 1.000 |
+| point x=4 | 1 | 1.7508e-02 | 1.8227e-05 | 0.883 | -1.912 | 1.289e+01 | 2.424e-04 | 0.845 | -2.286 | 1.092e+01 | 2.223e-04 | 0.917 |
+| point x=8 | 1 | 9.9488e-04 | 8.2265e-07 | 0.953 | -0.133 | 6.048e+01 | 2.044e-05 | 0.754 | -0.910 | 1.289e+01 | 1.550e-05 | 0.758 |
+| point x=12 | 1 | 1.7245e-02 | 1.0185e-05 | 1.058 | 0.652 | 2.073e+01 | 1.940e-04 | 0.957 | 0.340 | 1.143e+01 | 1.586e-04 | 0.818 |
+| point x=16 | 1 | 4.4974e-01 | 5.0724e-05 | 0.997 | 0.720 | 2.348e+00 | 1.849e-04 | 0.997 | 0.720 | 2.348e+00 | 1.849e-04 | 1.000 |
+| plane x=1 | 256 | 1.4821e-01 | 1.9299e-03 | 0.997 | -0.298 | 2.690e+00 | 1.203e-02 | 0.997 | -0.298 | 2.690e+00 | 1.203e-02 | 1.000 |
+| cube 2^3 | 8 | 1.0499e-03 | 8.9897e-07 | 0.875 | -0.459 | 3.984e+01 | 1.812e-05 | 0.801 | 0.426 | 1.736e+01 | 1.754e-05 | 0.968 |
+| cube 4^3 | 64 | 1.3903e-03 | 1.2821e-06 | 0.893 | -0.143 | 3.443e+01 | 2.550e-05 | 0.862 | 0.440 | 2.513e+01 | 2.633e-05 | 1.032 |
+| cube 8^3 | 512 | 4.4207e-03 | 2.4502e-05 | 1.043 | -0.832 | 7.348e+01 | 5.875e-04 | 0.993 | -0.507 | 3.872e+01 | 5.632e-04 | 0.959 |
+| volume uniform | 4096 | 5.4641e-02 | 9.8864e-03 | 0.998 | -0.018 | 9.341e+00 | 1.496e-01 | 0.999 | 0.123 | 9.341e+00 | 1.546e-01 | 1.034 |
+
+Pearson r(log10 T_src, log10 vc ratio) = 0.408 over 10 sources
+Pearson r(log10 relvar, log10 vc ratio) = -0.108
+window helps (vc ratio<1) in 5/10 sources
+
+=== notes ===
+- m_cert is source-independent; T_src = E_src[T] is available from the adjoint
+  field at the source nodes (cheap source-side indicator).
+- an = analog, win = window; vc 比 = window/analog var*cost.
