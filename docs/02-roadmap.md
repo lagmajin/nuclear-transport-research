@@ -175,9 +175,9 @@
 
 - **結果（32×32 非分離バリア、S=5 seeds×H=20k=pooled 100k、`experiments/033-mixture-support-control/`）**: Issue #1 の提案を実装。qg は正の部分の正規化（Zg=0 は q0 フォールバック）、q0=1/4、q=(1−η)qg+ηq0、重み分母は実際の q（w*=0.25/q）。支持条件は min q=η/4 で OK。**制御: exact T への mixture η=0.001/0.01/0.05 は |z|≤0.42、Jacobi 正値場への mixture η=0.001 は z=0.942 → 実装は正しく不偏**。**MG(1e-4) 場（非pos 384）への mixture は η=0.001 z=-9.808、η=0.01 z=-3.697 で pooled |z|≤3 に失敗**（heavy-tail/有限サンプル; 支持回復遷移の重み ~1/η）。η=0.05 は pooled z=-1.995 だが per-seed [-4.301,0.419]、FOM 2.98e6 で yavg 7.79e6 より悪化。MG-naive z=-9.136 FAILED。floor0.1% z=-0.945 FOM 6.10e3、damped z=-0.622 FOM 8.54e6、cpos z=0.189 FOM 4.61e5。**Jacobi(1e-4) が最良正値実用場 (FOM 1.19e9, z=0.800, T(1e-4)=8.45e4µs)**、exact ゼロ分散 (T=1.87e4µs, setup dense 18.68ms)。経路重み max: mix η=.05 8.74e-4 vs yavg 1.61e-5。setup 償却 crossover K（setup 1146.6µs / 1508µs）: 1e-4 43.7/57.5、1e-6 21.7/28.6、1e-3 237/312 RHS。結論: 混合は支持を保証するが MG 負値場では heavy-tail で実用にならず、正値 Jacobi 場の方が圧倒的に良い（Issue の有限分散注意を数値実証）。Exp034 候補: (A) 非負制約付き MG、(B) 正値 Jacobi 場の高精度化 m=30→128、(C) mixture の分割/RR 等の分散低減（重みクリップは C のため不可）、(D) 64×64・3D scaling。
 
-## Exp034 — 支持と二次モーメントの補助検証
+## Exp034 — 支持と二次モーメントの補助検証【完了 2026-12-24、PR #3 マージ】
 
-- Exp033 と独立した二択過程で、正の遷移確率と有限二次モーメントの条件を検算する。結果は experiments/034-support-and-second-moment/README.md を参照。
+- **結果（抽象二択過程、`experiments/034-support-and-second-moment/`）**: 提案継続確率 q・基準 p・K 回上限で `E[W²]=(1−p)²/(1−q)Σ_{n<K}(p²/q)^n+(p²/q)^K`。**q>0（支持確保）でも q≤p² なら K 増大で二次モーメントは発散**（p=0.9,q=0.5: K=8 の 48.9 → K=64 の 2.65e13）。q>p² なら有限（q=0.82: 2.93）。混合 q=(1−η)0.5+ηp では η=0.01 の q=0.504 が p²=0.81 を下回り発散域。MC 検算（p=0.6,q=0.5,K=12,N=400k）は mean 1.00049、z=0.824 で E[W²]=1.14008 と整合。分類: 解析 A、重み補正 B。Exp033 の heavy-tail 所見と整合し、Issue #1 の「局所支持だけでは有限分散を保証しない」を抽象モデルで実証。再現: warning-free ビルドで決定的な列は results/exp034.txt と一致（タイミング列のみ機械依存）。
 
 ## Exp035 — Jacobi 残差補正の非負性・支持の保証と正値場の高精度化【完了 2026-12-23】
 
@@ -346,11 +346,12 @@
   - **2026-12-23: 近似場 f での窓の検証完了 → Exp064 (commit 814bbb0) の結果を Issue #2 にコメント報告済み**（https://github.com/lagmajin/nuclear-transport-research/issues/2#issuecomment-7999139765）。要点: f でも var×cost は analog の −50%（1.618e-05、T 版の 88% の効率・同等コスト）、maxW/T_ref は 8.55–14.2 とよく抑えられる。窓はスケール不変なので f(src) の 0.30 倍ずれは無影響。
   - **2026-12-23: 他の場での窓の検証完了 → Exp065 (commit 3b78c7b) の結果を Issue #2 にコメント報告済み**（https://github.com/lagmajin/nuclear-transport-research/issues/2#issuecomment-7999254234）。要点: 窓の効果は裾の重さに依存。2D 64×64 停止場（maxW=1.38）は不発、線源 aScale=2（maxW=10.45）は analog が最良で窓は悪化。3D 周期場（maxW=153）の半減と対照的で、窓の有効化判定が必要。
   - **2026-12-23: 窓の有効化判定の検証完了 → Exp066 (commit c5d479d) の結果を Issue #2 にコメント報告済み**（https://github.com/lagmajin/nuclear-transport-research/issues/2#issuecomment-7999427466）。要点: pilot maxW 判定は失敗（pilot の max は H 依存で 28–40、全実行は 153。しかもコスト 40%）。**停止証明で既に得られる ρ>0.93 の判定は無料で有効**（3D で 1.32 倍、64×64 中立、線源で悪化回避）。
-- **PR #3 (OPEN, 2026-12-23, @lagmajin, branch `research/exp034-support-second-moment`)**: 「Exp034: 支持と二次モーメントの違いを二択過程で検証」（無害・有益な補助検証として**受理方針、ただし保留**）。
+- **PR #3 (MERGED 2026-12-24, @lagmajin, branch `research/exp034-support-second-moment`, mergeCommit 7aaddf3)**: 「Exp034: 支持と二次モーメントの違いを二択過程で検証」（無害・有益な補助検証として受理・マージ）。
   - 内容: 抽象的二択過程（継続確率 p、提案 q、K 回上限）で `E[W²]=(1-p)²/(1-q)Σ_{n=0}^{K-1}(p²/q)^n+(p²/q)^K` を解析し、q>0 でも q≤p² なら K 増大で発散することを示す。p=.9, q=.5 で K=8 の 48.9 から K=64 の 2.65e13 へ増大。MC 検算 (p=.6,q=.5,K=12,N=400k: mean 1.00049, z=0.824)。「抽象モデルの結果であり Exp033 の分散が発散する結論ではない」と注記済み。
   - **保留理由**: 本 PR は `experiments/034-support-and-second-moment/` と CMake target `exp034` を使用。本日 master 側の別実験（Jacobi 残差補正の非負性・高精度化）は番号衝突を避けて Exp035 にリネームしたため、Exp034 は本 PR 用に空けてある。しかし PR は古い master 基点で docs/02-roadmap.md・docs/references.md・README.md・CMakeLists.txt が現在の master と CONFLICTING。**PR ブランチを最新 master へリベースし、docs 衝突を解消した後に再確認してマージする**。
   - 分類: 二択過程の解析は A（厳密計算）、重み補正の平均保存は B。不偏性・発散条件は Exp033 の heavy-tail 所見と整合。
   - **2026-12-23: 対応方針・保留理由を PR #3 にコメント返信済み**（https://github.com/lagmajin/nuclear-transport-research/pull/3#issuecomment-7992192045）。リベース・衝突解消待ち。
+  - **2026-12-24: リベース・レビュー・マージ完了**。最新 master へリベース（CMakeLists.txt と docs/02-roadmap.md の衝突を解消）し、数学・MC 検算・分類・warning-free ビルド・results 一致を確認して fast-forward マージ（7aaddf3）。レビュー記録は PR #3 にコメント済み（https://github.com/lagmajin/nuclear-transport-research/pull/3#issuecomment-7999598687）。
 
 ## 継続的な進め方
 
