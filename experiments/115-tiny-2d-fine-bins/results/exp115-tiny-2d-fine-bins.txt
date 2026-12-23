@@ -1,0 +1,17 @@
+﻿Exp115: is the 2D finiteness certificate a binning artifact? (nb=4..32, m=4)
+Collatz-certified rho, dense u vs MC E[sum W^2] (no-cross) and E[(sum W)^2]
+S=5 x H=100000 histories
+
+T_ref=4.78967e-02
+
+| m | nb | D | rho analog | rho window [lo, hi] | <1? | u dense/T^2 | MC sumW^2/T^2 | MC (sumW)^2/T^2 |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 4 | 64 | 1.1293 | [7.255827e-01, 7.255827e-01] | yes | 9.8983e-01 | 9.5859e-01 | 2.4532e+00 |
+| 4 | 8 | 128 | 1.1293 | [6.818014e-01, 6.818014e-01] | yes | 8.7192e-01 | 9.5859e-01 | 2.4532e+00 |
+| 4 | 16 | 256 | 1.1293 | [6.847800e-01, 6.847800e-01] | yes | 1.1160e+00 | 9.5859e-01 | 2.4532e+00 |
+| 4 | 32 | 512 | 1.1293 | [6.658904e-01, 6.658904e-01] | yes | 9.5501e-01 | 9.5859e-01 | 2.4532e+00 |
+
+=== notes ===
+- the no-cross operator should match MC sumW^2; MC (sumW)^2 is the full
+  second moment, which additionally needs the (blocked) cross terms.
+- Collatz [lo,hi] with hi<1 certifies a finite second moment.
