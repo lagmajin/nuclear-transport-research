@@ -1,0 +1,16 @@
+﻿Exp091: tail validation on distributed sources
+3D 16x16x16 xyz periodic, field at m_cert=24, S=5 x H=40k per source
+Hill xi with 95% CI; E[W^2] finite iff xi<0.5
+
+| source | nodes | positives | k* | xi | 95% CI | xi<0.5? |
+|---|---|---|---|---|---|---|
+| point (8,8,8) | 1 | 200000 | 16634 | 0.397 | [0.390, 0.403] | yes |
+| plane x=1 | 256 | 200000 | 19960 | 0.024 | [0.023, 0.024] | yes |
+| volume uniform | 4096 | 200000 | 2688 | 0.007 | [0.007, 0.007] | yes |
+
+=== notes ===
+- Hill xi from the pooled weights of each source distribution.
+- xi >= 0.5 means E[W^2] is infinite (tail index <= 2); xi < 0.5 is
+  consistent with finite variance.
+- the source changes the weight distribution even though the M2 kernel
+  (and hence m_cert) does not.
