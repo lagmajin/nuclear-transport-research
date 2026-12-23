@@ -1,0 +1,15 @@
+﻿Exp093: tail index with the window enabled + Weibull bounded-tail estimate
+3D 16x16x16 xyz periodic, m_cert=24 field, 200k histories per row
+Hill xi (95% CI), GPD MLE (k=2000), Weibull shape beta (top 1%)
+
+| source | window | maxW/T | q99.9/T | Hill xi | Hill CI | GPD (k=2000) | Weibull beta |
+|---|---|---|---|---|---|---|---|
+| point (8,8,8) | off | 6.247e+01 | 9.265 | 0.397 | [0.390, 0.403] | 0.377 | 0.432 |
+| point (8,8,8) | on | 1.697e+01 | 7.434 | 0.168 | [0.139, 0.198] | 0.283 | 0.655 |
+| plane x=1 | off | 6.242e+00 | 1.639 | 0.024 | [0.023, 0.024] | 0.060 | 1.632 |
+| volume uniform | off | 1.365e+01 | 8.271 | 0.007 | [0.007, 0.007] | 0.007 | 9.090 |
+
+=== notes ===
+- window W=f [0.1,4] on the point source; the others are analog only.
+- GPD(k=2000) column is the Hill value at k=2000 (threshold analogue).
+- Weibull beta > 1 suggests a light/bounded tail; a power-law tail has beta -> 0.
