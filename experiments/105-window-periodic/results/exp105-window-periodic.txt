@@ -1,0 +1,17 @@
+﻿Exp105: RR/splitting window with periodic boundaries (x periodic)
+3D 16x16x16 with the x direction periodic only; point source vs plane source (x=1, all y,z)
+S=5 x H=10000 MC per source and variant, field at m_cert
+
+m_pos=9, m_cert=24 (certified [9.3290e-01,9.4203e-01], tighten 25, scan 154)
+
+| source | variant | T_src | mean/T_src | sd/sd_th | z | Hill xi | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| point (8,8,8) | analog | 9.7160e-04 | 0.9981 | 0.949 | -0.544 | 0.380 | 5.987e+01 |
+| point (8,8,8) | window | 9.7160e-04 | 0.9996 | 0.798 | -0.138 | 0.209 | 1.855e+01 |
+| plane x=1 (all y,z) | analog | 1.3113e-01 | 1.0009 | 0.999 | 0.497 | 0.020 | 2.878e+00 |
+| plane x=1 (all y,z) | window | 1.3113e-01 | 1.0009 | 0.999 | 0.497 | 0.020 | 2.878e+00 |
+
+=== notes ===
+- m_cert is source-independent (the M2 kernel depends only on the field).
+- var_th = E_src[u] - T_src^2 with u = (I-M2)^-1 rhs (dense solve).
+- maxW/T_src divides the analog max weight by the source-averaged T.
