@@ -1,0 +1,29 @@
+﻿Exp068: combined window-activation criterion (rho margin + field quality)
+3D 16^3 xyz periodic field ladder, window W=f [0.1,4], S=5 x H=10000 histories per variant
+
+| m | rho | m2 (rel. residual) | dyn range | var*cost analog | var*cost window | ratio | helps? |
+|---|---|---|---|---|---|---|---|
+| 16 | 1.1474 | 4.5408e-01 | 1.7596e-05 | 2.7768e-04 | 3.2654e-04 | 1.176 | no |
+| 20 | 1.0087 | 2.3851e-01 | 4.4836e-05 | 3.6932e-04 | 6.0023e-05 | 0.163 | yes |
+| 24 | 0.9465 | 1.3919e-01 | 7.3786e-05 | 3.2086e-05 | 1.6181e-05 | 0.504 | yes |
+| 28 | 0.9148 | 8.5398e-02 | 9.7699e-05 | 6.2120e-06 | 5.7100e-06 | 0.919 | yes |
+| 32 | 0.8977 | 5.3693e-02 | 1.1510e-04 | 2.2893e-06 | 2.3488e-06 | 1.026 | no |
+| 40 | 0.8829 | 2.1728e-02 | 1.3482e-04 | 3.6834e-07 | 3.6834e-07 | 1.000 | no |
+| 49 | 0.8776 | 7.7677e-03 | 1.4375e-04 | 4.5898e-08 | 4.5898e-08 | 1.000 | no |
+| 79 | 0.8752 | 1.9891e-04 | 1.4844e-04 | 2.8965e-11 | 2.8965e-11 | 1.000 | no |
+
+=== criteria ===
+| criterion | activated at m | false pos | false neg | geomean regret |
+|---|---|---|---|---|
+| A: rho>0.90 | 16 20 24 28 | 1 | 0 | 1.020 |
+| B: rho>0.90 & m>=1.25*m_pos | 20 24 28 | 0 | 0 | 1.000 |
+| C: rho>0.90 & m2<1 | 16 20 24 28 | 1 | 0 | 1.020 |
+| D: rho>0.90 & dyn>1e-12 | 16 20 24 28 | 1 | 0 | 1.020 |
+| E: rho>0.90 & m2<0.30 | 20 24 28 | 0 | 0 | 1.000 |
+
+=== notes ===
+- helps? is the ground truth from 50k-history var*cost (analog vs window).
+- m2 = max_i |r_i| / max(|f_i|, 1e-9*max f); dyn range = min f / max f.
+- regret = achieved var*cost / best available var*cost for that field;
+  the geomean over fields summarizes a criterion (1.0 = perfect).
+- the window uses W=f, scale-free via f at the source.
