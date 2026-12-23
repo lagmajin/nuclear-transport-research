@@ -17,7 +17,8 @@ FOM（分散・時間の効率指標）は不偏推定に対してのみ意味�
 ```
 docs/
   01-survey.md        # 手法サーベイ、A/B/C 分類、重複判定、有望な組合せ（仮説）
-  02-roadmap.md       # 実験バックログ Exp000–006 と継続方針
+  02-roadmap.md       # 実験バックログと継続方針
+  03-second-moment-thread.md # 二次モーメント・停止則・分散制御スレッドのまとめ
   references.md       # 出典・URL・一次/二次/要確認・検索失敗ログ
 experiments/
   README.md           # 実験管理ルール
