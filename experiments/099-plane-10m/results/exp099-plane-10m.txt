@@ -1,0 +1,19 @@
+﻿Exp099: plane-source tail at H=10M (Hill and GPD over k)
+3D 16x16x16 xyz periodic, m_cert=24 field, S=5 x 2M = 10M histories
+Hill and GPD xi(k) with 95% CIs over k; a common plateau would resolve
+the Exp096 disagreement (Hill 0.02-0.40 vs GPD 0.33-0.42 for the distributed sources)
+
+| source | k | Hill xi | Hill 95% CI | GPD xi | GPD 95% CI |
+|---|---|---|---|---|---|
+| plane x=1 | 1000 | 0.198 | [0.186, 0.211] | 0.384 | [0.298, 0.469] |
+| plane x=1 | 5000 | 0.147 | [0.142, 0.151] | 0.373 | [0.335, 0.411] |
+| plane x=1 | 10000 | 0.124 | [0.121, 0.126] | 0.380 | [0.353, 0.407] |
+| plane x=1 | 20000 | 0.104 | [0.103, 0.106] | 0.371 | [0.352, 0.390] |
+| plane x=1 | 50000 | 0.081 | [0.080, 0.081] | 0.381 | [0.368, 0.393] |
+
+=== notes ===
+- Hill and GPD use the same threshold u = the k-th weight; CIs are asymptotic
+  (Hill: xi/sqrt(k), GPD: (1+xi)/sqrt(k)).
+- a k-range where Hill and GPD agree and are flat would be a reliable tail
+  index; the Exp096 disagreement was at k=n/100.
+- E[W^2] finite iff xi < 0.5.
