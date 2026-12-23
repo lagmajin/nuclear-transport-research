@@ -1,0 +1,46 @@
+Exp020: separable-surrogate K-mode adjoint in a NON-separable medium
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+true absorption: layer a(y)=0.20/0.10 + barrier +0.15 at x=5
+T_ref(source) = 0.016034 (dense true-model reference)
+field diagnostics vs true T:
+| field | kappa_eff | max|I-T| | I(src) |
+|---|---|---|---|
+| yavg-K1 | 0.842515 | 1.999e-01 | 0.019288 |
+| yavg-K3 | 0.842515 | 7.187e-02 | 0.018620 |
+| yavg-K5 | 0.842515 | 3.126e-02 | 0.018673 |
+| yavg-K7 | 0.842515 | 2.610e-02 | 0.018672 |
+| layer-K5 | 0.789013 | 1.826e-02 | 0.024453 |
+| exp-kMid | 0.654900 | 2.237e-01 | 0.037836 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.016300 | 0.000566 | 0.469920 | 6.459460 | 0.158806 | 104339.641487 |
+| ImplicitCapture | 0.016417 | 0.000258 | 1.488355 | 23.346560 | 0.406352 | 199789.867159 |
+| DirBias-exact | 0.016034 | 0.000000 | inf | 12.047420 | 0.257076 | inf |
+| DirBias-yavg-K1 | 0.016026 | 0.000040 | -0.206093 | 12.197060 | 0.251070 | 12704859.292116 |
+| DirBias-yavg-K3 | 0.016039 | 0.000020 | 0.277923 | 12.304500 | 0.250826 | 52741092.794068 |
+| DirBias-yavg-K5 | 0.016043 | 0.000017 | 0.530389 | 12.308540 | 0.234372 | 73008925.281540 |
+| DirBias-yavg-K7 | 0.016015 | 0.000017 | -1.083425 | 12.258560 | 0.237934 | 71453167.978158 |
+| DirBias-layer-K5 | 0.016034 | 0.000020 | -0.001377 | 13.019380 | 0.257730 | 48780576.298377 |
+| DirBias-exp-kMid | 0.016052 | 0.000049 | 0.375270 | 15.360940 | 0.297480 | 7267801.736380 |
+| DirBias-linear | 0.016117 | 0.000160 | 0.520686 | 41.062380 | 0.906602 | 224145.666677 |
+| DirBias-const-3to1 | 0.015995 | 0.000085 | -0.460447 | 13.621360 | 0.230100 | 3065547.048391 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.016300 T_ref=0.016034 se=0.000566 z=0.469920 -> OK
+- ImplicitCapture: mean=0.016417 T_ref=0.016034 se=0.000258 z=1.488355 -> OK
+- DirBias-exact: mean=0.016034 T_ref=0.016034 se=0.000000 z=inf -> OK
+- DirBias-yavg-K1: mean=0.016026 T_ref=0.016034 se=0.000040 z=-0.206093 -> OK
+- DirBias-yavg-K3: mean=0.016039 T_ref=0.016034 se=0.000020 z=0.277923 -> OK
+- DirBias-yavg-K5: mean=0.016043 T_ref=0.016034 se=0.000017 z=0.530389 -> OK
+- DirBias-yavg-K7: mean=0.016015 T_ref=0.016034 se=0.000017 z=-1.083425 -> OK
+- DirBias-layer-K5: mean=0.016034 T_ref=0.016034 se=0.000020 z=-0.001377 -> OK
+- DirBias-exp-kMid: mean=0.016052 T_ref=0.016034 se=0.000049 z=0.375270 -> OK
+- DirBias-linear: mean=0.016117 T_ref=0.016034 se=0.000160 z=0.520686 -> OK
+- DirBias-const-3to1: mean=0.015995 T_ref=0.016034 se=0.000085 z=-0.460447 -> OK
+
+note: MC always runs on the TRUE non-separable medium (a(y)+barrier at x=5).
+      Fields are separable surrogates built from s~(y): yavg = x-average of s,
+      layer = ignore the barrier. K-mode fields are exact for the surrogate model
+      but approximate for the true medium (C as fields); estimators are unbiased (B).
+      DirBias-exact uses the true dense T -> zero variance.
