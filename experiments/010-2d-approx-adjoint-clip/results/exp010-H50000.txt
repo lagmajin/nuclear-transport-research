@@ -1,0 +1,28 @@
+Exp010: 2D approx adjoint + clip tradeoff (zero-variance gap quantification)
+GX=8 GY=8 src=(4,4) H=50000 qClamp=[0.05,0.95] baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.184038 | 139093.218834 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.380476 | 266258.266187 |
+| DirBias-exact-unclipped | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.263324 | 1282235144187442176.000000 |
+| DirBias-exact-clipped | 0.024451 | 0.000000 | -0.000104 | 13.043060 | 0.263674 | 1280533109476148736.000000 |
+| DirBias-approx-unclipped | 0.024662 | 0.000215 | 0.981011 | 41.062380 | 0.837258 | 315682.025379 |
+| DirBias-approx-clipped | 0.024728 | 0.000215 | 1.288218 | 41.292320 | 0.855262 | 309297.971180 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact-unclipped: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-exact-clipped: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-approx-unclipped: mean=0.024662 T_ref=0.024451 se=0.000215 z=0.981011 -> OK
+- DirBias-approx-clipped: mean=0.024728 T_ref=0.024451 se=0.000215 z=1.288218 -> OK
+
+note: DirBias-exact-unclipped uses q=I[neighbor]/sumI with NO clip.
+      Zero-importance directions (q=0) are never sampled, so the walk can only
+      reach the right boundary -> every sample scores T_ref exactly (zero variance).
+      Clip [0.05,0.95] reintroduces small probabilities for zero-importance directions,
+      breaking zero variance (SE~? ). Approx I (linear in x) never has zero importance,
+      so unclipped approx still has variance (quality of adjoint matters).

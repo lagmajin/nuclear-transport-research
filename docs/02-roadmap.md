@@ -79,6 +79,10 @@
 
 - **結果（H=50k, `experiments/009-2d-source-bias-direction-bias/`）**: SourceBias+DirBias が **ゼロ分散**を達成 (SE≈0, 全サンプル=T_src=0.001674, z≈-0.0001, FOM~2.79e18)。SourceBias+DirBias+WW もゼロ分散 (窓不活性)。DirBias 単独は SE~1e-6 (FOM 2.19e8) で非ゼロ。Analog (z=-1.38)、IC (z=-0.41)、SourceBias (z=-0.88) は通常の確率的挙動。**源バイアス (w0=T_src/T_i) + 方向バイアス (スコア T_i) の組合せが T_src にテレスコープし、完全なゼロ分散ランダムウォーク（源+遷移）を実現**。窓は不活性。Exp010 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing の効果が大きい条件での検証, (C) 流体/DSMC。
 
+## Exp010 — 2D 近似随伴 + クリップのトレードオフ（ゼロ分散ギャップの定量化）【完了 2026-12-23】
+
+- **結果（H=50k, `experiments/010-2d-approx-adjoint-clip/`）**: exact adjoint（クリップ有無）は SE≈0 でゼロ分散。approx adjoint（クリップ有無）は SE~2.15e-4 で不偏だが非ゼロ。**2D ではクリップが発動しない**（exact-clipped = exact-unclipped が同一結果）— 1D ではクリップがゼロ分散を壊した（Exp008）のと対照的。approx adjoint は WW-2D (FOM 555k) より悪い (FOM 310k)。**悪い随伴は単純な窓より効率が悪い場合がある**（Exp004/008 と同じ教訓）。Exp011 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing の効果が大きい条件での検証, (C) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
