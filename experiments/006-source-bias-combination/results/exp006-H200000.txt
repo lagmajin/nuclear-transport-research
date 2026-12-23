@@ -1,0 +1,29 @@
+Exp006: source biasing (CADIS biased source) + direction bias + weight window
+L=16 source region=1..5 H=200000 cLow=0.5 cUp=2 baseSeed=20261223
+regions a: 1-5:0.05, 6-11:0.20, 12-16:0.05 (s=1-a)
+T_src (avg T over source region) = 0.001000
+K_exact (avg I over source region) = 0.001000  K_lin (avg) = 0.176471
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000990 | 0.000070 | -0.141845 | 7.838230 | 0 | 0 | 0 | 0.000000 | 0.114019 | 8691.286283 |
+| ImplicitCapture | 0.000995 | 0.000017 | -0.282231 | 40.118075 | 0 | 0 | 0 | 0.000000 | 0.350139 | 50388.399734 |
+| SourceBias-exact | 0.000980 | 0.000016 | -1.262837 | 48.957505 | 0 | 0 | 0 | 0.000000 | 0.424217 | 44585.065732 |
+| SourceBias+DirBias | 0.001000 | 0.000000 | 0.345318 | 28.338385 | 0 | 0 | 0 | 0.000000 | 0.352459 | 240739208.453492 |
+| SourceBias+DirBias+WW | 0.001000 | 0.000000 | 1.095220 | 28.297775 | 0 | 0 | 0 | 0.000000 | 0.382548 | 228104877.650766 |
+| SourceBias-approx | 0.001017 | 0.000016 | 1.057999 | 47.408655 | 0 | 0 | 0 | 0.000000 | 0.413438 | 48584.562644 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.000990 T_src=0.001000 z=-0.141845 -> OK
+- ImplicitCapture: mean=0.000995 T_src=0.001000 z=-0.282231 -> OK
+- SourceBias-exact: mean=0.000980 T_src=0.001000 z=-1.262837 -> OK
+- SourceBias+DirBias: mean=0.001000 T_src=0.001000 z=0.345318 -> OK
+- SourceBias+DirBias+WW: mean=0.001000 T_src=0.001000 z=1.095220 -> OK
+- SourceBias-approx: mean=0.001017 T_src=0.001000 z=1.057999 -> OK
+
+note: Source region = nodes 1..5 (uniform original P_i=1/5). Biased source q_i = I_i / sumI, weight w0 = P_i/q_i.
+      SourceBias-exact uses I=T (adjoint). SourceBias-approx uses I=i/(L+1) (crude).
+      DirBias uses adjoint-driven q=I[pos+1]/(I[pos-1]+I[pos+1]) clamped [0.05,0.95].
+      Source biasing + direction biasing + weight window are all importance sampling
+      of the analog transition (survival s, direction 1/2), so all remain unbiased (B).
+      Reference T_src = average of T_i over source region = 0.001000

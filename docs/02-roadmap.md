@@ -63,6 +63,10 @@
 
 - **結果（H=200k, `experiments/005-fw-cadis-global-equalization/`）**: 2検出器（右透過 T=9.03e-4、左反射 R=0.3565）で WW-CADIS-right が最良の均一化（unif=1.08、FOM_R 309k）。WW-CADIS-left は右検出器を餓死（meanR≈0, z=inf）→ 単一検出器重要度の多検出器での D。WW-naive-global `(T+R)/2` は unif 34.0 と明確に悪い。WW-FW-smooth（随伴 with source 1/Φ）は不偏・well-behaved（coll 16, us 0.20, overflow 0）だが unif 2.06 / FOM_R 240k で CADIS-right に及ばず。**FW-CADIS の大域的優位性は 1D 2検出器では示されず**; raw T/Φ の D（Exp003）は平滑化で消失したが、優位性の実証には 2D 多検出器・遮蔽が必要。Exp006 候補: (A) 2D 格子, (B) source biasing + weight window, (C) トラッキング+窓, (D) 流体/DSMC。
 
+## Exp006 — CADIS 源バイアス + 方向バイアス + weight window の組合せ（深浸透 VR）【完了 2026-12-23】
+
+- **結果（H=200k, `experiments/006-source-bias-combination/`）**: 分布源(ノード1-5)で Analog/IC/SourceBias-exact/SourceBias+DirBias/SourceBias+DirBias+WW/SourceBias-approx を比較。全手法が `|z|<1.3` で参照 T_src=0.001000 と整合し不偏を確認。**SourceBias+DirBias が最高 FOM 2.41e8 (SE~2.4e-7)**、SourceBias+DirBias+WW は 2.28e8 とやや低下。SourceBias-exact 単独は FOM 44.6k と IC (50.4k) よりやや悪い → 源バイアス単独はこのモデルで弱い。SourceBias-approx は不偏 (z=1.06) だが FOM 48.6k。**方向バイアスが主役、源バイアスは組合せで相乗効果**。Exp007 候補: (A) 2D 格子, (B) source biasing の効果が大きい条件（不均質・深部分布源）での検証, (C) トラッキング+窓, (D) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
