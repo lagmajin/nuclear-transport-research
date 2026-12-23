@@ -175,6 +175,10 @@
 
 - **結果（32×32 非分離バリア、S=5 seeds×H=20k=pooled 100k、`experiments/033-mixture-support-control/`）**: Issue #1 の提案を実装。qg は正の部分の正規化（Zg=0 は q0 フォールバック）、q0=1/4、q=(1−η)qg+ηq0、重み分母は実際の q（w*=0.25/q）。支持条件は min q=η/4 で OK。**制御: exact T への mixture η=0.001/0.01/0.05 は |z|≤0.42、Jacobi 正値場への mixture η=0.001 は z=0.942 → 実装は正しく不偏**。**MG(1e-4) 場（非pos 384）への mixture は η=0.001 z=-9.808、η=0.01 z=-3.697 で pooled |z|≤3 に失敗**（heavy-tail/有限サンプル; 支持回復遷移の重み ~1/η）。η=0.05 は pooled z=-1.995 だが per-seed [-4.301,0.419]、FOM 2.98e6 で yavg 7.79e6 より悪化。MG-naive z=-9.136 FAILED。floor0.1% z=-0.945 FOM 6.10e3、damped z=-0.622 FOM 8.54e6、cpos z=0.189 FOM 4.61e5。**Jacobi(1e-4) が最良正値実用場 (FOM 1.19e9, z=0.800, T(1e-4)=8.45e4µs)**、exact ゼロ分散 (T=1.87e4µs, setup dense 18.68ms)。経路重み max: mix η=.05 8.74e-4 vs yavg 1.61e-5。setup 償却 crossover K（setup 1146.6µs / 1508µs）: 1e-4 43.7/57.5、1e-6 21.7/28.6、1e-3 237/312 RHS。結論: 混合は支持を保証するが MG 負値場では heavy-tail で実用にならず、正値 Jacobi 場の方が圧倒的に良い（Issue の有限分散注意を数値実証）。Exp034 候補: (A) 非負制約付き MG、(B) 正値 Jacobi 場の高精度化 m=30→128、(C) mixture の分割/RR 等の分散低減（重みクリップは C のため不可）、(D) 64×64・3D scaling。
 
+## Exp035 — Jacobi 残差補正の非負性・支持の保証と正値場の高精度化【完了 2026-12-23】
+
+- **結果（32×32 非分離バリア、S=5 seeds×H=20k=pooled 100k、`experiments/035-jacobi-positivity-high-accuracy/`; PR #3 が Exp034 を使用のため番号は Exp035）**: `L=I−K`, `K≥0`（`(K f)_i=(s_i/4)Σ_nbr f`）, `b≥0` より Jacobi 反復 `f^{m+1}=K f^m+b` は `f^0=I0>0` から常に厳密正。**m=0..300 の全反復で nonpos=0, min=2.107e-13**、支持 min q≥5.27e-2。閾値 m(1e-3)=13, m(1e-4)=30, m(1e-6)=66, m(1e-10)=139, m=256 err 5.55e-16。**全手法 |z|≤3 (ALL OK)**。FOM: yavg 8.40e6 → J(1e-4) 1.24e9 → J(1e-6) 4.52e10 → **J(1e-10) 1.04e17 (SE 7.60e-14)** → J(256) 3.85e28 → exact inf。経路重み max は yavg 1.61e-5 → J(1e-4) 1.02e-5 → J(1e-6) 8.86e-6 → J(1e-10) 8.092e-6。前処理込み T（basis 含む; setup yavg 1019µs, J(1e-10) 1494µs, dense exact 14226µs）: rel 1e-2 は J(1e-4) 1.130e3µs、rel 1e-3 は J(1e-6) 1.267e3µs、**rel 1e-4 は J(1e-10) 1.496e3µs (H_needed=1、dense exact より 9.5×、yavg より ~8e3× 速い)**。総合: 32×32 非分離では正値・支持・高精度を無償で保証する高反復 Jacobi 残差補正が最も実用的（MG の正値修復問題は Jacobi には存在しない）。Exp036 候補: (A) f^0=0 零初期化 Jacobi で basis 省略、(B) 64×64・3D 非分離 scaling、(C) Chebyshev/前処理で ρ(K) 依存低減、(D) Issue #2 の残差ベース分散予測指標、(E) PR #3 (Exp034) のリベース後レビュー。
+
 ## フィードバック（GitHub Issue/PR）バックログ
 
 - **Issue #1 (OPEN, 2026-12-23, @lagmajin)**: 「Exp031: 32×32 の負値384点に対し、遷移確率の混合で支持を確保する対照実験」（無害な研究提案としてバックログ追加、**対応済み: Exp033, commit 57a8fee, 結果コメント済み**）。
@@ -184,6 +188,13 @@
   - 検証方針: 重みが実際の混合 q を使い q>0 支持が確保されれば推定量は **B（不偏推定）**。長経路の重み裾・分散は実測で確認する。Exp032 の固定 floor / damped / cpos / Jacobi(1e-4) と比較する。
   - **2026-12-23: 対応方針・研究計画を Issue #1 にコメント返信済み**（受理し Exp033 として実施予定、未検証）。検証完了時に実験番号・コミット・結論をコメント報告する。
   - **2026-12-23: 検証完了 → Exp033 (commit 57a8fee) の結果を Issue #1 にコメント報告済み**（https://github.com/lagmajin/nuclear-transport-research/issues/1#issuecomment-7992008825）。結論: 局所支持は q≥ηq0 で保証、制御（exact/Jacobi 正値場）は不偏だが、MG 負値場では η=0.001/0.01 が heavy-tail で |z|≤3 失敗、η=0.05 は FOM 悪化。正値 Jacobi 場が最良。
+- **Issue #2 (OPEN, 2026-12-23, @lagmajin)**: 「研究方針案：Exp033の次に、随伴残差から分散悪化を予測できるか検証」（無害な研究方針提案としてバックログ追加、未着手）。
+  - 提案: 同じ 32×32 媒質で Jacobi / MG / 混合率の各候補について、(a) 絶対残差の最大値、(b) 局所相対残差 `|r_i|/max(|I_i|,δ)`（δ は診断用で抽選確率の下限と区別）、(c) 訪問頻度で重み付けした残差、を比較。小格子で吸収・終端を含む実際の遷移確率と重みから推定量の二次モーメント方程式を組み、有限性と MC 分散を照合する。未使用のバリア位置・強度で、どの指標が分散悪化や手法順位を予測できるか確認し、失敗する反例も残す。最初は経験的な停止指標として評価し、証明できた条件に限り上界と呼ぶ。
+  - 対応方針: 受理・バックログ追加（次テーマ候補）。進行中の実験を優先し、次のテーマ選定時に検討する。既存の Exp033 / PR #3（支持と二次モーメントの違い）と重複する部分は統合し、採否と理由を Issue #2 に記録する。
+- **PR #3 (OPEN, 2026-12-23, @lagmajin, branch `research/exp034-support-second-moment`)**: 「Exp034: 支持と二次モーメントの違いを二択過程で検証」（無害・有益な補助検証として**受理方針、ただし保留**）。
+  - 内容: 抽象的二択過程（継続確率 p、提案 q、K 回上限）で `E[W²]=(1-p)²/(1-q)Σ_{n=0}^{K-1}(p²/q)^n+(p²/q)^K` を解析し、q>0 でも q≤p² なら K 増大で発散することを示す。p=.9, q=.5 で K=8 の 48.9 から K=64 の 2.65e13 へ増大。MC 検算 (p=.6,q=.5,K=12,N=400k: mean 1.00049, z=0.824)。「抽象モデルの結果であり Exp033 の分散が発散する結論ではない」と注記済み。
+  - **保留理由**: 本 PR は `experiments/034-support-and-second-moment/` と CMake target `exp034` を使用。本日 master 側の別実験（Jacobi 残差補正の非負性・高精度化）は番号衝突を避けて Exp035 にリネームしたため、Exp034 は本 PR 用に空けてある。しかし PR は古い master 基点で docs/02-roadmap.md・docs/references.md・README.md・CMakeLists.txt が現在の master と CONFLICTING。**PR ブランチを最新 master へリベースし、docs 衝突を解消した後に再確認してマージする**。
+  - 分類: 二択過程の解析は A（厳密計算）、重み補正の平均保存は B。不偏性・発散条件は Exp033 の heavy-tail 所見と整合。
 
 ## 継続的な進め方
 

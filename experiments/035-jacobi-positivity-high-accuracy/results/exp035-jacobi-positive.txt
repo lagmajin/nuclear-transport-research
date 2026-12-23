@@ -1,0 +1,67 @@
+Exp035: Jacobi residual correction positivity proof and high-accuracy positive fields
+S=5 seeds x H=20000 (pooled 100000), baseSeed=20261223
+32x32 layered + barrier column (x=20, b=0.15), source (16,16)
+L = I - K, K>=0 (K f)_i=(s_i/4)*sum_nbr f, b>=0 (b_i=s_i/4 at x=gx):
+  Jacobi f^{m+1}=f^m-(L f^m-b)=K f^m+b preserves f^m>0 when f^0>0.
+T_ref=8.089838e-06, dense setup=14225.850000 us
+
+positivity scan m=0..300: min over all iterates=2.107e-13, iterates with nonpos>0=0
+thresholds: m(1e-3)=13, m(1e-4)=30, m(1e-6)=66, m(1e-10)=139, m=256 err=5.551e-16
+timing: Jacobi step=3.419 us, basis+field(yavg) setup=1019.170 us, dense setup=14225.850 us
+
+field diagnostics and support:
+| field | max|I-T| | minRaw | nonpos | min q (support) | support |
+|---|---|---|---|---|---|
+| yavg(I0) | 8.641e-03 | 2.107e-13 | 0 | 6.035e-02 | OK |
+| Jacobi m=30 (1e-4) | 9.066e-05 | 2.500e-13 | 0 | 5.272e-02 | OK |
+| Jacobi m=66 (1e-6) | 8.968e-07 | 2.231e-13 | 0 | 5.305e-02 | OK |
+| Jacobi m=139 (1e-10) | 9.852e-11 | 2.200e-13 | 0 | 5.305e-02 | OK |
+| Jacobi m=256 | 5.551e-16 | 2.203e-13 | 0 | 5.305e-02 | OK |
+| exact(T) | 0.000e+00 | 2.203e-13 | 0 | 5.305e-02 | OK |
+
+=== MC validation 32x32, S=5 seeds x H=20000 (pooled 100000) ===
+done: ImplicitCapture (z=-0.336, us/root=3.583)
+done: DirBias-yavg (z=-1.141, us/root=1.167)
+done: DirBias-Jacobi(1e-4) (z=0.800, us/root=1.083)
+done: DirBias-Jacobi(1e-6) (z=0.375, us/root=1.118)
+done: DirBias-Jacobi(1e-10) (z=-0.232, us/root=1.091)
+done: DirBias-Jacobi(m=256) (z=-0.699, us/root=1.089)
+done: DirBias-exact (z=0.000, us/root=1.181)
+
+| method | mean | SE | z(pooled) | z per-seed [min,max] | coll/root | us/root | FOM | check |
+|---|---|---|---|---|---|---|---|---|
+| ImplicitCapture | 7.8258e-06 | 7.8627e-07 | -0.336 | [-2.061, 0.549] | 319.354 | 3.583 | 2.7651e+02 | OK |
+| DirBias-yavg | 8.0805e-06 | 8.1632e-09 | -1.141 | [-1.980, 1.738] | 51.382 | 1.167 | 8.3963e+06 | OK |
+| DirBias-Jacobi(1e-4) | 8.0904e-06 | 6.9901e-10 | 0.800 | [-0.588, 1.570] | 50.644 | 1.083 | 1.2367e+09 | OK |
+| DirBias-Jacobi(1e-6) | 8.0899e-06 | 1.1383e-10 | 0.375 | [-0.168, 0.545] | 50.827 | 1.118 | 4.5195e+10 | OK |
+| DirBias-Jacobi(1e-10) | 8.0898e-06 | 7.5978e-14 | -0.232 | [-1.274, 1.378] | 50.861 | 1.091 | 1.0396e+17 | OK |
+| DirBias-Jacobi(m=256) | 8.0898e-06 | 1.2497e-19 | -0.699 | [-1.673, 1.009] | 50.861 | 1.089 | 3.8470e+28 | OK |
+| DirBias-exact | 8.0898e-06 | 0.0000e+00 | 0.000 | [0.000, 0.000] | 50.861 | 1.181 | inf | OK(zero-var) |
+
+path-weight quantiles (pooled 100000 histories):
+| method | q50 | q90 | q99 | q99.9 | max | top0.1% share |
+|---|---|---|---|---|---|---|
+| ImplicitCapture | 1.2872e-16 | 3.8261e-07 | 5.0753e-04 | 7.0697e-03 | 4.3612e-02 | 0.3967 |
+| DirBias-yavg | 8.5356e-06 | 1.0962e-05 | 1.2361e-05 | 1.3722e-05 | 1.6133e-05 | 0.0018 |
+| DirBias-Jacobi(1e-4) | 8.0572e-06 | 8.3676e-06 | 8.7530e-06 | 9.1343e-06 | 1.0217e-05 | 0.0011 |
+| DirBias-Jacobi(1e-6) | 8.0796e-06 | 8.1310e-06 | 8.2278e-06 | 8.3605e-06 | 8.8598e-06 | 0.0010 |
+| DirBias-Jacobi(1e-10) | 8.0898e-06 | 8.0899e-06 | 8.0899e-06 | 8.0901e-06 | 8.0916e-06 | 0.0010 |
+| DirBias-Jacobi(m=256) | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 0.0010 |
+| DirBias-exact | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 8.0898e-06 | 0.0010 |
+
+total time at relative accuracy (T = setup + H_needed * us/root):
+| method | setup us | T(rel 1e-2) | T(rel 1e-3) | T(rel 1e-4) | H_needed(1e-4) |
+|---|---|---|---|---|---|
+| ImplicitCapture | 0.00 | 3.616e+07 | 3.616e+09 | 3.616e+11 | 100944586745 |
+| DirBias-yavg | 1019.17 | 2.211e+03 | 1.201e+05 | 1.191e+07 | 10205726 |
+| DirBias-Jacobi(1e-4) | 1121.75 | 1.130e+03 | 1.931e+03 | 8.198e+04 | 74650 |
+| DirBias-Jacobi(1e-6) | 1244.84 | 1.246e+03 | 1.267e+03 | 3.458e+03 | 1980 |
+| DirBias-Jacobi(1e-10) | 1494.44 | 1.496e+03 | 1.496e+03 | 1.496e+03 | 1 |
+| DirBias-Jacobi(m=256) | 1894.49 | 1.896e+03 | 1.896e+03 | 1.896e+03 | 1 |
+| DirBias-exact | 14225.85 | 1.423e+04 | 1.423e+04 | 1.423e+04 | 1 |
+
+checks (pooled MC |z|<=3): ALL OK
+
+note: Jacobi positivity is guaranteed algebraically: K>=0, b>=0, f^0>0
+      => f^m=K^m f^0 + sum_{j<m} K^j b > 0 and support min q>0 for all m.
+      scan confirms no nonpositive iterate for m=0..300.
