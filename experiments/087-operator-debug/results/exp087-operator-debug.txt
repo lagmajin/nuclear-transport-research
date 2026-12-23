@@ -1,0 +1,34 @@
+﻿Exp087: minimal debug of the second-moment operator
+1D chain 8 nodes; nb=1 (pure M2) and nb=4 with two rhs variants
+u_src is compared with the MC E[W^2] and with T_ref^2
+
+solver unit test (I-M2)x=(I-M2)1: max|x-1| = 6.661338e-16
+
+T_ref=1.05923e-01, T_ref^2=1.12196e-02
+
+| m | nb | rhs | rho [lo, hi] | u_src dense | u_src Neumann | u_src MC | dense/T^2 |
+|---|---|---|---|---|---|---|---|
+  [true-res m=8 nb=4 rhs=0] dense=3.74727e-18 neumann=8.60423e-16
+  [res m=8 nb=4 rhs=0] dense=2.72573e-01 neumann=2.72573e-01
+| 8 | 4 | node | [0.888220, 0.888220] | 1.3565e-02 | 1.3565e-02 | 1.9314e-02 | 1.2091 |
+  [true-res m=8 nb=8 rhs=0] dense=1.7347e-17 neumann=6.8001e-16
+  [res m=8 nb=8 rhs=0] dense=2.7257e-01 neumann=2.7257e-01
+| 8 | 8 | node | [0.794503, 0.794503] | 1.1162e-02 | 1.1162e-02 | 1.9314e-02 | 0.9949 |
+  [true-res m=8 nb=16 rhs=0] dense=2.7756e-17 neumann=9.1593e-16
+  [res m=8 nb=16 rhs=0] dense=2.7257e-01 neumann=2.7257e-01
+| 8 | 16 | node | [0.838040, 0.838040] | 1.3182e-02 | 1.3182e-02 | 1.9314e-02 | 1.1749 |
+  [true-res m=30 nb=4 rhs=0] dense=2.2551e-17 neumann=9.2981e-16
+  [res m=30 nb=4 rhs=0] dense=2.7867e-01 neumann=2.7867e-01
+| 30 | 4 | node | [0.817199, 0.817199] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+  [true-res m=30 nb=8 rhs=0] dense=2.2551e-17 neumann=9.2981e-16
+  [res m=30 nb=8 rhs=0] dense=2.7867e-01 neumann=2.7867e-01
+| 30 | 8 | node | [0.817199, 0.817199] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+  [true-res m=30 nb=16 rhs=0] dense=2.2551e-17 neumann=9.2981e-16
+  [res m=30 nb=16 rhs=0] dense=2.7867e-01 neumann=2.7867e-01
+| 30 | 16 | node | [0.817199, 0.817199] | 1.1220e-02 | 1.1220e-02 | 1.1220e-02 | 1.0000 |
+
+=== notes ===
+- with nb=1 the operator is M2 itself and rhs is the exit term, so u_src must
+  equal the MC E[W^2].
+- rhs 'node' is the bin-independent exit term; 'wabs' is w_abs^2 times it
+  (the Exp086 variant).
