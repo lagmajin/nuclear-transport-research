@@ -159,6 +159,10 @@
 
 - **結果（2 ケース × 9 手法, H=50k, `experiments/029-multigrid-residual-correction/`）**: 非分離バリア媒質で Haar スケーリング粗空間の Galerkin MG V サイクル (8→4→2→1, 減衰 Jacobi ω=0.7 ν=2) を実装し Jacobi 残差補正と比較。**反復数では MG が 5–6 倍少ない** (err<1e-6: Jacobi m=39/40 vs MG c=6; c=8 で err 8.9e-9)。**しかし V サイクルは 11.6–13.0 Jacobi-step 相当（密 16×16 粗演算・確保・4 スムージング）で、実時間では Jacobi が 1.5–2.4 倍速い（1e-3..1e-6 全閾値で負の結果）**。全補正場 nonpos=0 (floor 不要)、|z|≤2.86 (ALL OK)、exact FOM=inf。FOM mg4 1.18e13/1.47e13、full32 4.65e13/9.05e12。実装最適化・大規模格子で逆転の余地。Exp030 候補: (A) 最適化 MG (事前確保・疎粗演算・双一次 prolongation・大格子) 、(B) 非負性を保証する残差補正設計、(C) 大規模 3D 非分離 total-time crossover。
 
+## Exp030 — 非負性・支持条件を保証する残差補正の設計【完了 2026-12-23】
+
+- **結果（2 ケース × 12 手法, H=50k; naive/floor0.1% は H=500k, `experiments/030-positivity-preserving-residual/`）**: **naive 0 クランプは非正値ノードのある CaseB で z=-8.25 のバイアス (C)、非正値のない CaseA では不偏 (z=-1.03)**。固定 floor は不偏 (|z|≤1.47) だが f 依存トレードオフ (CaseA 0.1% 7.14e7→1% 4.80e7→5% 3.06e6; CaseB 0.1% 1.00e7, 1% 1.42e7, 5% 2.43e6)。減衰 line search は安全だが CaseB α=0.058 で効果喪失 (4.24e7≈yavgK5 3.81e7)。保守圧縮 kpos は安全だが CaseB FOM 3.56e7≈yavgK5（max 誤差 1.39e-2 は良いが FOM 非単調）。**攻撃的 Haar 圧縮は正値制約下で正味利得小（負の結果）、full16 が最良 (2.98e11/9.20e9)、exact=inf**。Exp031 候補: (A) 非負拘束付き残差補正/再正規化、(B) 最適化 MG 大規模格子、(C) 大規模 3D 非分離 total-time crossover。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
