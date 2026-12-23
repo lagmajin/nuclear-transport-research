@@ -1,0 +1,21 @@
+﻿Exp110: tiny operator at nb up to 64 (L=8, m=8)
+1D chain 8 nodes, nb=4..64 bins, Collatz-certified rho + dense solve + MC
+E[W^2] finite iff rho_window < 1; the certificate is exact for the explicit matrix
+
+T_ref=1.05923e-01
+
+| m | nb | D | rho analog | rho window [lo, hi] | <1? | u_src/T^2 dense | MC 1M (sumW)^2 | MC 1M sumW^2 | MC 10M (sumW)^2 |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 4 | 32 | 1.0819 | [8.882203e-01, 8.882203e-01] | yes | 1.2091e+00 | 3.9790e+00 | 1.7093e+00 | 1.0838e+00 | 1.7343e+00 |
+| 8 | 8 | 64 | 1.0819 | [7.945032e-01, 7.945032e-01] | yes | 9.9486e-01 | 2.4461e+00 | 1.7093e+00 | 1.0838e+00 | 1.7343e+00 |
+| 8 | 16 | 128 | 1.0819 | [8.380402e-01, 8.380402e-01] | yes | 1.1749e+00 | 2.6452e+00 | 1.7093e+00 | 1.0838e+00 | 1.7343e+00 |
+| 8 | 32 | 256 | 1.0819 | [8.117004e-01, 8.117004e-01] | yes | 1.0634e+00 | 2.2840e+00 | 1.7093e+00 | 1.0838e+00 | 1.7343e+00 |
+| 8 | 64 | 512 | 1.0819 | [8.121903e-01, 8.121903e-01] | yes | 1.0858e+00 | 2.1644e+00 | 1.7093e+00 | 1.0838e+00 | 1.7343e+00 |
+
+=== notes ===
+- the Collatz bounds certify rho of the explicit matrix; [lo,hi] with hi<1 proves
+  the windowed second moment is finite in this discretization.
+- a negative dense u with rho<1 would indicate a construction bug (the inverse
+  of an M-matrix is nonnegative).
+- MC E[W^2] is the continuous-weight reference; the binned operator converges to
+  it only as nb grows.
