@@ -1,0 +1,29 @@
+Exp009: 2D source biasing + adjoint direction biasing (distributed source)
+GX=8 GY=8 source region=(1,3..6) H=50000 cLow=0.5 cUp=2 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_src (avg T over source region) = 0.001674  K=T_src=0.001674
+
+| method | mean | SE | z | coll/root | rrKill | rrSurv | splitEv | daug/root | us/root | FOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.001440 | 0.000170 | -1.378514 | 4.092740 | 0 | 0 | 0 | 0.000000 | 0.151426 | 9523.118545 |
+| ImplicitCapture | 0.001647 | 0.000066 | -0.412505 | 9.841060 | 0 | 0 | 0 | 0.000000 | 0.193674 | 65097.790675 |
+| SourceBias | 0.001617 | 0.000065 | -0.880768 | 9.736680 | 0 | 0 | 0 | 0.000000 | 0.231020 | 53851.535147 |
+| DirBias | 0.001674 | 0.000001 | -0.205716 | 19.369320 | 0 | 0 | 0 | 0.000000 | 0.364120 | 218777802.533775 |
+| SourceBias+DirBias | 0.001674 | 0.000000 | -0.000115 | 19.296660 | 0 | 0 | 0 | 0.000000 | 0.420064 | 2790075768265692160.000000 |
+| SourceBias+DirBias+WW | 0.001674 | 0.000000 | -0.000115 | 19.338280 | 0 | 0 | 0 | 0.000000 | 0.434506 | 2697339938966917632.000000 |
+
+checks (finite-sample CLT, |z|<=3 OK):
+- Analog: mean=0.001440 T_src=0.001674 z=-1.378514 -> OK
+- ImplicitCapture: mean=0.001647 T_src=0.001674 z=-0.412505 -> OK
+- SourceBias: mean=0.001617 T_src=0.001674 z=-0.880768 -> OK
+- DirBias: mean=0.001674 T_src=0.001674 z=-0.205716 -> OK
+- SourceBias+DirBias: mean=0.001674 T_src=0.001674 z=-0.000115 -> OK
+- SourceBias+DirBias+WW: mean=0.001674 T_src=0.001674 z=-0.000115 -> OK
+
+note: Source region = x=1, y=3..6 (uniform original P_i=1/4).
+      SourceBias: q_i = I_i / sumI, w0 = P_i/q_i. I=T (exact adjoint).
+      DirBias: adjoint-driven 4-dir q=I[neighbor]/sumI (right boundary score 1).
+      Source biasing + direction biasing + weight window are all importance sampling
+      of the analog transition; unbiased when corrections applied (B).
+      Reference T_src = average of T_i over source region = 0.001674
+      K=T_src so biased-source particles start at m=w0*I_src = T_src = K (in-band).

@@ -75,6 +75,10 @@
 
 - **結果（H=200k, `experiments/008-unclipped-zero-variance/`）**: DirBias-exact-unclipped が SE~5e-12 で**実質ゼロ分散**を達成 (z≈-0.0004, FOM~4.38e17)。DirBias-exact-clipped は SE~2.2e-7 (FOM 2.02e8) でクリップが分散を reintroduce。DirBias-approx-clipped/unclipped は SE~6e-6 (FOM ~1.08e5) で不偏。**クリップなし厳密随伴 → ゼロ分散; クリップは ~2e-7 の分散を追加; 近似随伴は ~6e-6 で 27 倍悪い**。ゼロ分散の条件（厳密随伴 + クリップなし）とトレードオフを 1D で定量化。Exp009 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing, (C) 流体/DSMC。
 
+## Exp009 — 2D 分布源での源バイアス + 随伴駆動方向バイアスとゼロ分散性【完了 2026-12-23】
+
+- **結果（H=50k, `experiments/009-2d-source-bias-direction-bias/`）**: SourceBias+DirBias が **ゼロ分散**を達成 (SE≈0, 全サンプル=T_src=0.001674, z≈-0.0001, FOM~2.79e18)。SourceBias+DirBias+WW もゼロ分散 (窓不活性)。DirBias 単独は SE~1e-6 (FOM 2.19e8) で非ゼロ。Analog (z=-1.38)、IC (z=-0.41)、SourceBias (z=-0.88) は通常の確率的挙動。**源バイアス (w0=T_src/T_i) + 方向バイアス (スコア T_i) の組合せが T_src にテレスコープし、完全なゼロ分散ランダムウォーク（源+遷移）を実現**。窓は不活性。Exp010 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 2D source biasing の効果が大きい条件での検証, (C) 流体/DSMC。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
