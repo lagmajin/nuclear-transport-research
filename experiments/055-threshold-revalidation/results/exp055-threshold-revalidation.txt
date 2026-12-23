@@ -1,0 +1,35 @@
+﻿Exp055: probe-threshold re-validation across dimensions (probe 40)
+accept when rhoHigh<=0.95, checkpoint ratio x1.25, first check at 1.25x m_pos
+
+| case | variant | m_cert | iterations | accept call |
+|---|---|---|---|---|
+| 2D A 32x32 | t1.20 | 79 | 165 | 7 |
+| 2D A 32x32 | t1.50 | 79 | 165 | 7 |
+| 2D A 32x32 | always | 79 | 245 | 7 |
+| 2D B 32x32 | t1.20 | 79 | 166 | 7 |
+| 2D B 32x32 | t1.50 | 79 | 166 | 7 |
+| 2D B 32x32 | always | 79 | 246 | 7 |
+| 2D C 32x32 | t1.20 | 79 | 165 | 7 |
+| 2D C 32x32 | t1.50 | 79 | 165 | 7 |
+| 2D C 32x32 | always | 79 | 245 | 7 |
+| 2D A 64x64 | t1.20 | 157 | 333 | 31 |
+| 2D A 64x64 | t1.50 | 157 | 333 | 31 |
+| 2D A 64x64 | always | 157 | 413 | 31 |
+| 2D B 64x64 | t1.20 | 157 | 334 | 31 |
+| 2D B 64x64 | t1.50 | 157 | 334 | 31 |
+| 2D B 64x64 | always | 157 | 414 | 31 |
+| 2D C 64x64 | t1.20 | 157 | 330 | 31 |
+| 2D C 64x64 | t1.50 | 157 | 330 | 31 |
+| 2D C 64x64 | always | 157 | 410 | 31 |
+| 3D A 16x16x16 | t1.20 | 40 | 113 | 32 |
+| 3D A 16x16x16 | t1.50 | 40 | 113 | 32 |
+| 3D A 16x16x16 | always | 40 | 193 | 32 |
+| 1D A L=512 | t1.20 | 1000 | 4174 | 4149 |
+| 1D A L=512 | t1.50 | 1000 | 28 | 3 |
+| 1D A L=512 | always | 1000 | 68 | 3 |
+
+=== notes ===
+- threshold gates the 40-iteration field probe: probe only if the previous
+  certified upper bound is below it ('always' = no gating).
+- all m_cert values are reported in the per-case log of the source run.
+- the certificate is exact for any positive start; only cost differs.
