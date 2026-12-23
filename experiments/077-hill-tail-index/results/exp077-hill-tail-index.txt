@@ -1,0 +1,21 @@
+﻿Exp077: Hill tail index as an H-independent divergence detector
+3D 16x16x16 xyz periodic, point source, S=5; E[W^2] finite iff xi < 0.5
+
+T_ref=9.94880e-04
+
+| m | H | xi (0.1%) | xi (1%) | xi (10%) | maxW/T_ref | q99.9/T_ref |
+|---|---|---|---|---|---|---|
+| 16 | 40k | 6.333e-01 | 6.609e-01 | 6.869e-01 | 7.329e+02 | 3.684e+01 |
+| 20 | 10k | 5.740e-01 | 5.064e-01 | 5.231e-01 | 7.467e+02 | 1.895e+01 |
+| 20 | 40k | 5.742e-01 | 5.281e-01 | 5.306e-01 | 7.467e+02 | 1.913e+01 |
+| 20 | 160k | 5.031e-01 | 5.201e-01 | 5.301e-01 | 7.644e+02 | 1.895e+01 |
+| 24 | 10k | 4.725e-01 | 3.929e-01 | 4.028e-01 | 1.534e+02 | 9.474e+00 |
+| 24 | 40k | 4.419e-01 | 3.953e-01 | 3.969e-01 | 1.534e+02 | 9.448e+00 |
+| 24 | 160k | 4.128e-01 | 3.978e-01 | 3.965e-01 | 1.534e+02 | 9.717e+00 |
+| 40 | 40k | 9.964e-02 | 9.224e-02 | 9.327e-02 | 3.140e+00 | 1.734e+00 |
+
+=== notes ===
+- Hill xi_k = mean_{i<k} log(W_(i)/W_(k)) over the k largest weights.
+- xi >= 0.5 means the second moment is infinite (tail index <= 2);
+  xi < 0.5 is consistent with finite variance.
+- unlike maxW, xi is a tail-shape statistic and should be H-stable.
