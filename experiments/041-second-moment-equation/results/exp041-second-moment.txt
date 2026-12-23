@@ -1,0 +1,51 @@
+Exp041: second-moment equation on the actual model (Issue #2 remaining task)
+32x32 layered + barrier, 3 configs x 9 fields, S=5 x H=10000 = pooled 50000/field
+u = M2 u + rhs; M2[i][j] = sum_d (s_i/4)^2 / q_d(i) (d->j), rhs_exit=(s_i/4)^2/q_exit.
+finite variance iff rho(M2)<1; E[score^2] = u_src, Var = u_src - T_ref^2.
+
+=== config A(x=20,b=0.15) (T_ref=8.08984e-06) ===
+| field | minQ | rho(M2) | var_theory | sd_theory | sd_MC | sd_MC/sd_th | relvar_MC | z | check |
+|---|---|---|---|---|---|---|---|---|---|
+| const(1) | 2.500e-01 | 7.990e-01 | 5.999e-08 | 2.449e-04 | 2.116e-04 | 8.639e-01 | 7.491e+02 | -0.380 |  OK |
+| linear | 1.250e-01 | 7.993e-01 | 2.905e-08 | 1.704e-04 | 1.343e-04 | 7.881e-01 | 3.296e+02 | -1.151 |  OK |
+| zero(m=32) | 6.705e-05 | 1.251e+01(>=1) | inf | inf | 2.386e-05 | n/a | 8.684e+00 | 0.050 | DIVERGENT (rho>=1) OK |
+| zero(m=49) | 2.625e-02 | 1.205e+00(>=1) | inf | inf | 3.412e-06 | n/a | 1.772e-01 | 1.031 | DIVERGENT (rho>=1) OK |
+| zero(m=66) | 5.072e-02 | 9.777e-01 | 5.917e-13 | 7.692e-07 | 7.684e-07 | 9.989e-01 | 9.017e-03 | 0.640 |  OK |
+| zero(m=91) | 5.305e-02 | 9.020e-01 | 6.093e-15 | 7.806e-08 | 7.774e-08 | 9.960e-01 | 9.235e-05 | 0.409 |  OK |
+| zero(m=139) | 5.305e-02 | 8.892e-01 | 2.958e-19 | 5.438e-10 | 5.224e-10 | 9.606e-01 | 4.170e-09 | 0.522 |  OK |
+| zero(m=165) | 5.305e-02 | 8.890e-01 | 9.739e-22 | 3.121e-11 | 2.915e-11 | 9.340e-01 | 1.298e-11 | 0.324 |  OK |
+| exact | 5.305e-02 | 8.890e-01 | 3.102e-25 | 5.569e-13 | 0.000e+00 | 0.000e+00 | 6.596e-30 | 0.000 |  OK(zero-var) |
+
+=== config B(x=12,b=0.20) (T_ref=1.30527e-05) ===
+| field | minQ | rho(M2) | var_theory | sd_theory | sd_MC | sd_MC/sd_th | relvar_MC | z | check |
+|---|---|---|---|---|---|---|---|---|---|
+| const(1) | 2.500e-01 | 7.996e-01 | 1.198e-07 | 3.461e-04 | 3.111e-04 | 8.988e-01 | 5.775e+02 | -0.077 |  OK |
+| linear | 1.250e-01 | 7.996e-01 | 5.800e-08 | 2.408e-04 | 1.930e-04 | 8.013e-01 | 2.628e+02 | -1.330 |  OK |
+| zero(m=32) | 6.707e-05 | 1.246e+01(>=1) | inf | inf | 4.418e-05 | n/a | 1.175e+01 | -0.822 | DIVERGENT (rho>=1) OK |
+| zero(m=49) | 2.638e-02 | 1.204e+00(>=1) | inf | inf | 5.807e-06 | n/a | 1.980e-01 | -0.077 | DIVERGENT (rho>=1) OK |
+| zero(m=66) | 4.763e-02 | 9.767e-01 | 1.840e-12 | 1.356e-06 | 1.377e-06 | 1.015e+00 | 1.111e-02 | 2.188 |  OK |
+| zero(m=91) | 5.122e-02 | 8.993e-01 | 2.076e-14 | 1.441e-07 | 1.433e-07 | 9.944e-01 | 1.205e-04 | 0.983 |  OK |
+| zero(m=139) | 5.185e-02 | 8.893e-01 | 1.023e-18 | 1.011e-09 | 1.011e-09 | 1.000e+00 | 6.005e-09 | 1.243 |  OK |
+| zero(m=165) | 5.186e-02 | 8.893e-01 | 3.228e-21 | 5.682e-11 | 5.661e-11 | 9.963e-01 | 1.881e-11 | 1.270 |  OK |
+| exact | 5.186e-02 | 8.893e-01 | 3.102e-25 | 5.569e-13 | 0.000e+00 | 0.000e+00 | 5.043e-30 | 0.000 |  OK(zero-var) |
+
+=== config C(x=24,b=0.10) (T_ref=9.43911e-06) ===
+| field | minQ | rho(M2) | var_theory | sd_theory | sd_MC | sd_MC/sd_th | relvar_MC | z | check |
+|---|---|---|---|---|---|---|---|---|---|
+| const(1) | 2.500e-01 | 8.006e-01 | 7.479e-08 | 2.735e-04 | 2.450e-04 | 8.960e-01 | 6.875e+02 | -0.086 |  OK |
+| linear | 1.250e-01 | 8.008e-01 | 3.621e-08 | 1.903e-04 | 1.475e-04 | 7.752e-01 | 3.103e+02 | -1.613 |  OK |
+| zero(m=32) | 6.744e-05 | 1.256e+01(>=1) | inf | inf | 3.210e-05 | n/a | 1.149e+01 | 0.220 | DIVERGENT (rho>=1) OK |
+| zero(m=49) | 2.617e-02 | 1.207e+00(>=1) | inf | inf | 3.836e-06 | n/a | 1.661e-01 | -1.555 | DIVERGENT (rho>=1) OK |
+| zero(m=66) | 5.056e-02 | 9.788e-01 | 9.239e-13 | 9.612e-07 | 9.412e-07 | 9.792e-01 | 9.934e-03 | 0.988 |  OK |
+| zero(m=91) | 5.755e-02 | 9.025e-01 | 9.689e-15 | 9.843e-08 | 9.657e-08 | 9.810e-01 | 1.047e-04 | 0.333 |  OK |
+| zero(m=139) | 5.755e-02 | 8.907e-01 | 5.178e-19 | 7.196e-10 | 6.978e-10 | 9.697e-01 | 5.465e-09 | -0.023 |  OK |
+| zero(m=165) | 5.755e-02 | 8.906e-01 | 1.786e-21 | 4.226e-11 | 3.997e-11 | 9.459e-01 | 1.793e-11 | -0.075 |  OK |
+| exact | 5.755e-02 | 8.905e-01 | 9.047e-26 | 3.008e-13 | 0.000e+00 | 0.000e+00 | 6.547e-30 | 0.000 |  OK(zero-var) |
+
+summary: total fields=27, finite-rho=21, divergent(rho>=1)=6, max |sd_MC/sd_theory - 1| (finite nonzero)=2.248e-01
+checks (pooled MC |z|<=3): ALL OK
+
+note: M2 uses q_d from the same dirClamp rule (clamped q not applied in theory;
+      all fields here have support minQ>0 and q far from clamps).
+      rho>=1 means second moment diverges -> variance infinite even though MC
+      sample variance at fixed H is finite (Issue #2/PR #3 warning).
