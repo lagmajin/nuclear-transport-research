@@ -1,0 +1,38 @@
+﻿Exp058: certified rule with distributed source and high absorption
+2D 32x32, point vs line source (x=1,y=8..24), aScale=1 vs 2, S=5 x H=10000 MC per validated field
+rule: delay 1.25x, spacing x1.25, probe 40 gated at prev upper bound < 1.20,
+accept when rhoHigh<=0.95 (2D policy of Exp057)
+
+--- point src, aScale=1 (T_src=8.08984e-06) ---
+  m_pos=32, m_cert=79 (certified [6.3186e-01,9.4914e-01], probe 7, cert iters 165)
+| m | minQ | rho | var_th | sd_MC | sd_MC/sd_th | z | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| 91 (1e-6) | 5.30e-02 | 9.0203e-01 | 6.0927e-15 | 7.6649e-08 | 9.8198e-01 | -1.225e-01 | 1.217e+00 |
+| 79 (cert) | 5.30e-02 | 9.2351e-01 | 5.8390e-14 | 2.3405e-07 | 9.6860e-01 | -9.056e-01 | 1.664e+00 |
+
+--- line src,  aScale=1 (T_src=1.77723e-10) ---
+  m_pos=32, m_cert=79 (certified [6.3186e-01,9.4914e-01], probe 7, cert iters 165)
+| m | minQ | rho | var_th | sd_MC | sd_MC/sd_th | z | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| 91 (1e-6) | 5.30e-02 | 9.0203e-01 | 6.9141e-21 | 8.2653e-11 | 9.9400e-01 | -1.441e+00 | 9.403e+00 |
+| 79 (cert) | 5.30e-02 | 9.2351e-01 | 1.6883e-20 | 1.3073e-10 | 1.0061e+00 | -8.701e-01 | 3.279e+01 |
+
+--- point src, aScale=2 (T_src=4.93306e-08) ---
+  m_pos=32, m_cert=63 (certified [3.0000e-01,8.7529e-01], probe 1, cert iters 326)
+| m | minQ | rho | var_th | sd_MC | sd_MC/sd_th | z | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| 44 (1e-6) | 1.04e-02 | 1.1156e+00 | inf | 4.9273e-09 | 0.0000e+00 | 9.254e-01 | 2.809e+00 |
+| 63 (cert) | 2.22e-02 | 8.2228e-01 | 4.3531e-20 | 2.0922e-10 | 1.0028e+00 | 2.104e-02 | 1.111e+00 |
+
+--- line src,  aScale=2 (T_src=1.32520e-14) ---
+  m_pos=32, m_cert=63 (certified [3.0000e-01,8.7529e-01], probe 1, cert iters 326)
+| m | minQ | rho | var_th | sd_MC | sd_MC/sd_th | z | maxW/T_src |
+|---|---|---|---|---|---|---|---|
+| 44 (1e-6) | 1.04e-02 | 1.1156e+00 | inf | 6.1753e-14 | 0.0000e+00 | 5.385e-01 | 5.812e+02 |
+| 63 (cert) | 2.22e-02 | 8.2228e-01 | 5.7512e-29 | 7.4459e-15 | 9.8183e-01 | -2.800e+00 | 1.045e+01 |
+
+=== notes ===
+- m_cert is source-independent by construction: the M2 kernel depends only on
+  the direction-bias field f^m = sum K^j b, not on where MC particles start.
+- the source enters w0 (=1 here) and T_src; the second moment is E_src[u].
+- MC |z|<=3 at a divergent rho is a false positive (Exp046/047).
