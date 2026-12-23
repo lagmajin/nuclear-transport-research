@@ -1,0 +1,25 @@
+﻿Exp108: windowed second-moment operator on a tiny exactly solvable space
+1D chain 4 nodes, nb=2/4/8 bins, Collatz-certified rho + dense solve + MC
+E[W^2] finite iff rho_window < 1; the certificate is exact for the explicit matrix
+
+T_ref=2.72331e-01
+
+| m | nb | D | rho analog | rho window [lo, hi] | <1? | u_src/T^2 dense | MC E[W^2]/T^2 |
+|---|---|---|---|---|---|---|---|
+| 4 | 2 | 8 | 0.8160 | [5.769782e-01, 8.159704e-01] | yes | 7.1093e-01 | 1.1920e+00 |
+| 4 | 4 | 16 | 0.8160 | [8.159704e-01, 8.159704e-01] | yes | 1.2093e+00 | 1.1920e+00 |
+| 4 | 8 | 32 | 0.8160 | [6.265284e-01, 6.265284e-01] | yes | 1.0988e+00 | 1.1920e+00 |
+| 6 | 2 | 8 | 0.7270 | [5.140490e-01, 7.269750e-01] | yes | 7.2553e-01 | 1.0213e+00 |
+| 6 | 4 | 16 | 0.7270 | [7.269750e-01, 7.269750e-01] | yes | 1.0213e+00 | 1.0213e+00 |
+| 6 | 8 | 32 | 0.7270 | [7.269750e-01, 7.269750e-01] | yes | 1.0213e+00 | 1.0213e+00 |
+| 8 | 2 | 8 | 0.7011 | [4.957823e-01, 7.011420e-01] | yes | 7.3989e-01 | 1.0037e+00 |
+| 8 | 4 | 16 | 0.7011 | [7.011420e-01, 7.011420e-01] | yes | 1.0037e+00 | 1.0037e+00 |
+| 8 | 8 | 32 | 0.7011 | [7.011420e-01, 7.011420e-01] | yes | 1.0037e+00 | 1.0037e+00 |
+
+=== notes ===
+- the Collatz bounds certify rho of the explicit matrix; [lo,hi] with hi<1 proves
+  the windowed second moment is finite in this discretization.
+- a negative dense u with rho<1 would indicate a construction bug (the inverse
+  of an M-matrix is nonnegative).
+- MC E[W^2] is the continuous-weight reference; the binned operator converges to
+  it only as nb grows.
