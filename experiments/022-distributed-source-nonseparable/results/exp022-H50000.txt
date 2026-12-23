@@ -1,0 +1,47 @@
+Exp022: distributed source + non-separable medium (surrogate source+direction bias)
+GX=8 GY=8 source x=1,y=3..6 (uniform P=1/4) H=50000 baseSeed=20261223
+true medium: layer a(y)=0.20/0.10 + barrier +0.15 at x=5
+T_dense at source nodes: 0.000973 0.001220 0.001220 0.000973
+T_src = 0.001096 (dense true-model reference)
+field diagnostics vs true T:
+| field | max|I-T| | avg_src(I) | avg_src/T_src |
+|---|---|---|---|
+| yavg-K1 | 1.999e-01 | 0.001122 | 1.023118 |
+| yavg-K3 | 7.187e-02 | 0.001118 | 1.019725 |
+| yavg-K5 | 3.126e-02 | 0.001118 | 1.019608 |
+| yavg-K7 | 2.610e-02 | 0.001118 | 1.019613 |
+| layer-K5 | 1.826e-02 | 0.001674 | 1.526516 |
+| exp-kMid | 2.237e-01 | 0.005304 | 4.837815 |
+
+| method | mean | SE | z | coll/root | us/root | FOM |
+|---|---|---|---|---|---|---|
+| Analog | 0.000940 | 0.000137 | -1.141649 | 4.015900 | 0.098386 | 9563.003005 |
+| ImplicitCapture | 0.001079 | 0.000048 | -0.358251 | 9.841060 | 0.161888 | 63355.854471 |
+| SB+DB-exact | 0.001096 | 0.000000 | -0.000174 | 18.363480 | 0.375988 | 1735080911466661376.000000 |
+| SB+DB-yavg-K1 | 0.001100 | 0.000003 | 1.242790 | 18.390960 | 0.375402 | 7049741.494325 |
+| SB+DB-yavg-K3 | 0.001099 | 0.000001 | 1.916483 | 18.430800 | 0.383638 | 31944430.773308 |
+| SB+DB-yavg-K5 | 0.001095 | 0.000001 | -1.203459 | 18.447160 | 0.382674 | 40932630.764077 |
+| SB+DB-yavg-K7 | 0.001096 | 0.000001 | -0.197888 | 18.397100 | 0.373600 | 41860766.469971 |
+| SB+DB-layer-K5 | 0.001099 | 0.000001 | 1.523471 | 19.353140 | 0.411778 | 30644997.903016 |
+| DirBias-yavg-K5 | 0.001096 | 0.000001 | -0.158151 | 18.416440 | 0.378720 | 33943164.107095 |
+| SourceBias-yavg-K5 | 0.001074 | 0.000047 | -0.468611 | 9.693660 | 0.160610 | 64870.056797 |
+| SB+DB-expMid | 0.001100 | 0.000005 | 0.631465 | 22.888940 | 0.470132 | 1908849.020595 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.000940 T_src=0.001096 se=0.000137 z=-1.141649 -> OK
+- ImplicitCapture: mean=0.001079 T_src=0.001096 se=0.000048 z=-0.358251 -> OK
+- SB+DB-exact: mean=0.001096 T_src=0.001096 se=0.000000 z=-0.000174 -> OK
+- SB+DB-yavg-K1: mean=0.001100 T_src=0.001096 se=0.000003 z=1.242790 -> OK
+- SB+DB-yavg-K3: mean=0.001099 T_src=0.001096 se=0.000001 z=1.916483 -> OK
+- SB+DB-yavg-K5: mean=0.001095 T_src=0.001096 se=0.000001 z=-1.203459 -> OK
+- SB+DB-yavg-K7: mean=0.001096 T_src=0.001096 se=0.000001 z=-0.197888 -> OK
+- SB+DB-layer-K5: mean=0.001099 T_src=0.001096 se=0.000001 z=1.523471 -> OK
+- DirBias-yavg-K5: mean=0.001096 T_src=0.001096 se=0.000001 z=-0.158151 -> OK
+- SourceBias-yavg-K5: mean=0.001074 T_src=0.001096 se=0.000047 z=-0.468611 -> OK
+- SB+DB-expMid: mean=0.001100 T_src=0.001096 se=0.000005 z=0.631465 -> OK
+
+note: MC runs on the TRUE non-separable medium (a(y)+barrier at x=5).
+      Fields are separable surrogates (yavg = x-average s, layer = ignore barrier),
+      used for both source bias q_i∝I(src_i) (w0=P_i/q_i) and direction bias 0.25/q.
+      With I = T_dense (SB+DB-exact), w0*T_i = T_src -> zero variance (SE=0, FOM=inf).
+      All methods are unbiased (B) for any I.
