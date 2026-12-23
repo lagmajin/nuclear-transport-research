@@ -1,0 +1,27 @@
+﻿Exp076: boundary field m=20 at H=160k, analog vs window; m=24 control
+3D 16x16x16 xyz periodic, point source, S=5, nested H=10k/40k/160k
+relvar = Var/mean^2; maxW and q99.9 divided by T_ref
+
+T_ref=9.94880e-04
+
+| m | rho | variant | H | relvar | relvar/relvar(10k) | maxW/T_ref | q99.9/T_ref |
+|---|---|---|---|---|---|---|---|
+| 20 | 1.0087 | analog | 10k | 1.419e+01 | 1.000 | 7.467e+02 | 1.825e+01 |
+| 20 | 1.0087 | analog | 40k | 8.535e+00 | 0.602 | 7.467e+02 | 1.912e+01 |
+| 20 | 1.0087 | analog | 160k | 5.324e+00 | 0.375 | 7.644e+02 | 1.895e+01 |
+| 20 | 1.0087 | window | 10k | 1.179e+00 | 1.000 | 2.225e+01 | 1.201e+01 |
+| 20 | 1.0087 | window | 40k | 1.166e+00 | 0.988 | 3.472e+01 | 1.169e+01 |
+| 20 | 1.0087 | window | 160k | 1.161e+00 | 0.984 | 3.472e+01 | 1.157e+01 |
+| 24 | 0.9465 | analog | 10k | 1.176e+00 | 1.000 | 1.534e+02 | 9.203e+00 |
+| 24 | 0.9465 | analog | 40k | 9.012e-01 | 0.766 | 1.534e+02 | 9.440e+00 |
+| 24 | 0.9465 | analog | 160k | 8.058e-01 | 0.685 | 1.534e+02 | 9.711e+00 |
+| 24 | 0.9465 | window | 10k | 4.989e-01 | 1.000 | 1.424e+01 | 7.297e+00 |
+| 24 | 0.9465 | window | 40k | 5.010e-01 | 1.004 | 2.039e+01 | 7.556e+00 |
+| 24 | 0.9465 | window | 160k | 4.990e-01 | 1.000 | 2.223e+01 | 7.613e+00 |
+
+=== notes ===
+- for a divergent field relvar keeps growing with H; for a finite field it
+  converges to E[W^2]/T^2 (m=24: 1.8311).
+- the window (W=f [0.1,4]) is mean-preserving; it changes the weight process
+  and may change whether the sample variance grows with H.
+- maxW and q99.9 are heavy-tail statistics and grow with H even for finite fields.
