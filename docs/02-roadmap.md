@@ -696,6 +696,17 @@
 
 - **結果（H=50k, `experiments/166-2d-deep-source-closed-form/`）**: 2D 深部分布源 (x=1, y=3..6, a=0.30, T_src=0.000655) で Analog/IC/SourceBias+DirBias-exact/exp/linear を比較。全5手法が `|z|≤1.98` で参照解と整合し不偏 (B)。SourceBias+DirBias-exact がゼロ分散 (SE~0, FOM~2.57e18, setup 14.8us)。**SourceBias+DirBias-exp は FOM 32.9k と IC (38.6k) より悪い** → fixed κ=0.5 は深部条件で IC より効率が低い (D-ish)。SourceBias+DirBias-linear は FOM 307.6k で IC より良く exp より良い。**深部条件では importance の形状が exp(κ=0.5) と異なり、linear の方が exp より良い場合がある** (7回目の確認: 悪い随伴は単純窓より効率が悪い場合がある)。Exp167 候補: (A) adaptive κ（per-region dispersion relation）を深部 2D 条件で検証, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
 
+- **【Exp168–175 窓計時・パラメータ感度・親 seed CI・複数 base・統合分析 完了 2026-12-24】** Issue #4 の総費用/効率上限・Exp154b/c 計測基盤を Exp163 chrono ハーネスから連続進行。いずれも exp070/Exp153 系 3D 16³ xyz 完全周期・中心源・b=0.15・窓 W=f [0.1,4]・複合判定・m_cert24 ρ[0.9417,0.9499] activate yes、g++16.2.0 warning-free・実 MC・生データ・Issue #4 報告・増分 commit/push 済み。
+  - Exp168 `168-timing-h40k` (efd03de): H=40k chrono。gain1.490、vc2.4/1.6e-5、setup25.1ms・MC262/368ms・us-root1.311/1.838、setup/MC 比9.6/6.8%。Exp154 H40k FOM を chrono 付きで再確認。
+  - Exp169 `169-timing-h100k` (ab09a6d): H=100k。gain1.327、vc2.2/1.6e-5、setup25.7・MC728/996ms・us1.456/1.992、setup比3.5/2.6%、maxW153.5/22.3。
+  - Exp170 `170-timing-h1m` (0f3db1c): H=1M。gain1.318、vc2.2/1.6e-5、setup22.6・MC6645/8870ms・us1.329/1.774、setup比0.34/0.25%、analog maxW473.1（稀な極値、Issue #2 尾と接続）/window26.9。gain は H≥100k で ~1.32 にプラトー、analog vc 頭打ち・window vc1.6e-5 安定。
+  - Exp171 `171-window-beta2` (139ead8): 分割閾値 beta4.0→2.0 強化。maxW22.3→11.0 と半減するが過剰分割で cost33.2→55.6(+67%)・us1.99→2.40・vc1.6→1.9e-5・gain1.327→1.129。窓を強めても総費用は単調改善しない境界。
+  - Exp172 `172-window-alpha2` (87335c7): RR 閾値 alpha0.1→0.2 強化。FOM が Exp169 と完全同一（maxW22.26/cost33.2/vc1.6e-5/gain1.327）。重い裾の本場では pred<alpha の軽重み経路が稀で RR 不活性、窓の主役は splitting。「RR 不要」の一般化ではなく軽い場・別 seed・広い alpha/W では発火し得る限定的負結果。
+  - Exp173 `173-parent-seed-ci` (9e8981b): runMc/McOut 無改造で S=1 親 seed を seedBase+101(si+1) で5回決定論 rerun し親ごと mean/maxW/cost/vc・SD/CV・nonPos を出力する Exp154c/κ提案2 基盤。base20261223 H100k: window vc 親間 CV3.06%(1.658e-5±5.07e-7)、mean CV never0.277/win0.334%、maxW 親範囲 never82-153(si=2 極値)/win14-22、nonPos0。pooled maxW153.5 は親 si=2 の稀な重みに由来。
+  - Exp174 `174-win-seedbase2` (7a91c3c): 第2 seedBase=20261224 独立反復・新命名 NNN-<cat>-<slug> 初適用（cat=win、docs/04 語彙）。gain1.108、vc1.9/1.7、maxW80.2/22.0、window vc CV1.33%・mean CV0.292/0.265%、maxW never31-53/win16-22、nonPos0。base A の極値 si=2 が base B には出ず、pooled gain/maxW が seedBase/RNG で動くことを2 base×5親で確認。親 CI・複数 base なしに微差を有意と主張できない Exp154c 注意を裏打ち。
+  - Exp175 `175-ana-window-efficiency-synthesis` (8d5e47c): C++/MC ターゲットなし ana 統合分析（Exp157-analytics 形式、C 区分・新 MC なし）。Exp153-174 の chrono/窓感度/親 CI/複数 base/源-b-位置-非立方/lognormal を Issue #4 総費用・効率上限に統合。ρ 証明は有限性ゲートで効率予測器でなく窓価値は裾・媒質・源・H・base で gain0.94-1.98 に変動、窓 OH+25-40% は重い裾で相殺・軽い裾/過剰分割では負/中立、RR と splitting の非対称・場依存、pooled 微差に ~3% 親 vc CV と base 変動が乗る、を総合。
+  - 番号注記: 実ディレクトリ 168-175 は Exp163+ 自主枠・Issue #4 計測/窓/親 seed/ana テーマに Exp168 以降の空き番号を順次使用。計画 Exp154b/c（chrono/Tref/親 SE）・Exp155b（rho≥1 ガード/2D/1D）・Exp156b Roofline・Exp162-analytics 窓総合はラベルで、実ディレクトリとの対応は Exp156-174 の各注記・docs/04,05・Issue #4 に記録。Exp167 は並行セッションの深部 adaptive κ WIP（src のみ・results/README/ビルド検証なし）で Exp166 負結果を受けて見切り、`build/parallel-wip/167-...` に退避・master 未コミット（e917823 Issue #4 報告）。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
