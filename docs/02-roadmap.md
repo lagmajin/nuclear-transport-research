@@ -432,4 +432,5 @@
 
 - [Exp089](../experiments/089-seed-replication/README.md): 別 seed で深い点源の常時窓利得は1.15から1.04に変動。判定の再現性に課題。
 - [Exp090](../experiments/090-batch-means-intervals/README.md): 500試行でバッチ平均区間を比較。被覆の差は小さく、5バッチでは区間幅が増えた。
+- [Exp091](../experiments/091-control-robustness/README.md): 場を粗くすると係数1では補正不足。独立 pilot の係数は改善する場合があるが、精細な場では費用が利得を相殺した。
 - [Exp092](../experiments/092-pilot-reuse/README.md): 固定重みの pilot 再利用は不偏性を維持するが、小さい pilot は裾の長い条件で RMSE を増やした。
