@@ -638,6 +638,8 @@
   - **2026-12-23: 対応方針・保留理由を PR #3 にコメント返信済み**（https://github.com/lagmajin/nuclear-transport-research/pull/3#issuecomment-7992192045）。リベース・衝突解消待ち。
   - **2026-12-24: リベース・レビュー・マージ完了**。最新 master へリベース（CMakeLists.txt と docs/02-roadmap.md の衝突を解消）し、数学・MC 検算・分類・warning-free ビルド・results 一致を確認して fast-forward マージ（7aaddf3）。レビュー記録は PR #3 にコメント済み（https://github.com/lagmajin/nuclear-transport-research/pull/3#issuecomment-7999598687）。
 
+- **2026-12-24: Exp124-152 を research/exp034 の PR#3 事後マージから移植 → PR #5**（https://github.com/lagmajin/nuclear-transport-research/pull/5 、branch `port/exp124-152`、port commit `60a0f11` / EOL 修正 `2c89296`）。PR#3 マージ（`7aaddf3`、Exp001-066 まで）後に同ブランチへ積まれた43コミット（`7aaddf3..e500853`）のうち、master が同じ基点から Exp067-123（118コミット）へ並行進行して番号・ディレクトリ名・内容が衝突していたため、重複する並行 Exp067-123 を避け、master で空き番号の新規スレッド Exp124-152（固体角サンプリング・形態率・ボックス/キューブ放射・接触パッチ積分・エッジ提案、26 C++ と Python 専用 128-130）だけを移植。CMakeLists に26ターゲットを登録し、UCRT64 g++ 16.2.0（-std=c++17 -O2 -Wall -Wextra -Wpedantic）で26/26 warning-free コンパイルを確認。ただし results/ は `e500853` からそのまま移植し再実行はしていないため、研究上の A/B/C 分類は各実験 README の記載を継承し、本 PR は新規検証ではなく履歴統合とビルド確認のみ。並行 dev Exp067-123（窓/rho・光源配分・制御変数・照明・形態率前駆）は未マージで、独自結果が必要なら空き番号へのリナンバや master 版との比較統合を別途判断。dev 側 docs/02-roadmap・references・README の追加は並行 067-152 の番号に紐づくため未移植。副次発見として master の top-level CMakeLists は Exp121-123 の add_subdirectory が欠落（各 dir に CMakeLists/main.cpp はあり build/ へ直接 g++ ビルドされている既存状態）だが、本 PR では未対応。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
