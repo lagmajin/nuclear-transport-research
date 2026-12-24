@@ -47,6 +47,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | 159 | `159-lognormal-h10m` | `tail` | lognormal 尾・E[W²] 有限 H 系統バイアス H=1M→10M（Issue #2） |
 | 164, 165, 166 | `164-2d-distributed-closed-form`, `165-2d-adaptive-kappa-adjoint`, `166-2d-deep-source-closed-form` | `adj` | 2D 閉形式/source+dir bias・κ・深部源。Exp166 は exp fixed κ=0.5 が IC より悪い D-ish 負結果・linear 良好・exact ゼロ分散、`e917823` で並行成果を代理検証・統合 |
 | 167 | （未完成 WIP、`build/parallel-wip/167-...` に退避、master 未コミット） | `adj` | Exp166 負結果を受けた深部 adaptive κ 候補。results/README/ビルド検証なしで見切り、Issue #4 に記録 |
+| 175 | `175-ana-window-efficiency-synthesis` | `ana` | C++/MC ターゲットなし ana 統合分析（Exp153–174 の chrono/窓感度/親 seed/複数 base/統合）。C 区分・新規 MC なし |
 
 Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/`window`/`tail`/`gpd`/`vuong`/`lognormal`/`light`/`mis`/`quadrature`/`control`/`antithetic`/`pilot`/`cert`/`rho`/`second-moment`/`jacobi`/`multigrid` 等）から概ね判定できる。完全な番号→物理パス対応は [05-exp-paths.md](05-exp-paths.md)（機械生成・全 Exp）、時系列の研究経緯・負の結果・Issue/PR 対応は [02-roadmap.md](02-roadmap.md)・各 README・Issue が正典。必要なら slug キーワードによる cat 機械推定列を別ファイルで生成し、人間/エージェントがレビューする形の全索引バックフィルを後続できる（物理ファイルは移動しない）。
 
