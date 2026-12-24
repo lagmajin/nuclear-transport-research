@@ -151,3 +151,5 @@ add_subdirectory(experiments/149-edge-proposal-mixture)
 add_subdirectory(experiments/150-edge-proposal-pilot)
 add_subdirectory(experiments/151-aspect-edge-rule)
 add_subdirectory(experiments/152-edge-second-moment)
+
+add_subdirectory(experiments/153-window-efficiency-harness)
