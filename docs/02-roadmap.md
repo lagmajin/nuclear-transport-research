@@ -459,3 +459,10 @@
 - [Exp106](../experiments/106-defensive-radiosity/README.md): アナログ混合で弱いガイドの二次モーメントを有限にできる条件を調べた。
 - [Exp107](../experiments/107-visible-area-sampling/README.md): 可視面積による標本化は広範遮蔽で RMSE を下げるが、棄却費用が増える。
 - [Exp108](../experiments/108-3d-multiple-light-mis/README.md): 複数光源では遮蔽の程度で輝度比例と面積一様の優劣が変わる。
+
+## Exp109–112 — 光源選択と求積【完了 2026-12-24】
+
+- [Exp109](../experiments/109-3d-light-selection-pilot/README.md): 可視性の pilot による光源選択は予算との兼ね合いがある。
+- [Exp110](../experiments/110-glossy-occlusion-mis/README.md): 遮蔽を含む光沢照明で MIS と単独の提案を比較。
+- [Exp111](../experiments/111-radiosity-mesh-convergence/README.md): パッチ細分化とガイドの分散を別々に評価。
+- [Exp112](../experiments/112-randomized-area-quadrature/README.md): ランダム化格子は滑らかな積分に有利だが遮蔽境界で利得が縮む。
