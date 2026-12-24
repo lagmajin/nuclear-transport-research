@@ -538,3 +538,7 @@
 ## Exp145 — Duffy 適応求積【完了 2026-12-24】
 
 - [Exp145](../experiments/145-adaptive-duffy-quadrature/README.md): 適応細分化は通常比率で効率的だが、極端な薄片は高価で深さ制限に達した。
+
+## Exp146 — 接線特異性に合わせた標本化【完了 2026-12-24】
+
+- [Exp146](../experiments/146-edge-aware-form-factor-sampling/README.md): 差分座標をエッジ近傍へ寄せる提案が uniform area-pair の裾を抑えた。
