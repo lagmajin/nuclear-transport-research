@@ -510,3 +510,7 @@
 ## Exp138 — 生成ベクトル感度【完了 2026-12-24】
 
 - [Exp138](../experiments/138-form-factor-lattice-vectors/README.md): rank-1 格子は生成ベクトルと標本数の組合せで結果が大きく変わった。
+
+## Exp139 — 接する面の形態係数【完了 2026-12-24】
+
+- [Exp139](../experiments/139-touching-patch-sampling/README.md): 共有辺の特異条件で4D jitter ray は IID と面積対標本より小さい RMSE だった。
