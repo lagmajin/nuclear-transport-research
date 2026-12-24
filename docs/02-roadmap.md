@@ -518,3 +518,7 @@
 ## Exp140 — 不等面積箱の決定論的参照【完了 2026-12-24】
 
 - [Exp140](../experiments/140-box-form-factor-quadrature/README.md): 対称な参照積分で Exp133 の有限標本拘束法を評価した。
+
+## Exp141 — 不等面積箱のラジオシティ【完了 2026-12-24】
+
+- [Exp141](../experiments/141-box-radiosity-propagation/README.md): 高反射率では単純な相反対称化が発散し、対称スケーリングが閉箱の行和を保った。
