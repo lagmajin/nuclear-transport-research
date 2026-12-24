@@ -1,0 +1,13 @@
+Exp140 deterministic box form-factor reference reference_diff=4.539542973e-16 exact_row_error=1.998401444e-15 exact_reciprocity=0
+n=16 method=raw matrix_rmse=0.08788884686 mean_max_row_error=0 mean_max_reciprocity=1.2578125
+n=16 method=symmetric matrix_rmse=0.07258022435 mean_max_row_error=0.2425651042 mean_max_reciprocity=0
+n=16 method=balanced matrix_rmse=0.06039961846 mean_max_row_error=8.779682537e-13 mean_max_reciprocity=5.152128724e-17
+n=64 method=raw matrix_rmse=0.04358573674 mean_max_row_error=0 mean_max_reciprocity=0.60859375
+n=64 method=symmetric matrix_rmse=0.03625363532 mean_max_row_error=0.1229231771 mean_max_reciprocity=0
+n=64 method=balanced matrix_rmse=0.02969525928 mean_max_row_error=8.669026608e-13 mean_max_reciprocity=3.330669074e-17
+n=256 method=raw matrix_rmse=0.021732145 mean_max_row_error=0 mean_max_reciprocity=0.3133886719
+n=256 method=symmetric matrix_rmse=0.01798842803 mean_max_row_error=0.06070719401 mean_max_reciprocity=0
+n=256 method=balanced matrix_rmse=0.01468410131 mean_max_row_error=8.703548993e-13 mean_max_reciprocity=7.21644966e-18
+n=1024 method=raw matrix_rmse=0.01090199734 mean_max_row_error=0 mean_max_reciprocity=0.1586987305
+n=1024 method=symmetric matrix_rmse=0.009070566667 mean_max_row_error=0.03102172852 mean_max_reciprocity=0
+n=1024 method=balanced matrix_rmse=0.00738452567 mean_max_row_error=8.591607981e-13 mean_max_reciprocity=1.387778781e-19

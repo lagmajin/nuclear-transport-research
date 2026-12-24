@@ -1,0 +1,13 @@
+Exp134 diffuse patch form factors, roots=10000 trials=200
+angle=0 area_a=1.92 area_b=1.8 reference_ab=0.033051538859 reference_ba=0.035254974783 quadrature_diff_8_16=6.2450045135e-17 quadrature_diff_16_24=1.4016565686e-15 reciprocity_residual=3.5804692544e-15
+  area_rmse=2.2593642983e-05 ray_rmse=0.0018065115497 area_bias=2.4277051744e-07 area_bias_se=1.6015284247e-06 ray_bias=-9.3038859047e-05 ray_bias_se=0.00012789025898 reverse_ray_bias=0.00015602521702 reverse_bias_se=0.00013465718618
+  area_reciprocity_mean=-4.8572257327e-19 ray_reciprocity_mean=-0.00045948 ray_reciprocity_se=0.00032951246497 area_coverage=189/200 ray_coverage=189/200 area_mean_var=5.2814438849e-10 ray_mean_var=3.1872169667e-06
+angle=30 area_a=1.92 area_b=1.8 reference_ab=0.023241206772 reference_ba=0.024790620557 quadrature_diff_8_16=1.0408340856e-16 quadrature_diff_16_24=5.8286708793e-16 reciprocity_residual=3.1918911958e-16
+  area_rmse=7.5022096097e-05 ray_rmse=0.0014532603416 area_bias=-1.2590950709e-06 area_bias_se=5.3174263537e-06 ray_bias=0.00010479322765 ray_bias_se=0.00010275071067 reverse_ray_bias=-0.00010862055717 reverse_bias_se=0.00011411833759
+  area_reciprocity_mean=-1.3877787808e-19 ray_reciprocity_mean=0.00039672 ray_reciprocity_se=0.00028578432429 area_coverage=186/200 ray_coverage=193/200 area_mean_var=5.2984753639e-09 ray_mean_var=2.2801143414e-06
+angle=55 area_a=1.92 area_b=1.8 reference_ab=0.021344685032 reference_ba=0.022767664034 quadrature_diff_8_16=3.469446952e-16 quadrature_diff_16_24=2.8796409701e-16 reciprocity_residual=1.3877787808e-16
+  area_rmse=0.00010382714862 ray_rmse=0.001382103875 area_bias=1.0983444992e-05 area_bias_se=7.3188133448e-06 ray_bias=-0.0001091850322 ray_bias_se=9.7668543925e-05 reverse_ray_bias=-7.9664034347e-05 reverse_bias_se=0.00011147607175
+  area_reciprocity_mean=-6.9388939039e-20 ray_reciprocity_mean=-6.624e-05 ray_reciprocity_se=0.00026546357161 area_coverage=190/200 ray_coverage=191/200 area_mean_var=1.0454487862e-08 ray_mean_var=2.0784733723e-06
+angle=120 area_a=1.92 area_b=1.8 reference_ab=0 reference_ba=0 quadrature_diff_8_16=0 quadrature_diff_16_24=0 reciprocity_residual=0
+  area_rmse=0 ray_rmse=0 area_bias=0 area_bias_se=0 ray_bias=0 ray_bias_se=0 reverse_ray_bias=0 reverse_bias_se=0
+  area_reciprocity_mean=0 ray_reciprocity_mean=0 ray_reciprocity_se=0 area_coverage=200/200 ray_coverage=200/200 area_mean_var=0 ray_mean_var=0
