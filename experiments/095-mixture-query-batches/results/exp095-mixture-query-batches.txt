@@ -1,0 +1,30 @@
+Exp095 repeated mixture query batches
+12000 roots/query, 7 paired repeats plus warmup, no calibration (fixed coefficient and strata)
+
+K=1
+random median_total_us=12065.6 median_setup_us=1937.1 median_query_us=10058.3 mean_steps=224147.571 relative_rmse=0.0114374071 rms_reported_rse=0.0098018118 coverage95=5/7
+control median_total_us=11465.7 median_setup_us=1698.9 median_query_us=9766.8 mean_steps=224147.571 relative_rmse=0.000286462189 rms_reported_rse=0.000789842624 coverage95=7/7
+stratified median_total_us=12847.3 median_setup_us=1969.3 median_query_us=10457.5 mean_steps=224147 relative_rmse=0.000885049038 rms_reported_rse=0.000713718467 coverage95=7/7
+control paired_mean_saving_us=294.5 sd=2055.78529
+stratified paired_mean_saving_us=-552.028571 sd=2052.25778
+
+K=4
+random median_total_us=53378.2 median_setup_us=2497.6 median_query_us=51119 mean_steps=912141 relative_rmse=0.0142402443 rms_reported_rse=0.0125998027 coverage95=26/28
+control median_total_us=52689.3 median_setup_us=2622 median_query_us=50240.6 mean_steps=912141 relative_rmse=0.0010561721 rms_reported_rse=0.00109922401 coverage95=26/28
+stratified median_total_us=54409.2 median_setup_us=2694.4 median_query_us=51933.6 mean_steps=912617.286 relative_rmse=0.00110540922 rms_reported_rse=0.000996178816 coverage95=26/28
+control paired_mean_saving_us=1089.84286 sd=5822.47886
+stratified paired_mean_saving_us=-994.585714 sd=4261.27637
+
+K=16
+random median_total_us=201271.5 median_setup_us=2587.5 median_query_us=198714.8 mean_steps=3649365.57 relative_rmse=0.013255124 rms_reported_rse=0.012607923 coverage95=108/112
+control median_total_us=199823.8 median_setup_us=2551.4 median_query_us=197149.6 mean_steps=3649365.57 relative_rmse=0.00111644361 rms_reported_rse=0.00112268602 coverage95=106/112
+stratified median_total_us=195913.3 median_setup_us=2505.7 median_query_us=193380.8 mean_steps=3649676.57 relative_rmse=0.000981269806 rms_reported_rse=0.00101078763 coverage95=104/112
+control paired_mean_saving_us=-409.971429 sd=11401.4031
+stratified paired_mean_saving_us=2366.61429 sd=17774.2262
+
+K=64
+random median_total_us=775302.1 median_setup_us=2551.5 median_query_us=772750.6 mean_steps=14596655.3 relative_rmse=0.0126873455 rms_reported_rse=0.0125905339 coverage95=428/448
+control median_total_us=822258.8 median_setup_us=3153.1 median_query_us=818629.1 mean_steps=14596655.3 relative_rmse=0.00108623044 rms_reported_rse=0.00107875702 coverage95=420/448
+stratified median_total_us=817194 median_setup_us=2319.3 median_query_us=814655.7 mean_steps=14597118.3 relative_rmse=0.00103452857 rms_reported_rse=0.00104224613 coverage95=425/448
+control paired_mean_saving_us=-20999.0714 sd=68720.8009
+stratified paired_mean_saving_us=18446.6143 sd=96075.4712

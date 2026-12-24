@@ -434,3 +434,12 @@
 - [Exp090](../experiments/090-batch-means-intervals/README.md): 500試行でバッチ平均区間を比較。被覆の差は小さく、5バッチでは区間幅が増えた。
 - [Exp091](../experiments/091-control-robustness/README.md): 場を粗くすると係数1では補正不足。独立 pilot の係数は改善する場合があるが、精細な場では費用が利得を相殺した。
 - [Exp092](../experiments/092-pilot-reuse/README.md): 固定重みの pilot 再利用は不偏性を維持するが、小さい pilot は裾の長い条件で RMSE を増やした。
+
+## Exp093–094 — 乱数の対による分散低減【完了 2026-12-24】
+
+- [Exp093](../experiments/093-paired-guide-control/README.md): 粗い場と細かい場の対を使う制御変量は、独立した粗い標本の費用を含めると直接法に劣った。
+- [Exp094](../experiments/094-antithetic-pairs/README.md): 対照変量の分散×ステップ比は x=4/8/12 で 1.038/0.877/0.899。x=4 の差は不確実。
+- [Exp095](../experiments/095-mixture-query-batches/README.md): 共有場を使う64クエリで制御変量と層別の相対 RMSE は約0.1%、ランダム法は1.27%。実時間差は不確実。
+- [Exp096](../experiments/096-nonuniform-source-sampling/README.md): 非一様な少数履歴では重み付き層別が N=11/17 で最小 RMSE。N=25 では残差法がわずかに小さい。
+- [Exp097](../experiments/097-source-moment-prediction/README.md): 二次モーメントの数値上界は0.92819。源制御の予測分散1.043e-5に対し MC は1.020e-5。
+- [Exp098](../experiments/098-antithetic-source-order/README.md): 対照変量の源共分散は順序により符号が変わった。源制御と層別は今回の対照法より RMSE が小さい。
