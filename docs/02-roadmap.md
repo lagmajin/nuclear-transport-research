@@ -513,7 +513,7 @@
 
 ## Exp139 — 接する面の形態係数【完了 2026-12-24】
 
-- [Exp139](../experiments/139-touching-patch-sampling/README.md): 共有辺の特異条件で4D jitter ray は IID と面積対標本より小さい RMSE だった。
+- [Exp139](../experiments/139-touching-patch-sampling/README.md): 共有辺では面積対標本の二次モーメントが発散し得る。4D jitter ray は小さい RMSE だった。
 
 ## Exp140 — 不等面積箱の決定論的参照【完了 2026-12-24】
 
