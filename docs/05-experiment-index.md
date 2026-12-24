@@ -1,0 +1,67 @@
+# 05 — 実験索引・分類方針（主題束 × 技術タグ逆引き・非破壊 tag index）
+
+- 制定: 2026-12-24
+- 契機: オーナーからの提案「`lagmajin/computational-optimization-research` と同じタイプの研究の分類の仕方を導入したい」。参考リポジトリの `experiments/README.md`（主題フォルダ索引＋タグ/層 逆引き表＋移行メモ、コミット `57961ce` "reorganize research into experiments/ domain folders with tag index"、移行セットアップ `da22f25`、方法論 `docs/methodology.md`）を調査し、その利点を nuclear-transport-research に**非破壊な tag index 方式**で導入する。
+- 関連: カテゴリ語彙・新規命名規則は [04-naming-and-categories.md](04-naming-and-categories.md)、全 Exp の正確な番号→物理ディレクトリ対応は機械生成の [05-exp-paths.md](05-exp-paths.md)、研究の時系列正典は [02-roadmap.md](02-roadmap.md)。
+
+## 1. 参考リポジトリの分類方式（要約）
+
+`computational-optimization-research`（[GitHub](https://github.com/lagmajin/computational-optimization-research)）は2層を持つ:
+
+1. **技術層ディレクトリ**（`simd/ memory/ cache/ gpu/ compiler/ autotuning/ numerical/ algorithms/`）はタグ語彙と研究範囲の定義・README として残し、実メモ・コード・結果は `experiments/` 配下に集約する。
+2. **主題ドメイン束** `experiments/01-solvers-preconditioning` … `07-cross-domain-and-methodology`。各束は自己完結した実験単位（note + コード + 結果、または note 直置き）を持つ。横断する技術軸は**タグ**と「タグ/層 逆引き表」で引き、実験束を複数フォルダへ分割しない（単一物理配置）。
+3. 索引表の列は `フォルダ | 実験束 | 主なタグ | 物理パス/旧パス`。移行は `git mv` で履歴保持し、旧→新パスを移行メモに記録。外部共通入力を含む poisson3d のような例外は物理パスを維持し、索引とタグ表からリンクする。
+4. 記録フォーマットは methodology の note テンプレート（日付・環境・入力・ベースライン・変更・仮説・結果・考察・次）と「計測が先・1変更・負の結果も資産・再検証」原則で、nuclear の AGENTS.md 研究厳密性（計測・再現・z/CI・不偏/近似区分・完全記録）と相性が良い。
+
+## 2. nuclear への適用: 物理移動でなく tag index を先に導入
+
+nuclear は ~231 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
+
+そこで参考方式の検索性の核心——**主題束の索引・技術タグ逆引き・物理/旧パス対応・移行メモ**——を、物理ディレクトリを動かさずに導入する:
+
+- 物理配置は現行 `experiments/NNN-slug/` を**全て維持**（= 参考リポジトリの poisson3d 例外方針を全実験に適用する形）。
+- 主題・タグの分類は本ファイルと [04](04-naming-and-categories.md) の語彙、番号→物理パスの正確対応は機械生成 [05-exp-paths.md](05-exp-paths.md)、時系列の正典は [02-roadmap.md](02-roadmap.md)・各 README・Issue が担う。
+- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。
+- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全231の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
+
+## 3. 主題束・技術タグ語彙と参考リポジトリ層の対応
+
+nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リポジトリの技術層・主題ドメインに接続する。境界をまたぐ実験は「主な問い」で1つに決める（複数フォルダへ分割しない参考原則と同じ）。
+
+| nuclear cat | 主題 | 参考リポジトリの近い層・ドメイン/タグ | nuclear の代表範囲（slug・番号帯、正典は roadmap/各 README） |
+|---|---|---|---|
+| `adj` | 1D/2D/3D 閉形式・分離モード随伴、κ（fixed/adaptive/dispersion）、source/direction bias、CADIS/FW-CADIS、ゼロ分散、MG/Jacobi 数値ソルバ・支持混合 | numerical, algorithms, linear-algebra, multigrid, preconditioning, cg-pcg, wavelets, sampling/estimation/bias；参考 01-solvers, 02-sampling, 05-fluids, 06-wavelets | 001–032（CADIS/随伴/分離モード/MG/Jacobi）、033–038 の支持・Jacobi 系、164-2d-distributed / 165-2d-adaptive-kappa / 166-2d-deep-source |
+| `win` | 3D/周期場の窓 RR/分割、ρ(M2) Collatz 証明・認証、FOM/var×cost/chrono 計時、親 seed/CI、源/位置/H/パラメータ制御 | sampling, estimation, bias, variance, control-variate, window/rr-split, autotuning, algorithms；参考 02-sampling-and-estimation, 03-rendering-and-denoising, 07-cross-domain | 060–076 の periodic/rr/window/cert/source 系、153–156,158,160–163,168–174、157-noncubic-periodic |
+| `tail` | Hill/GPD/Vuong/bootstrap、lognormal/Weibull、尾・M2/二次モーメント・cross-term、support/ρ の尾側検証 | sampling, estimation, statistics, bias, tail-fit；参考 02-sampling-and-estimation, 07-cross-domain-and-methodology | 033–059 の support/M2/rho/cert の一部、077–099 の hill/gpd/bootstrap/vuong/lognormal、111–112 cross、121–123 lognormal、159-lognormal-h10m |
+| `light` | CG 照明・solid angle・form factor・radiosity・MIS・面/並列光源・quadrature・ray/幾何 | rendering, denoising, raytracing, bvh, geometry, simd, memory-layout, gpu；参考 03-rendering-and-denoising, 04-ray-tracing-and-simd-geometry | 100–152（dev/CG 照明・放射・積分・solid angle/form factor 系） |
+| `vr` | 制御変数・antithetic・層化/非一様源サンプリング・pilot/batch-means・paired/holdout・source stratification | sampling, estimation, control-variate, stratification, pilot, batch-means；参考 02/03 | 084–099 の pilot/strat/antithetic/control/batch、116 replication、123-unoccluded-control-variate（win/tail と重なる帯は主な問いで決定） |
+| `ana` | 分析・効率上限/Amdahl/Roofline・索引・調査・方法論（C++/MC ターゲットなし） | methodology, reproducibility, shared-benchmark, cross-repo；参考 07-cross-domain-and-methodology, docs/methodology.md | 157-efficiency-ceiling-analysis、docs/01-survey、03-second-moment-thread、04/05 索引・規則 |
+
+## 4. 主要 Exp153–174 の分類（最近・並行スレッド）
+
+| Exp | ディレクトリ | cat | 主題・状態 |
+|---|---|---|---|
+| 153–156, 158, 160–163, 168–174 | `NNN-...`（window/barrier/source/timing/parent/seedbase） | `win` | 3D 窓 RR/分割・ρ 証明・FOM/計時・源/位置/H/窓パラメータ感度・親 seed CI・複数 base |
+| 157-efficiency-ceiling-analysis | 同 | `ana` | Amdahl/償却/Roofline/効率上限の C++ ターゲットなし統合分析 |
+| 157-noncubic-periodic | 同 | `win` | 非立方 24×12×12 周期場（窓/FOM 制御、gain0.957） |
+| 159 | `159-lognormal-h10m` | `tail` | lognormal 尾・E[W²] 有限 H 系統バイアス H=1M→10M（Issue #2） |
+| 164, 165, 166 | `164-2d-distributed-closed-form`, `165-2d-adaptive-kappa-adjoint`, `166-2d-deep-source-closed-form` | `adj` | 2D 閉形式/source+dir bias・κ・深部源。Exp166 は exp fixed κ=0.5 が IC より悪い D-ish 負結果・linear 良好・exact ゼロ分散、`e917823` で並行成果を代理検証・統合 |
+| 167 | （未完成 WIP、`build/parallel-wip/167-...` に退避、master 未コミット） | `adj` | Exp166 負結果を受けた深部 adaptive κ 候補。results/README/ビルド検証なしで見切り、Issue #4 に記録 |
+
+Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/`window`/`tail`/`gpd`/`vuong`/`lognormal`/`light`/`mis`/`quadrature`/`control`/`antithetic`/`pilot`/`cert`/`rho`/`second-moment`/`jacobi`/`multigrid` 等）から概ね判定できる。完全な番号→物理パス対応は [05-exp-paths.md](05-exp-paths.md)（機械生成・全 Exp）、時系列の研究経緯・負の結果・Issue/PR 対応は [02-roadmap.md](02-roadmap.md)・各 README・Issue が正典。必要なら slug キーワードによる cat 機械推定列を別ファイルで生成し、人間/エージェントがレビューする形の全索引バックフィルを後続できる（物理ファイルは移動しない）。
+
+## 5. 非破壊移行メモ（将来の段階的 git mv 用）
+
+参考リポジトリ `computational-optimization-research` の移行メモ（`experiments/README.md` §移行メモ 2026-12-24、`git mv` 履歴保持・外部共通入力 poisson3d は物理パス維持し索引リンク）に倣い、nuclear で将来ドメイン束へ物理移動する場合の方針を残す:
+
+- 現行 `experiments/NNN-slug/` の物理パスは当面**全て維持**（= 参考の poisson3d 例外を全実験に適用）。本コミットでは tag index（04/05/05-exp-paths）の追加のみで物理 `git mv` は行わない。
+- 移動する場合はドメイン単位・1コミットとし、`git mv` で履歴を保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR/コメント・roadmap 参照を更新、旧→新パス対応を本ファイルか移行メモに記録する。
+- 番号重複（dev 並行 067–123）・`157-` 二重・`164-167` の `2d-` 混在・非番号的 slug は、物理移動時に番号主キーと完全ディレクトリ名を保ったまま整理し、Exp103/104・Exp156/157/158・Exp160–174 で一貫してきた「履歴リネームせず完全名と索引注記で対応」原則を優先する。
+- 全231ディレクトリの一括再編は巨大 diff・EOL/rename 検出・パス更新漏れ・帰属のリスクがあるため、オーナー確認と優先ドメイン（例: 最近の `win` 系 Exp153–174、または dev 並行 067–123）の指定が必要。
+
+## 6. 出典
+
+- 参考方式: [lagmajin/computational-optimization-research](https://github.com/lagmajin/computational-optimization-research) — `experiments/README.md`（主題フォルダ索引・タグ/層 逆引き・移行メモ、コミット `57961ce` "reorganize research into experiments/ domain folders with tag index"、セットアップ `da22f25`）、`docs/methodology.md`（note テンプレート・計測/再現/1変更/負の結果記録/再検証）。
+- nuclear 側の分類語彙・新規命名規則: [04-naming-and-categories.md](04-naming-and-categories.md)。
+- 機械生成パス対応: [05-exp-paths.md](05-exp-paths.md)。
+- 研究時系列・Issue/PR・負の結果: [02-roadmap.md](02-roadmap.md)・[`../experiments/`](../experiments/) 各 README・[GitHub Issue #2](https://github.com/lagmajin/nuclear-transport-research/issues/2) / [#4](https://github.com/lagmajin/nuclear-transport-research/issues/4)。
