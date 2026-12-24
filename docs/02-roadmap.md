@@ -427,3 +427,9 @@
 - [Exp086](../experiments/086-source-control-variate/README.md): 源の制御変量と層別化はランダム源選択より RMSE を約11倍改善。両者の差は不確実。
 - [Exp087](../experiments/087-window-holdout/README.md): 固定した窓判定を別条件で評価。6条件すべてで判定費用込み指標は off より悪化。
 - [Exp088](../experiments/088-stopping-bias/README.md): 同じ標本で停止すると x=4 の相対 bias は −0.487%。独立 pilot の結果と費用を比較した。
+
+## Exp089–092 — 判定の再現と区間推定【完了 2026-12-24】
+
+- [Exp089](../experiments/089-seed-replication/README.md): 別 seed で深い点源の常時窓利得は1.15から1.04に変動。判定の再現性に課題。
+- [Exp090](../experiments/090-batch-means-intervals/README.md): 500試行でバッチ平均区間を比較。被覆の差は小さく、5バッチでは区間幅が増えた。
+- [Exp092](../experiments/092-pilot-reuse/README.md): 固定重みの pilot 再利用は不偏性を維持するが、小さい pilot は裾の長い条件で RMSE を増やした。
