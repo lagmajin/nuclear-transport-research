@@ -688,6 +688,10 @@
 
 - **結果（H=50k, `experiments/164-2d-distributed-closed-form/`）**: 2D 分布源 (x=1, y=3..6, T_src=0.001674) で Analog/IC/SourceBias+DirBias-exact/exp/linear を比較。全5手法が `|z|≤1.68` で参照解と整合し不偏 (B)。SourceBias+DirBias-exact がゼロ分散 (SE~0, FOM~2.02e18, setup 20.5us)。SourceBias+DirBias-exp は SE 1.0e-5, FOM 625k (IC 41.6k の 15 倍)。SourceBias+DirBias-linear は SE 2.1e-5, FOM 100k (IC の 2.4 倍、exp の 1/6)。**setup 20.5us は total の 0.0035% で negligible**。**悪い随伴 (linear) は単純窓より効率が悪い場合がある** (5回目の確認)。Exp165 候補: (A) 2D source biasing の効果が大きい条件での検証, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
 
+## Exp165 — 2D 領域別 κ 閉形式随伴（分散関係）による計算省略【完了 2026-12-24】
+
+- **結果（H=50k, `experiments/165-2d-adaptive-kappa-adjoint/`）**: 2D 8×8 で Analog/IC/DirBias-exact/fixed κ=0.5/adaptive κ（分散関係）/linear を比較。全6手法が `|z|≤1.98` で参照 T=0.024451 と整合し不偏 (B)。DirBias-exact がゼロ分散 (SE~0, FOM~1.53e18, setup 14.2us)。**DirBias-exp-adaptive が FOM 11.40M で fixed κ=0.5 (3.81M) の 3.0 倍**、IC (333,600) の 34 倍、Analog (167,457) の 68 倍。coll/root 19.65 → 14.59 に減少。SE 9.2e-5 → 6.3e-5。DirBias-linear は FOM 382,769 で IC と同程度 (悪い随伴は単純窓より効率が悪い、6回目の確認)。**領域別 κ（分散関係 `cosh κ=2/s-1`）が fixed κ の 3 倍の改善を示し、計算省略の有望な方向を実証**。Exp166 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

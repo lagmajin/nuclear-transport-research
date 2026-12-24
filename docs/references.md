@@ -155,6 +155,8 @@ Exp117–120 の数値検証は各 README に記録した。
 
 Exp121–124 の数値検証は各 README に記録した。
 
+- **Exp165 (2026-12-24)**: 2D (8x8) で領域別 κ 閉形式随伴（分散関係 `cosh κ=2/s-1`）による計算省略を検証 (H=50k)。全6手法が `|z|≤1.98` で参照 T=0.024451 と整合し不偏 (B)。DirBias-exact がゼロ分散 (SE~0, FOM~1.53e18, setup 14.2us)。**DirBias-exp-adaptive が FOM 11.40M で fixed κ=0.5 (3.81M) の 3.0 倍**、IC (333,600) の 34 倍、Analog (167,457) の 68 倍。coll/root 19.65 → 14.59 に減少。SE 9.2e-5 → 6.3e-5。DirBias-linear は FOM 382,769 で IC と同程度 (悪い随伴は単純窓より効率が悪い、6回目の確認)。**領域別 κ（分散関係）が fixed κ の 3 倍の改善を示し、計算省略の有望な方向を実証**。新規引用の追加なし（検索 502 継続）。
+
 Exp125–152 の数値検証は各 README に記録した。
 
 - `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。

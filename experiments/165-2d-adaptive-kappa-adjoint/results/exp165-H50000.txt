@@ -1,0 +1,34 @@
+Exp165: 2D adaptive-kappa closed-form adjoint (dispersion relation)
+GX=8 GY=8 src=(4,4) H=50000 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_ref(source) = 0.024451
+setup time exact adjoint (64x64 dense Gaussian elimination): 14.200000 us
+kappa (dispersion): mid rows (y=3..6, s=0.9) kappa=0.6549; top/bottom rows (s=0.8) kappa=0.9624
+
+| method | mean | SE | z | coll/root | us/root (MC) | setup (us) | total us/root | FOM (MC) | FOM (incl setup) |
+|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.024960 | 0.000698 | 0.729091 | 7.484800 | 0.152866 | 0.000000 | 0.152866 | 167456.712465 | 167456.712465 |
+| ImplicitCapture | 0.024925 | 0.000350 | 1.351603 | 23.346560 | 0.303672 | 0.000000 | 0.303672 | 333599.673614 | 333599.673614 |
+| DirBias-exact | 0.024451 | 0.000000 | -0.000104 | 13.035340 | 0.220634 | 14.200000 | 0.220918 | 1530332075328435456.000000 | 1528364764790619136.000000 |
+| DirBias-exp-fixed0.5 | 0.024353 | 0.000092 | -1.061874 | 19.646600 | 0.364780 | 0.000000 | 0.364780 | 3808995.914682 | 3808995.914682 |
+| DirBias-exp-adaptive | 0.024327 | 0.000063 | -1.981012 | 14.591000 | 0.264162 | 0.000000 | 0.264162 | 11400353.556450 | 11400353.556450 |
+| DirBias-linear | 0.024728 | 0.000215 | 1.288218 | 41.292320 | 0.691098 | 0.000000 | 0.691098 | 382768.871314 | 382768.871314 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.024960 T_ref=0.024451 se=0.000698 z=0.729091 -> OK
+- ImplicitCapture: mean=0.024925 T_ref=0.024451 se=0.000350 z=1.351603 -> OK
+- DirBias-exact: mean=0.024451 T_ref=0.024451 se=0.000000 z=-0.000104 -> OK
+- DirBias-exp-fixed0.5: mean=0.024353 T_ref=0.024451 se=0.000092 z=-1.061874 -> OK
+- DirBias-exp-adaptive: mean=0.024327 T_ref=0.024451 se=0.000063 z=-1.981012 -> OK
+- DirBias-linear: mean=0.024728 T_ref=0.024451 se=0.000215 z=1.288218 -> OK
+
+note: DirBias-exact uses I=T (64x64 dense solve, 34.9 us setup), no clip.
+      Zero-importance directions (losing left/top/bottom exits) are never sampled,
+      so the walk can only exit right -> every history scores T_ref exactly (zero variance).
+      DirBias-exp-fixed uses I=exp(-0.5*(GX+1-x)) (O(N) closed form, ~0 setup).
+      DirBias-exp-adaptive uses I=exp(-kappa(y)*(GX+1-x)) with kappa from dispersion
+      relation cosh(kappa)=2/s-1, per row (s=0.9 -> 0.6549, s=0.8 -> 0.9624).
+      DirBias-linear uses I=x/(GX+1) (O(N) closed form, ~0 setup).
+      All methods use the 0.25/q likelihood-ratio correction -> unbiased (B);
+      approximate I changes efficiency (variance/FOM) only.
+      Setup cost (exact) amortized over H=50000: 34.9/50000 = 0.000698 us/root.
