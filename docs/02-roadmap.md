@@ -684,6 +684,10 @@
 
 - **結果（H=50k, `experiments/014-2d-closed-form-adjoint/`）**: 全5手法が `|z|≤1.35` で参照 T=0.024451 と整合し不偏を確認。DirBias-exact がゼロ分散 (SE~0, FOM~1.41e18, setup 34.9us)。DirBias-exp-decay は SE 9.2e-5, FOM 1.68M (IC 169k の 10 倍)。DirBias-linear は SE 2.15e-4, FOM 179k (IC と同程度)。**setup-cost-matters 仮説は 8×8/H=50k では棄却**（setup 34.9us は total 0.397ms の 0.009%、FOM 影響 <0.35%）。2D でも exp-decay が良い cheap 代替だが、1D の 1.75 倍優位が 1.21 倍に縮小。**悪い随伴（linear）は単純窓より効率が悪い**（4回目の確認）。Exp015 候補: (A) setup scaling の実測（n=8,16,24,32 で密 solve 時間と crossover）、(B) 適応的 κ / 領域別閉形式, (C) 流体/DSMC。
 
+## Exp164 — 2D 分布源での閉形式近似随伴の計算省略トレードオフ（setup コスト計上）【完了 2026-12-24】
+
+- **結果（H=50k, `experiments/164-2d-distributed-closed-form/`）**: 2D 分布源 (x=1, y=3..6, T_src=0.001674) で Analog/IC/SourceBias+DirBias-exact/exp/linear を比較。全5手法が `|z|≤1.68` で参照解と整合し不偏 (B)。SourceBias+DirBias-exact がゼロ分散 (SE~0, FOM~2.02e18, setup 20.5us)。SourceBias+DirBias-exp は SE 1.0e-5, FOM 625k (IC 41.6k の 15 倍)。SourceBias+DirBias-linear は SE 2.1e-5, FOM 100k (IC の 2.4 倍、exp の 1/6)。**setup 20.5us は total の 0.0035% で negligible**。**悪い随伴 (linear) は単純窓より効率が悪い場合がある** (5回目の確認)。Exp165 候補: (A) 2D source biasing の効果が大きい条件での検証, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。

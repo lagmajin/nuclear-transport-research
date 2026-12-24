@@ -1,0 +1,29 @@
+Exp014 (re-run): 2D distributed source + closed-form adjoint tradeoff
+GX=8 GY=8 source region=(1,3..6) H=50000 baseSeed=20261223
+absorption: top/bottom rows (y<=2 or y>=7): 0.20, middle rows: 0.10
+T_src (avg T over source region) = 0.001674
+setup time exact adjoint (64x64 dense Gaussian elimination): 20.500000 us
+
+| method | mean | SE | z | coll/root | us/root (MC) | setup (us) | total us/root | FOM (MC) | FOM (incl setup) |
+|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.001440 | 0.000170 | -1.378514 | 4.092740 | 0.216556 | 0.000000 | 0.216556 | 6659.006210 | 6659.006210 |
+| ImplicitCapture | 0.001647 | 0.000066 | -0.412505 | 9.841060 | 0.303320 | 0.000000 | 0.303320 | 41565.836447 | 41565.836447 |
+| SourceBias+DirBias-exact | 0.001674 | 0.000000 | -0.000115 | 19.343640 | 0.580000 | 20.500000 | 0.580410 | 2020707564690964736.000000 | 2019280142521251584.000000 |
+| SourceBias+DirBias-exp | 0.001674 | 0.000010 | 0.003457 | 28.431900 | 0.831246 | 0.000000 | 0.831246 | 625478.130277 | 625478.130277 |
+| SourceBias+DirBias-linear | 0.001709 | 0.000021 | 1.678601 | 50.174220 | 1.332130 | 0.000000 | 1.332130 | 100432.682356 | 100432.682356 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+- Analog: mean=0.001440 T_src=0.001674 se=0.000170 z=-1.378514 -> OK
+- ImplicitCapture: mean=0.001647 T_src=0.001674 se=0.000066 z=-0.412505 -> OK
+- SourceBias+DirBias-exact: mean=0.001674 T_src=0.001674 se=0.000000 z=-0.000115 -> OK
+- SourceBias+DirBias-exp: mean=0.001674 T_src=0.001674 se=0.000010 z=0.003457 -> OK
+- SourceBias+DirBias-linear: mean=0.001709 T_src=0.001674 se=0.000021 z=1.678601 -> OK
+
+note: Source region = x=1, y=3..6 (uniform original P_i=1/4).
+      SourceBias: q_i = I_i / sumI (I varies), w0 = P_i/q_i. K = avg I over source region.
+      DirBias: adjoint-driven 4-dir q=I[neighbor]/sumI (right boundary score 1).
+      Source biasing + direction biasing are importance sampling of the analog transition.
+      With exact I=T: SourceBias+DirBias achieves zero variance (w0*T_i = T_src).
+      With approx I (exp/linear): unbiased but nonzero variance; efficiency depends on I quality.
+      Reference T_src = average of T_i over source region = 0.001674
+      setup time exact adjoint (64x64 dense Gaussian elimination): 20.500000 us
