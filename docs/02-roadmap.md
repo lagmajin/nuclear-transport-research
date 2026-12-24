@@ -530,3 +530,7 @@
 ## Exp143 — 安定性による停止条件【完了 2026-12-24】
 
 - [Exp143](../experiments/143-stability-stopping-balance/README.md): ρ×最大行和の上界で反復を止め、安定性と精度のトレードオフを測った。
+
+## Exp144 — 直交面求積の形状比【完了 2026-12-24】
+
+- [Exp144](../experiments/144-duffy-aspect-ratio-sweep/README.md): 細長い接触面では Duffy 積分の求積次数を増やす必要があった。
