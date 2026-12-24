@@ -1,0 +1,19 @@
+Exp100 2D diffuse radiosity
+16 patches truth=1.368514105 solve_residual=8.881784197e-16 geometry_us=16.5 row_error=3.330669074e-15 reciprocity_error=0
+patches=32 truth=1.368686374 solve_residual=2.664535259e-15 row_error=4.440892099e-15 reciprocity_error=0
+patches=64 truth=1.368720099 solve_residual=3.552713679e-15 row_error=2.664535259e-14 reciprocity_error=0
+
+guide_steps=1 guide_setup_us=6.1 moment_radius_bounds=216.7512561/216.7512561
+analog bias=0.0010218955 rmse=0.0345531963 mean_se=0.03430579284 coverage=96/100 mean_visits=13396.75 mean_us=275.472 max_abs_sample=32
+source_control bias=0.0010218955 rmse=0.0345531963 mean_se=0.03430579284 coverage=96/100 mean_visits=13396.75 mean_us=271.057 max_abs_sample=32
+guided bias=-0.3843458028 rmse=0.4059460636 mean_se=0.1387560284 coverage=31/100 mean_visits=10006.91 mean_us=129.674 max_abs_sample=1154.131096
+
+guide_steps=4 guide_setup_us=10.4 moment_radius_bounds=0.7147971601/0.7147971602
+analog bias=0.0023658955 rmse=0.03326293826 mean_se=0.03432044693 coverage=95/100 mean_visits=13436.43 mean_us=280.657 max_abs_sample=28
+source_control bias=0.002585755646 rmse=0.03318915539 mean_se=0.03420651154 coverage=94/100 mean_visits=13436.43 mean_us=281.919 max_abs_sample=27.77500606
+guided bias=-0.0002867918396 rmse=0.004626991992 mean_se=0.004967762123 coverage=99/100 mean_visits=15227.37 mean_us=224.373 max_abs_sample=29.41783742
+
+guide_steps=16 guide_setup_us=10.2 moment_radius_bounds=0.6391778291/0.6391778292
+analog bias=0.0034458955 rmse=0.03514888043 mean_se=0.03440033542 coverage=96/100 mean_visits=13402.44 mean_us=285.93 max_abs_sample=28
+source_control bias=0.003203904354 rmse=0.03457100957 mean_se=0.03429148716 coverage=95/100 mean_visits=13402.44 mean_us=296.036 max_abs_sample=28.4092807
+guided bias=-1.987166117e-07 rmse=6.447019485e-06 mean_se=6.163056775e-06 coverage=93/100 mean_visits=17212.4 mean_us=271.099 max_abs_sample=1.374435707

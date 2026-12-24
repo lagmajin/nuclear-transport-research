@@ -443,3 +443,12 @@
 - [Exp096](../experiments/096-nonuniform-source-sampling/README.md): 非一様な少数履歴では重み付き層別が N=11/17 で最小 RMSE。N=25 では残差法がわずかに小さい。
 - [Exp097](../experiments/097-source-moment-prediction/README.md): 二次モーメントの数値上界は0.92819。源制御の予測分散1.043e-5に対し MC は1.020e-5。
 - [Exp098](../experiments/098-antithetic-source-order/README.md): 対照変量の源共分散は順序により符号が変わった。源制御と層別は今回の対照法より RMSE が小さい。
+
+## Exp099–104 — モーメント配分と CG 幾何モデル【完了 2026-12-24】
+
+- [Exp099](../experiments/099-moment-allocations/README.md): モーメントによる配分の予測分散は均等配分より約31%小さい。総時間の同精度比較は外挿。
+- [Exp100](../experiments/100-diffuse-radiosity-cg/README.md): 2D 矩形の拡散ラジオシティ。弱いガイドでは二次モーメントが発散し、16回のガイドでは離散参照解への RMSE が6.45e-6。
+- [Exp101](../experiments/101-area-light-integration/README.md): 2D 遮蔽を含む直接照明で、層別とシフト格子を比較。
+- [Exp102](../experiments/102-multiple-area-lights/README.md): 複数光源の輝度比例は遮蔽が広い条件で一様面積より悪化。
+- [Exp103](../experiments/103-light-selection-optimization/README.md): 可視性を含む二次モーメントで光源確率を最適化。小さい pilot は可視領域を見逃した。
+- [Exp104](../experiments/104-3d-area-light-mis/README.md): 3D 矩形光源で余弦・面積・MIS を比較。単一光源では面積法が低 RMSE。
