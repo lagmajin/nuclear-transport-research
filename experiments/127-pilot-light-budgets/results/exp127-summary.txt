@@ -1,0 +1,102 @@
+Exp127 independent pilot budgets
+trials=1000 calibration_trials=10000 range=0.537943708
+
+shadow=0 radius=0 epsilon=0.002 reference=0.346247684 ref_diff=6.70674627e-12 calibration_evaluations=353920000 matched_fixed_n=13741/32768/8291/8745/10284
+normal_sequential coverage=958/1000 mean_cost=13533.184 mean_production=13533.184 bias=-7.00448421e-05 rmse=0.00083540637 mean_width=0.00323889721 within_eps=983 radius_within_eps=1000 cap_wide=0
+bernstein_sequential coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=-8.06263796e-06 rmse=0.00051629757 mean_width=0.00511430345 within_eps=1000 radius_within_eps=0 cap_wide=1000
+pilot64_normal coverage=946/1000 mean_cost=8331.891 mean_production=8267.891 bias=2.94913467e-05 rmse=0.00103819315 mean_width=0.00401976895 within_eps=949 radius_within_eps=512 cap_wide=0
+pilot64_bernstein coverage=1000/1000 mean_cost=8331.891 mean_production=8267.891 bias=2.94913467e-05 rmse=0.00103819315 mean_width=0.0074277936 within_eps=949 radius_within_eps=0 cap_wide=0
+pilot512_normal coverage=945/1000 mean_cost=8771.936 mean_production=8259.936 bias=-1.95890168e-05 rmse=0.00103190003 mean_width=0.00399701733 within_eps=946 radius_within_eps=519 cap_wide=0
+pilot512_bernstein coverage=999/1000 mean_cost=8771.936 mean_production=8259.936 bias=-1.95890168e-05 rmse=0.00103190003 mean_width=0.00737220438 within_eps=946 radius_within_eps=0 cap_wide=0
+pilot2048_normal coverage=957/1000 mean_cost=10287.698 mean_production=8239.698 bias=3.84833374e-05 rmse=0.00100836272 mean_width=0.00400178293 within_eps=958 radius_within_eps=495 cap_wide=0
+pilot2048_bernstein coverage=999/1000 mean_cost=10287.698 mean_production=8239.698 bias=3.84833374e-05 rmse=0.00100836272 mean_width=0.00738044214 within_eps=958 radius_within_eps=0 cap_wide=0
+fixed_for_normal_seq_normal coverage=957/1000 mean_cost=13741 mean_production=13741 bias=4.24364819e-06 rmse=0.000778963157 mean_width=0.00309733278 within_eps=988 radius_within_eps=1000 cap_wide=0
+fixed_for_normal_seq_bernstein coverage=1000/1000 mean_cost=13741 mean_production=13741 bias=4.24364819e-06 rmse=0.000778963157 mean_width=0.00547897545 within_eps=988 radius_within_eps=0 cap_wide=0
+fixed_for_bern_seq_normal coverage=954/1000 mean_cost=32768 mean_production=32768 bias=3.58039271e-06 rmse=0.000506279283 mean_width=0.00200554108 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_bern_seq_bernstein coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=3.58039271e-06 rmse=0.000506279283 mean_width=0.00336497965 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_p64_normal coverage=927/1000 mean_cost=8291 mean_production=8291 bias=3.3256951e-05 rmse=0.00105044196 mean_width=0.00398741074 within_eps=927 radius_within_eps=719 cap_wide=0
+fixed_for_p64_bernstein coverage=1000/1000 mean_cost=8291 mean_production=8291 bias=3.3256951e-05 rmse=0.00105044196 mean_width=0.00734973679 within_eps=927 radius_within_eps=0 cap_wide=0
+fixed_for_p512_normal coverage=948/1000 mean_cost=8745 mean_production=8745 bias=-2.82727128e-05 rmse=0.00100604603 mean_width=0.00388225043 within_eps=951 radius_within_eps=1000 cap_wide=0
+fixed_for_p512_bernstein coverage=999/1000 mean_cost=8745 mean_production=8745 bias=-2.82727128e-05 rmse=0.00100604603 mean_width=0.00712199959 within_eps=951 radius_within_eps=0 cap_wide=0
+fixed_for_p2048_normal coverage=950/1000 mean_cost=10284 mean_production=10284 bias=7.40472601e-06 rmse=0.000908428262 mean_width=0.00358006502 within_eps=976 radius_within_eps=1000 cap_wide=0
+fixed_for_p2048_bernstein coverage=1000/1000 mean_cost=10284 mean_production=10284 bias=7.40472601e-06 rmse=0.000908428262 mean_width=0.00647727568 within_eps=976 radius_within_eps=0 cap_wide=0
+production_bins_0=0/0/0/0/0/0/0/0/348/652/0
+production_bins_1=0/0/0/0/0/0/0/0/0/0/1000
+production_bins_2=0/0/0/0/0/0/0/480/520/0/0
+production_bins_3=0/0/0/0/0/0/0/450/550/0/0
+production_bins_4=0/0/0/0/0/0/0/405/595/0/0
+
+shadow=1 radius=0.7 epsilon=0.002 reference=0.241335952 ref_diff=5.62772051e-13 calibration_evaluations=353920000 matched_fixed_n=32768/32768/20507/20918/22451
+normal_sequential coverage=946/1000 mean_cost=32768 mean_production=32768 bias=5.12183483e-06 rmse=0.000806395843 mean_width=0.00315649931 within_eps=989 radius_within_eps=1000 cap_wide=0
+bernstein_sequential coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=5.12183483e-06 rmse=0.000806395843 mean_width=0.00764233629 within_eps=989 radius_within_eps=0 cap_wide=1000
+pilot64_normal coverage=955/1000 mean_cost=20434.273 mean_production=20370.273 bias=2.43910032e-05 rmse=0.00100264651 mean_width=0.00403636198 within_eps=954 radius_within_eps=506 cap_wide=0
+pilot64_bernstein coverage=999/1000 mean_cost=20434.273 mean_production=20370.273 bias=2.43910032e-05 rmse=0.00100264651 mean_width=0.00664865722 within_eps=954 radius_within_eps=0 cap_wide=0
+pilot512_normal coverage=963/1000 mean_cost=20927.002 mean_production=20415.002 bias=-2.22254259e-05 rmse=0.000994308298 mean_width=0.00400380166 within_eps=962 radius_within_eps=505 cap_wide=0
+pilot512_bernstein coverage=1000/1000 mean_cost=20927.002 mean_production=20415.002 bias=-2.22254259e-05 rmse=0.000994308298 mean_width=0.00658772815 within_eps=962 radius_within_eps=0 cap_wide=0
+pilot2048_normal coverage=944/1000 mean_cost=22454.77 mean_production=20406.77 bias=-7.82302401e-06 rmse=0.00105125419 mean_width=0.00400065048 within_eps=944 radius_within_eps=486 cap_wide=0
+pilot2048_bernstein coverage=999/1000 mean_cost=22454.77 mean_production=20406.77 bias=-7.82302401e-06 rmse=0.00105125419 mean_width=0.00658215666 within_eps=944 radius_within_eps=0 cap_wide=0
+fixed_for_normal_seq_normal coverage=952/1000 mean_cost=32768 mean_production=32768 bias=-1.25048204e-06 rmse=0.000793420009 mean_width=0.00315629455 within_eps=989 radius_within_eps=1000 cap_wide=0
+fixed_for_normal_seq_bernstein coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=-1.25048204e-06 rmse=0.000793420009 mean_width=0.00510312747 within_eps=989 radius_within_eps=0 cap_wide=0
+fixed_for_bern_seq_normal coverage=948/1000 mean_cost=32768 mean_production=32768 bias=-4.08949667e-05 rmse=0.000827174084 mean_width=0.0031568931 within_eps=987 radius_within_eps=1000 cap_wide=0
+fixed_for_bern_seq_bernstein coverage=997/1000 mean_cost=32768 mean_production=32768 bias=-4.08949667e-05 rmse=0.000827174084 mean_width=0.00510403154 within_eps=987 radius_within_eps=0 cap_wide=0
+fixed_for_p64_normal coverage=959/1000 mean_cost=20507 mean_production=20507 bias=2.95028904e-05 rmse=0.00100326286 mean_width=0.00399005528 within_eps=959 radius_within_eps=733 cap_wide=0
+fixed_for_p64_bernstein coverage=999/1000 mean_cost=20507 mean_production=20507 bias=2.95028904e-05 rmse=0.00100326286 mean_width=0.00656321248 within_eps=959 radius_within_eps=0 cap_wide=0
+fixed_for_p512_normal coverage=960/1000 mean_cost=20918 mean_production=20918 bias=5.59084121e-05 rmse=0.000984021062 mean_width=0.00394979476 within_eps=961 radius_within_eps=1000 cap_wide=0
+fixed_for_p512_bernstein coverage=999/1000 mean_cost=20918 mean_production=20918 bias=5.59084121e-05 rmse=0.000984021062 mean_width=0.00649186028 within_eps=961 radius_within_eps=0 cap_wide=0
+fixed_for_p2048_normal coverage=947/1000 mean_cost=22451 mean_production=22451 bias=-1.57605018e-05 rmse=0.000959840781 mean_width=0.00381406624 within_eps=961 radius_within_eps=1000 cap_wide=0
+fixed_for_p2048_bernstein coverage=1000/1000 mean_cost=22451 mean_production=22451 bias=-1.57605018e-05 rmse=0.000959840781 mean_width=0.00625093761 within_eps=961 radius_within_eps=0 cap_wide=0
+production_bins_0=0/0/0/0/0/0/0/0/0/0/1000
+production_bins_1=0/0/0/0/0/0/0/0/0/0/1000
+production_bins_2=0/0/0/0/0/0/0/0/86/914/0
+production_bins_3=0/0/0/0/0/0/0/0/0/1000/0
+production_bins_4=0/0/0/0/0/0/0/0/0/1000/0
+
+shadow=2 radius=1.7 epsilon=0.002 reference=0.00202413026 ref_diff=2.84461257e-13 calibration_evaluations=190080000 matched_fixed_n=188/16384/417/848/2382
+normal_sequential coverage=306/1000 mean_cost=190.144 mean_production=190.144 bias=-0.0013285208 rmse=0.00171895201 mean_width=0.0010420913 within_eps=319 radius_within_eps=1000 cap_wide=0
+bernstein_sequential coverage=1000/1000 mean_cost=16384 mean_production=16384 bias=-1.6706492e-06 rmse=0.000143575383 mean_width=0.00263130533 within_eps=1000 radius_within_eps=1000 cap_wide=0
+pilot64_normal coverage=650/1000 mean_cost=422.171 mean_production=358.171 bias=-8.94512227e-06 rmse=0.00230479592 mean_width=0.00413156843 within_eps=541 radius_within_eps=786 cap_wide=0
+pilot64_bernstein coverage=1000/1000 mean_cost=422.171 mean_production=358.171 bias=-8.94512227e-06 rmse=0.00230479592 mean_width=0.0911182508 within_eps=541 radius_within_eps=0 cap_wide=0
+pilot512_normal coverage=864/1000 mean_cost=838.792 mean_production=326.792 bias=-5.56929964e-05 rmse=0.00120774891 mean_width=0.00372956234 within_eps=884 radius_within_eps=562 cap_wide=0
+pilot512_bernstein coverage=1000/1000 mean_cost=838.792 mean_production=326.792 bias=-5.56929964e-05 rmse=0.00120774891 mean_width=0.0266256793 within_eps=884 radius_within_eps=0 cap_wide=0
+pilot2048_normal coverage=879/1000 mean_cost=2381.078 mean_production=333.078 bias=1.03722528e-05 rmse=0.00106453728 mean_width=0.00373045239 within_eps=937 radius_within_eps=526 cap_wide=0
+pilot2048_bernstein coverage=1000/1000 mean_cost=2381.078 mean_production=333.078 bias=1.03722528e-05 rmse=0.00106453728 mean_width=0.0223107091 within_eps=937 radius_within_eps=0 cap_wide=0
+fixed_for_normal_seq_normal coverage=881/1000 mean_cost=188 mean_production=188 bias=-5.26766727e-05 rmse=0.00132728776 mean_width=0.00429623489 within_eps=823 radius_within_eps=359 cap_wide=0
+fixed_for_normal_seq_bernstein coverage=1000/1000 mean_cost=188 mean_production=188 bias=-5.26766727e-05 rmse=0.00132728776 mean_width=0.0349914543 within_eps=823 radius_within_eps=0 cap_wide=0
+fixed_for_bern_seq_normal coverage=954/1000 mean_cost=16384 mean_production=16384 bias=3.21319625e-06 rmse=0.000145501604 mean_width=0.000570711262 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_bern_seq_bernstein coverage=1000/1000 mean_cost=16384 mean_production=16384 bias=3.21319625e-06 rmse=0.000145501604 mean_width=0.00153349478 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_p64_normal coverage=866/1000 mean_cost=417 mean_production=417 bias=-1.07929076e-05 rmse=0.000939028279 mean_width=0.0033856715 within_eps=962 radius_within_eps=743 cap_wide=0
+fixed_for_p64_bernstein coverage=1000/1000 mean_cost=417 mean_production=417 bias=-1.07929076e-05 rmse=0.000939028279 mean_width=0.0178461078 within_eps=962 radius_within_eps=0 cap_wide=0
+fixed_for_p512_normal coverage=923/1000 mean_cost=848 mean_production=848 bias=5.6838593e-05 rmse=0.000652588626 mean_width=0.00250909117 within_eps=996 radius_within_eps=1000 cap_wide=0
+fixed_for_p512_bernstein coverage=1000/1000 mean_cost=848 mean_production=848 bias=5.6838593e-05 rmse=0.000652588626 mean_width=0.0104704408 within_eps=996 radius_within_eps=0 cap_wide=0
+fixed_for_p2048_normal coverage=950/1000 mean_cost=2382 mean_production=2382 bias=2.22461995e-05 rmse=0.00037218292 mean_width=0.00149834106 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_p2048_bernstein coverage=1000/1000 mean_cost=2382 mean_production=2382 bias=2.22461995e-05 rmse=0.00037218292 mean_width=0.00548804781 within_eps=1000 radius_within_eps=0 cap_wide=0
+production_bins_0=678/0/0/66/216/40/0/0/0/0/0
+production_bins_1=0/0/0/0/0/0/0/0/0/1000/0
+production_bins_2=450/0/0/378/132/39/1/0/0/0/0
+production_bins_3=20/54/237/607/82/0/0/0/0/0/0
+production_bins_4=0/0/140/857/3/0/0/0/0/0/0
+
+shadow=3 radius=1.82 epsilon=0.0001 reference=3.24312765e-05 ref_diff=3.40866387e-16 calibration_evaluations=353920000 matched_fixed_n=73/32768/525/2531/4046
+normal_sequential coverage=9/1000 mean_cost=101.344 mean_production=101.344 bias=-3.18262526e-05 rmse=3.25256065e-05 mean_width=1.22716813e-06 within_eps=1000 radius_within_eps=1000 cap_wide=0
+bernstein_sequential coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=-5.51618526e-07 rmse=1.25549378e-05 mean_width=0.000439376781 within_eps=1000 radius_within_eps=0 cap_wide=1000
+pilot64_normal coverage=9/1000 mean_cost=390.624 mean_production=326.624 bias=-1.72403711e-05 rmse=0.000272408915 mean_width=4.45545013e-05 within_eps=997 radius_within_eps=997 cap_wide=0
+pilot64_bernstein coverage=1000/1000 mean_cost=390.624 mean_production=326.624 bias=-1.72403711e-05 rmse=0.000272408915 mean_width=0.17589425 within_eps=997 radius_within_eps=0 cap_wide=9
+pilot512_normal coverage=91/1000 mean_cost=2416.87 mean_production=1904.87 bias=-9.508367e-06 rmse=0.000316046817 mean_width=6.47240452e-05 within_eps=996 radius_within_eps=996 cap_wide=0
+pilot512_bernstein coverage=1000/1000 mean_cost=2416.87 mean_production=1904.87 bias=-9.508367e-06 rmse=0.000316046817 mean_width=0.160687383 within_eps=996 radius_within_eps=0 cap_wide=4
+pilot2048_normal coverage=247/1000 mean_cost=4218.911 mean_production=2170.911 bias=-9.10421011e-07 rmse=0.000316652438 mean_width=8.77963806e-05 within_eps=991 radius_within_eps=976 cap_wide=0
+pilot2048_bernstein coverage=1000/1000 mean_cost=4218.911 mean_production=2170.911 bias=-9.10421011e-07 rmse=0.000316652438 mean_width=0.112455965 within_eps=991 radius_within_eps=0 cap_wide=0
+fixed_for_normal_seq_normal coverage=15/1000 mean_cost=73 mean_production=73 bias=4.89792036e-07 rmse=0.00026677758 mean_width=9.74451771e-05 within_eps=985 radius_within_eps=985 cap_wide=0
+fixed_for_normal_seq_bernstein coverage=1000/1000 mean_cost=73 mean_production=73 bias=4.89792036e-07 rmse=0.00026677758 mean_width=0.0765238329 within_eps=985 radius_within_eps=0 cap_wide=0
+fixed_for_bern_seq_normal coverage=902/1000 mean_cost=32768 mean_production=32768 bias=-3.40458223e-08 rmse=1.23162061e-05 mean_width=4.80914296e-05 within_eps=1000 radius_within_eps=1000 cap_wide=0
+fixed_for_bern_seq_bernstein coverage=1000/1000 mean_cost=32768 mean_production=32768 bias=-3.40458223e-08 rmse=1.23162061e-05 mean_width=0.000236761151 within_eps=1000 radius_within_eps=0 cap_wide=0
+fixed_for_p64_normal coverage=115/1000 mean_cost=525 mean_production=525 bias=5.37365222e-06 rmse=0.000108624294 mean_width=0.000108743308 within_eps=885 radius_within_eps=885 cap_wide=0
+fixed_for_p64_bernstein coverage=1000/1000 mean_cost=525 mean_production=525 bias=5.37365222e-06 rmse=0.000108624294 mean_width=0.0106417635 within_eps=885 radius_within_eps=0 cap_wide=0
+fixed_for_p512_normal coverage=401/1000 mean_cost=2531 mean_production=2531 bias=-2.02489573e-07 rmse=4.54758798e-05 mean_width=8.72274519e-05 within_eps=983 radius_within_eps=598 cap_wide=0
+fixed_for_p512_bernstein coverage=1000/1000 mean_cost=2531 mean_production=2531 bias=-2.02489573e-07 rmse=4.54758798e-05 mean_width=0.00228941883 within_eps=983 radius_within_eps=0 cap_wide=0
+fixed_for_p2048_normal coverage=575/1000 mean_cost=4046 mean_production=4046 bias=2.1263237e-06 rmse=3.76907323e-05 mean_width=8.79562661e-05 within_eps=984 radius_within_eps=780 cap_wide=0
+fixed_for_p2048_bernstein coverage=1000/1000 mean_cost=4046 mean_production=4046 bias=2.1263237e-06 rmse=3.76907323e-05 mean_width=0.00147514003 within_eps=984 radius_within_eps=0 cap_wide=0
+production_bins_0=991/0/0/0/0/0/0/1/8/0/0
+production_bins_1=0/0/0/0/0/0/0/0/0/0/1000
+production_bins_2=991/0/0/0/0/0/0/0/0/0/9
+production_bins_3=905/0/0/0/0/0/0/0/0/91/4
+production_bins_4=631/0/0/0/0/0/0/299/70/0/0

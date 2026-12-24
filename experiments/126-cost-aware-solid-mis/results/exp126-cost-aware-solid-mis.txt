@@ -1,0 +1,73 @@
+Exp126 cost-aware area/solid MIS
+
+scene=0 shadow=0 truth=0.554126424 costs_ns_area/solid/misA/misS=8.3404541/1893.11523/12.7914429/1900.48828 raw_mis_cost_ns=12.7914429/1900.48828 calibration_us=69439.6 oracle_us=1376.3 budget_ns=34162.5
+area nA/nS=4096/0 modeled_ns=34162.5 predicted_rmse=0.0043746894 quadrature_var_diff=6.09863722e-19 bias=8.50599097e-05 rmse=0.00487147939 rms_se=0.00437611402 coverage=93/100 mean_us=36.874
+solid nA/nS=0/18 modeled_ns=34076.0742 predicted_rmse=0.0157211184 quadrature_var_diff=1.66533454e-16 bias=0.00201222541 rmse=0.0163093406 rms_se=0.0155719814 coverage=93/100 mean_us=34.143
+equal_balance nA/nS=17/17 modeled_ns=32525.7553 predicted_rmse=0.0283637507 quadrature_var_diff=3.83807569e-17 bias=-0.00340232105 rmse=0.0301168399 rms_se=0.0284639393 coverage=93/100 mean_us=35.241
+equal_power nA/nS=17/17 modeled_ns=32525.7553 predicted_rmse=0.0320943367 quadrature_var_diff=1.50270421e-16 bias=0.00305976506 rmse=0.0313311265 rms_se=0.0320378759 coverage=93/100 mean_us=37.734
+opt_balance nA/nS=4096/0 modeled_ns=34162.5 predicted_rmse=0.0043746894 quadrature_var_diff=6.09863722e-19 bias=-0.000369583771 rmse=0.00396130407 rms_se=0.00437100296 coverage=100/100 mean_us=37.278
+opt_power nA/nS=4096/0 modeled_ns=34162.5 predicted_rmse=0.0043746894 quadrature_var_diff=6.09863722e-19 bias=-0.000207109161 rmse=0.00475289206 rms_se=0.00437873701 coverage=94/100 mean_us=38.147
+
+scene=0 shadow=1 truth=0.364075762 costs_ns_area/solid/misA/misS=16.8197632/2314.99023/16.8716431/2423.33984 raw_mis_cost_ns=16.8716431/2423.33984 calibration_us=81139.3 oracle_us=4604.3 budget_ns=68893.75
+area nA/nS=4096/0 modeled_ns=68893.75 predicted_rmse=0.00388850277 quadrature_var_diff=2.91379334e-19 bias=0.000668368204 rmse=0.00396771108 rms_se=0.00388552737 coverage=95/100 mean_us=61.282
+solid nA/nS=0/29 modeled_ns=67134.7168 predicted_rmse=0.0454586246 quadrature_var_diff=3.38271078e-17 bias=0.00707307826 rmse=0.0424817613 rms_se=0.0451306017 coverage=91/100 mean_us=92.997
+equal_balance nA/nS=28/28 modeled_ns=68325.9216 predicted_rmse=0.0318253311 quadrature_var_diff=1.66967135e-17 bias=-0.00847419796 rmse=0.0350725954 rms_se=0.0318867472 coverage=93/100 mean_us=72.813
+equal_power nA/nS=28/28 modeled_ns=68325.9216 predicted_rmse=0.0326738682 quadrature_var_diff=3.25260652e-18 bias=-0.00323346797 rmse=0.0330209221 rms_se=0.0322073619 coverage=94/100 mean_us=53.677
+opt_balance nA/nS=4096/0 modeled_ns=68893.75 predicted_rmse=0.00388850277 quadrature_var_diff=2.91379334e-19 bias=0.000807539577 rmse=0.00380528648 rms_se=0.00388862431 coverage=97/100 mean_us=47.751
+opt_power nA/nS=4096/0 modeled_ns=68893.75 predicted_rmse=0.00388850277 quadrature_var_diff=2.91379334e-19 bias=0.000259227898 rmse=0.00357661463 rms_se=0.00388972576 coverage=98/100 mean_us=61.811
+
+scene=0 shadow=2 truth=0.0417837026 costs_ns_area/solid/misA/misS=15.8126831/2730.0293/16.4825439/2730.0293 raw_mis_cost_ns=16.4825439/2508.30078 calibration_us=89082.3 oracle_us=5910.5 budget_ns=64768.75
+area nA/nS=4096/0 modeled_ns=64768.75 predicted_rmse=0.00155304996 quadrature_var_diff=6.60685699e-20 bias=-0.000135079887 rmse=0.00144626625 rms_se=0.00155043247 coverage=98/100 mean_us=40.301
+solid nA/nS=0/23 modeled_ns=62790.6738 predicted_rmse=0.0273551506 quadrature_var_diff=3.0466081e-17 bias=-0.000995234824 rmse=0.0262336233 rms_se=0.0270577546 coverage=91/100 mean_us=44.373
+equal_balance nA/nS=23/23 modeled_ns=63169.7723 predicted_rmse=0.0164638001 quadrature_var_diff=8.89045781e-18 bias=-0.00229460654 rmse=0.0149699601 rms_se=0.0161525711 coverage=91/100 mean_us=50.198
+equal_power nA/nS=23/23 modeled_ns=63169.7723 predicted_rmse=0.0167409266 quadrature_var_diff=2.00577402e-18 bias=0.00166488134 rmse=0.0174738377 rms_se=0.0170186211 coverage=90/100 mean_us=63.299
+opt_balance nA/nS=4096/0 modeled_ns=64768.75 predicted_rmse=0.00155304996 quadrature_var_diff=6.60685699e-20 bias=-0.000160497563 rmse=0.00176134334 rms_se=0.00155220304 coverage=91/100 mean_us=63.81
+opt_power nA/nS=4096/0 modeled_ns=64768.75 predicted_rmse=0.00155304996 quadrature_var_diff=6.60685699e-20 bias=-5.8618495e-05 rmse=0.00140724097 rms_se=0.00155140396 coverage=94/100 mean_us=51.673
+
+scene=1 shadow=0 truth=0.0843536644 costs_ns_area/solid/misA/misS=13.9511108/1946.38672/13.9511108/2145.21484 raw_mis_cost_ns=12.6739502/2145.21484 calibration_us=73818.9 oracle_us=1235.3 budget_ns=57143.75
+area nA/nS=4096/0 modeled_ns=57143.75 predicted_rmse=0.000699688113 quadrature_var_diff=3.38813179e-21 bias=-7.38657249e-05 rmse=0.00069251325 rms_se=0.000699812757 coverage=95/100 mean_us=58.905
+solid nA/nS=0/29 modeled_ns=56445.2148 predicted_rmse=0.00197065886 quadrature_var_diff=1.01728657e-18 bias=-8.22721237e-05 rmse=0.00192579201 rms_se=0.00200008799 coverage=97/100 mean_us=58.262
+equal_balance nA/nS=26/26 modeled_ns=56138.3148 predicted_rmse=0.00367294419 quadrature_var_diff=1.25360876e-19 bias=9.97174032e-05 rmse=0.00348547013 rms_se=0.00369162922 coverage=97/100 mean_us=53.896
+equal_power nA/nS=26/26 modeled_ns=56138.3148 predicted_rmse=0.00411287989 quadrature_var_diff=1.74149974e-18 bias=0.000135339477 rmse=0.00402460366 rms_se=0.00408358894 coverage=97/100 mean_us=53.063
+opt_balance nA/nS=4096/0 modeled_ns=57143.75 predicted_rmse=0.000699688113 quadrature_var_diff=3.38813179e-21 bias=-1.61282289e-05 rmse=0.000682258119 rms_se=0.000699800643 coverage=93/100 mean_us=38.848
+opt_power nA/nS=4096/0 modeled_ns=57143.75 predicted_rmse=0.000699688113 quadrature_var_diff=3.38813179e-21 bias=-6.12847479e-06 rmse=0.000727496393 rms_se=0.000698971709 coverage=95/100 mean_us=56.755
+
+scene=1 shadow=1 truth=0.0713285747 costs_ns_area/solid/misA/misS=17.2225952/2713.52539/18.8339233/2713.52539 raw_mis_cost_ns=18.8339233/2588.08594 calibration_us=88607.9 oracle_us=6796.1 budget_ns=70543.75
+area nA/nS=4096/0 modeled_ns=70543.75 predicted_rmse=0.000872142307 quadrature_var_diff=5.88687898e-20 bias=0.000127882456 rmse=0.00099228335 rms_se=0.000871503167 coverage=93/100 mean_us=68.876
+solid nA/nS=0/25 modeled_ns=67838.1348 predicted_rmse=0.00670162324 quadrature_var_diff=8.32802794e-18 bias=-0.000350828563 rmse=0.00701405909 rms_se=0.00678785336 coverage=91/100 mean_us=77.643
+equal_balance nA/nS=25/25 modeled_ns=68308.9828 predicted_rmse=0.00593693612 quadrature_var_diff=9.62229428e-19 bias=0.000563164217 rmse=0.00663641494 rms_se=0.00592114681 coverage=91/100 mean_us=68.982
+equal_power nA/nS=25/25 modeled_ns=68308.9828 predicted_rmse=0.00617200508 quadrature_var_diff=6.59330446e-18 bias=-0.000245319642 rmse=0.00528504073 rms_se=0.00624191835 coverage=98/100 mean_us=63.838
+opt_balance nA/nS=4096/0 modeled_ns=70543.75 predicted_rmse=0.000872142307 quadrature_var_diff=5.88687898e-20 bias=-9.21658564e-05 rmse=0.000820549758 rms_se=0.000872127072 coverage=96/100 mean_us=74.675
+opt_power nA/nS=4096/0 modeled_ns=70543.75 predicted_rmse=0.000872142307 quadrature_var_diff=5.88687898e-20 bias=3.1755191e-05 rmse=0.000837244583 rms_se=0.000873448808 coverage=97/100 mean_us=71.289
+
+scene=1 shadow=2 truth=0.0211833337 costs_ns_area/solid/misA/misS=13.8809204/2777.19727/15.0314331/2777.19727 raw_mis_cost_ns=15.0314331/2675.29297 calibration_us=92452.6 oracle_us=7328.4 budget_ns=56856.25
+area nA/nS=4096/0 modeled_ns=56856.25 predicted_rmse=0.000816438807 quadrature_var_diff=2.53051093e-20 bias=-5.44913055e-05 rmse=0.000868246847 rms_se=0.000815314017 coverage=95/100 mean_us=52.314
+solid nA/nS=0/20 modeled_ns=55543.9453 predicted_rmse=0.0087980507 quadrature_var_diff=1.15196481e-18 bias=0.00010150375 rmse=0.0098022438 rms_se=0.00875006409 coverage=87/100 mean_us=51.132
+equal_balance nA/nS=20/20 modeled_ns=55844.574 predicted_rmse=0.00700708848 quadrature_var_diff=2.8460307e-19 bias=0.00101197318 rmse=0.00710169501 rms_se=0.00713124803 coverage=95/100 mean_us=50.193
+equal_power nA/nS=20/20 modeled_ns=55844.574 predicted_rmse=0.00712273993 quadrature_var_diff=2.10064171e-19 bias=-0.00115475677 rmse=0.00733747144 rms_se=0.00696827278 coverage=90/100 mean_us=54.731
+opt_balance nA/nS=4096/0 modeled_ns=56856.25 predicted_rmse=0.000816438807 quadrature_var_diff=2.53051093e-20 bias=-0.000137161892 rmse=0.000812195069 rms_se=0.000813540093 coverage=94/100 mean_us=58.575
+opt_power nA/nS=4096/0 modeled_ns=56856.25 predicted_rmse=0.000816438807 quadrature_var_diff=2.53051093e-20 bias=8.93606332e-05 rmse=0.000887357389 rms_se=0.000818249253 coverage=94/100 mean_us=62.36
+
+scene=2 shadow=0 truth=0.0734776348 costs_ns_area/solid/misA/misS=10.1638794/2337.10938/20.1385498/2442.13867 raw_mis_cost_ns=20.1385498/2442.13867 calibration_us=84448.9 oracle_us=2128.3 budget_ns=41631.25
+area nA/nS=4096/0 modeled_ns=41631.25 predicted_rmse=5.72229799e-05 quadrature_var_diff=7.83505476e-21 bias=-3.41630549e-06 rmse=6.58803971e-05 rms_se=5.72044521e-05 coverage=92/100 mean_us=67.997
+solid nA/nS=0/17 modeled_ns=39730.8594 predicted_rmse=0.000221938753 quadrature_var_diff=1.68369636e-18 bias=-2.83686492e-05 rmse=0.000225495575 rms_se=0.000219106601 coverage=94/100 mean_us=45.602
+equal_balance nA/nS=16/16 modeled_ns=39396.4355 predicted_rmse=0.00040527611 quadrature_var_diff=1.36880524e-18 bias=3.34845796e-05 rmse=0.00039616819 rms_se=0.000404016303 coverage=94/100 mean_us=39.373
+equal_power nA/nS=16/16 modeled_ns=39396.4355 predicted_rmse=0.000471401538 quadrature_var_diff=2.8460307e-19 bias=2.55699406e-05 rmse=0.000466210562 rms_se=0.000473324535 coverage=94/100 mean_us=41.404
+opt_balance nA/nS=4096/0 modeled_ns=41631.25 predicted_rmse=5.72229799e-05 quadrature_var_diff=7.83505476e-21 bias=9.61303899e-06 rmse=6.15458817e-05 rms_se=5.72287212e-05 coverage=95/100 mean_us=63.406
+opt_power nA/nS=4096/0 modeled_ns=41631.25 predicted_rmse=5.72229799e-05 quadrature_var_diff=7.83505476e-21 bias=5.36132785e-06 rmse=5.57437414e-05 rms_se=5.73027532e-05 coverage=97/100 mean_us=68.86
+
+scene=2 shadow=1 truth=0.0581673278 costs_ns_area/solid/misA/misS=17.0944214/1811.62109/17.0944214/2243.45703 raw_mis_cost_ns=13.8137817/2243.45703 calibration_us=73414 oracle_us=6892.5 budget_ns=70018.75
+area nA/nS=4096/0 modeled_ns=70018.75 predicted_rmse=0.000451464039 quadrature_var_diff=5.08219768e-21 bias=-7.42470753e-06 rmse=0.000511418253 rms_se=0.000451554161 coverage=92/100 mean_us=65.347
+solid nA/nS=0/38 modeled_ns=68841.6016 predicted_rmse=0.00479800516 quadrature_var_diff=2.10064171e-18 bias=-0.000116350633 rmse=0.00505596109 rms_se=0.00480368909 coverage=89/100 mean_us=79.239
+equal_balance nA/nS=30/30 modeled_ns=67816.5436 predicted_rmse=0.00377158199 quadrature_var_diff=6.09863722e-20 bias=-0.000291108563 rmse=0.00400861294 rms_se=0.00380137154 coverage=92/100 mean_us=63.128
+equal_power nA/nS=30/30 modeled_ns=67816.5436 predicted_rmse=0.00377371283 quadrature_var_diff=3.06625927e-19 bias=9.09473991e-06 rmse=0.00313072159 rms_se=0.00378733173 coverage=98/100 mean_us=68.53
+opt_balance nA/nS=4096/0 modeled_ns=70018.75 predicted_rmse=0.000451464039 quadrature_var_diff=5.08219768e-21 bias=-0.000125143406 rmse=0.000527282961 rms_se=0.000452851206 coverage=91/100 mean_us=56.661
+opt_power nA/nS=4096/0 modeled_ns=70018.75 predicted_rmse=0.000451464039 quadrature_var_diff=5.08219768e-21 bias=-3.14183697e-05 rmse=0.00049833936 rms_se=0.000451887106 coverage=92/100 mean_us=62.973
+
+scene=2 shadow=2 truth=0.0108544426 costs_ns_area/solid/misA/misS=9.79614258/1583.74023/10.2859497/2112.79297 raw_mis_cost_ns=10.2859497/2112.79297 calibration_us=66434.8 oracle_us=8109.9 budget_ns=40125
+area nA/nS=4096/0 modeled_ns=40125 predicted_rmse=0.000391262764 quadrature_var_diff=1.13820052e-21 bias=6.15213963e-05 rmse=0.000387343729 rms_se=0.000392204508 coverage=94/100 mean_us=50.516
+solid nA/nS=0/25 modeled_ns=39593.5059 predicted_rmse=0.00516126556 quadrature_var_diff=0 bias=0.000156127567 rmse=0.00451102774 rms_se=0.00522006554 coverage=96/100 mean_us=52.102
+equal_balance nA/nS=18/18 modeled_ns=38215.4205 predicted_rmse=0.00423550322 quadrature_var_diff=1.96511644e-19 bias=-6.87678355e-06 rmse=0.00388589457 rms_se=0.00424507024 coverage=89/100 mean_us=40.5
+equal_power nA/nS=18/18 modeled_ns=38215.4205 predicted_rmse=0.00423671303 quadrature_var_diff=1.15196481e-19 bias=0.000108058345 rmse=0.00401594601 rms_se=0.00425215453 coverage=95/100 mean_us=34.203
+opt_balance nA/nS=4096/0 modeled_ns=40125 predicted_rmse=0.000391262764 quadrature_var_diff=1.13820052e-21 bias=-1.32082888e-05 rmse=0.000373874707 rms_se=0.000391037106 coverage=94/100 mean_us=45.587
+opt_power nA/nS=4096/0 modeled_ns=40125 predicted_rmse=0.000391262764 quadrature_var_diff=1.13820052e-21 bias=-5.01455107e-05 rmse=0.000364011408 rms_se=0.000390518422 coverage=99/100 mean_us=40.173

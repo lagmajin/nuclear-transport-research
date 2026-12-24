@@ -487,3 +487,18 @@
 - [Exp122](../experiments/122-optional-light-stopping/README.md): 逐次停止では正規近似がまれな寄与を見逃した。
 - [Exp123](../experiments/123-unoccluded-control-variate/README.md): 遮蔽部分を直接標本化すると小円盤で誤差が大幅に減った。
 - [Exp124](../experiments/124-solid-angle-rectangles/README.md): 立体角標本化は広い光源で低分散だが二分法の反転費用が高かった。
+
+## Exp125–136 — 反転精度と形態係数【完了 2026-12-24】
+
+- [Exp125](../experiments/125-safeguarded-solid-angle-inversion/README.md): Newton 反転で立体角 CDF 呼出しを減らしたが、CDF 自体の桁落ちは残る。
+- [Exp126](../experiments/126-cost-aware-solid-mis/README.md): 実測費用込みでは試した条件で面積単独法が選ばれた。
+- [Exp127](../experiments/127-pilot-light-budgets/README.md): 独立 pilot でも稀な寄与がある場合は有限標本の幅が課題。
+- [Exp128](../experiments/128-solid-angle-precision/README.md): 小さい遠方矩形では四隅の立体角差が失効する。
+- [Exp129](../experiments/129-stable-solid-angle-cdf/README.md): 不安定な CDF は立体角反転を壊す。
+- [Exp130](../experiments/130-conditional-solid-angle-inversion/README.md): 条件付き立体角反転を局所座標で評価した。
+- [Exp131](../experiments/131-parallel-patch-form-factors/README.md): 平行面形態係数は距離と面積比で有利な標本法が変わる。
+- [Exp132](../experiments/132-cube-exchange-conservation/README.md): 相反性と行和を合わせる対称スケーリングを調べた。
+- [Exp133](../experiments/133-box-exchange-conservation/README.md): 不等面積の箱でも拘束付き交換行列の誤差は下がったが、参照誤差が残る。
+- [Exp134](../experiments/134-tilted-patch-form-factors/README.md): 傾いた面の形態係数で面積対法と ray hit を比較した。
+- [Exp135](../experiments/135-cube-radiosity-propagation/README.md): 交換係数行列の誤差が反射率とともにラジオシティへ伝わる。
+- [Exp136](../experiments/136-touching-patch-quadrature/README.md): 接する直交面の特異求積に変数変換を適用した。

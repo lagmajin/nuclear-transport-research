@@ -1,0 +1,13 @@
+Exp132 cube exchange conservation opp=0.1998248957 adj=0.2000437761
+n=16 method=raw matrix_rmse=0.09180690332 mean_max_row_error=0 mean_max_recip_error=0.28875 opposite_bias=0.003248020968 bias_se=0.002154245266
+n=16 method=symmetric matrix_rmse=0.06500794982 mean_max_row_error=0.18046875 mean_max_recip_error=0 opposite_bias=0.003248020968 bias_se=0.002154245266
+n=16 method=balanced matrix_rmse=0.05760038876 mean_max_row_error=8.328335244e-13 mean_max_recip_error=0 opposite_bias=0.00297923626 bias_se=0.002214818347
+n=64 method=raw matrix_rmse=0.04546242143 mean_max_row_error=0 mean_max_recip_error=0.1444921875 opposite_bias=0.002108698052 bias_se=0.0009757251418
+n=64 method=symmetric matrix_rmse=0.03220431359 mean_max_row_error=0.0912109375 mean_max_recip_error=0 opposite_bias=0.002108698052 bias_se=0.0009757251418
+n=64 method=balanced matrix_rmse=0.02791570821 mean_max_row_error=8.082282066e-13 mean_max_recip_error=0 opposite_bias=0.002047337309 bias_se=0.0009813265156
+n=256 method=raw matrix_rmse=0.02306162437 mean_max_row_error=0 mean_max_recip_error=0.07217773437 opposite_bias=-3.160142756e-05 bias_se=0.0005118153649
+n=256 method=symmetric matrix_rmse=0.01639868493 mean_max_row_error=0.04541015625 mean_max_recip_error=0 opposite_bias=-3.160142756e-05 bias_se=0.0005118153649
+n=256 method=balanced matrix_rmse=0.01423022771 mean_max_row_error=7.979247818e-13 mean_max_recip_error=0 opposite_bias=-2.152920765e-05 bias_se=0.0005127673747
+n=1024 method=raw matrix_rmse=0.01142750956 mean_max_row_error=0 mean_max_recip_error=0.03552001953 opposite_bias=-0.0003278253859 bias_se=0.0002569583601
+n=1024 method=symmetric matrix_rmse=0.008114294004 mean_max_row_error=0.02309448242 mean_max_recip_error=0 opposite_bias=-0.0003278253859 bias_se=0.0002569583601
+n=1024 method=balanced matrix_rmse=0.006991334362 mean_max_row_error=7.848569017e-13 mean_max_recip_error=0 opposite_bias=-0.0003277883158 bias_se=0.0002572849039

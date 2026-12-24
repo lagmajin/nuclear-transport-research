@@ -1,0 +1,29 @@
+Exp131 parallel patch form factors
+scene=0 reference=0.8269945224 quadrature_diff=1.731947918e-14 reciprocity_error=0
+n=256 method=cosine_ab bias=0.0009644619777 rmse=0.02316958016 rms_se=0.02359021111
+n=256 method=cosine_ba_scaled bias=-0.0004808505223 rmse=0.02370211842 rms_se=0.02366657798
+n=256 method=area_pair bias=0.01129260236 rmse=0.1797554792 rms_se=0.1899449184
+n=4096 method=cosine_ab bias=-0.0005717929051 rmse=0.005628312546 rms_se=0.005917975158
+n=4096 method=cosine_ba_scaled bias=-0.0003197177098 rmse=0.005930890657 rms_se=0.005914500687
+n=4096 method=area_pair bias=-0.001907791819 rmse=0.04514016325 rms_se=0.04718454649
+scene=1 reference=0.1294132699 quadrature_diff=2.581268532e-15 reciprocity_error=0
+n=256 method=cosine_ab bias=0.0006355582461 rmse=0.02065273052 rms_se=0.02102379596
+n=256 method=cosine_ba_scaled bias=-0.0002018440976 rmse=0.007836119315 rms_se=0.007807964729
+n=256 method=area_pair bias=-0.0004179754591 rmse=0.004714999589 rms_se=0.004846717954
+n=4096 method=cosine_ab bias=0.0002766715274 rmse=0.005428823212 rms_se=0.005249363353
+n=4096 method=cosine_ba_scaled bias=-0.0001220406308 rmse=0.001804310093 rms_se=0.001952009372
+n=4096 method=area_pair bias=0.0001043719965 rmse=0.001249570723 rms_se=0.001209610183
+scene=2 reference=0.008617929716 quadrature_diff=2.046973702e-16 reciprocity_error=6.036837696e-16
+n=256 method=cosine_ab bias=-0.0001413672162 rmse=0.005623385343 rms_se=0.005730245832
+n=256 method=cosine_ba_scaled bias=0.0001589257526 rmse=0.00269198944 rms_se=0.002876516906
+n=256 method=area_pair bias=-2.133978624e-05 rmse=0.0005533668417 rms_se=0.0005497538416
+n=4096 method=cosine_ab bias=-2.967288023e-05 rmse=0.00153422067 rms_se=0.001441758671
+n=4096 method=cosine_ba_scaled bias=-2.936770445e-05 rmse=0.0006849011872 rms_se=0.0007114807477
+n=4096 method=area_pair bias=-5.392462503e-08 rmse=0.0001386205253 rms_se=0.0001381849578
+scene=3 reference=0.01804837156 quadrature_diff=6.938893904e-18 reciprocity_error=0
+n=256 method=cosine_ab bias=0.0004574878195 rmse=0.008149293341 rms_se=0.008424332372
+n=256 method=cosine_ba_scaled bias=4.244875695e-05 rmse=0.003851702201 rms_se=0.004049010284
+n=256 method=area_pair bias=-4.168763408e-06 rmse=8.063778267e-05 rms_se=8.215748347e-05
+n=4096 method=cosine_ab bias=-9.549069617e-05 rmse=0.002091670549 rms_se=0.002074686611
+n=4096 method=cosine_ba_scaled bias=-3.186154578e-05 rmse=0.0009802970017 rms_se=0.001010152723
+n=4096 method=area_pair bias=-8.592556447e-07 rmse=2.13516325e-05 rms_se=2.046843686e-05
