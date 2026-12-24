@@ -396,3 +396,7 @@
 ## Exp075 — repeated source query でsetup償却を計算【完了 2026-12-24】
 
 - Exp074の計時から同じmedium/target fieldをK source queriesで再利用する場合のbreak-evenを計算。source x=4: 1,579 queries、x=12: 7,855 queries。x=8はwindow query自体が遅くbreak-evenなし。1%必要履歴数は分散外挿。別target/動的fieldには適用しない。
+
+## Exp076 — 3D periodic window setup scaling【完了 2026-12-24】
+
+- Jacobi(m=2L)+M2+rho setup、各サイズ5回。L=16/20/24の平均31.5/85.0/155.3ms、N3.4倍に対してsetup4.9倍。min q≥0.0273、support fail=0。MC費用は未測定のため大格子のbreak-evenは未結論。
