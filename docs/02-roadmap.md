@@ -392,3 +392,7 @@
 ## Exp074 — setup込み1%精度総時間を測定【完了 2026-12-24】
 
 - m=26 point source x=4/8/12でwindow setup（Jacobi + M2 + rho）21.9–23.9msを含む総時間を評価。var×cost利得は1–3%に留まり、single-query totalはwindowなしより約7–190倍遅い。H1%は標本分散による外挿。次はmulti-source queryでsetup償却を測る。
+
+## Exp075 — repeated source query でsetup償却を計算【完了 2026-12-24】
+
+- Exp074の計時から同じmedium/target fieldをK source queriesで再利用する場合のbreak-evenを計算。source x=4: 1,579 queries、x=12: 7,855 queries。x=8はwindow query自体が遅くbreak-evenなし。1%必要履歴数は分散外挿。別target/動的fieldには適用しない。

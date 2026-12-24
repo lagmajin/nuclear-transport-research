@@ -1,0 +1,23 @@
+main.cpp
+Exp075: amortization of setup across repeated source queries
+Assumes the same medium/target field can be reused across queries.
+
+--- source x=4 ---
+setup_us=21936.500, off_query_us=188.512, window_query_us=174.618
+break_even_queries=1579.000
+queries=1, total_off_us=188.512, total_window_us=22111.118, speedup=0.009
+queries=100, total_off_us=18851.200, total_window_us=39398.300, speedup=0.478
+queries=1000, total_off_us=188512.000, total_window_us=196554.500, speedup=0.959
+queries=10000, total_off_us=1885120.000, total_window_us=1768116.500, speedup=1.066
+
+--- source x=8 ---
+setup_us=23947.000, off_query_us=3879.750, window_query_us=3895.280
+break_even_queries=none (window query is not faster)
+
+--- source x=12 ---
+setup_us=23870.500, off_query_us=120.615, window_query_us=117.576
+break_even_queries=7855.000
+queries=1, total_off_us=120.615, total_window_us=23988.076, speedup=0.005
+queries=100, total_off_us=12061.500, total_window_us=35628.100, speedup=0.339
+queries=1000, total_off_us=120615.000, total_window_us=141446.500, speedup=0.853
+queries=10000, total_off_us=1206150.000, total_window_us=1199630.500, speedup=1.005
