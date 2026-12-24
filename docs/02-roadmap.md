@@ -534,3 +534,7 @@
 ## Exp144 — 直交面求積の形状比【完了 2026-12-24】
 
 - [Exp144](../experiments/144-duffy-aspect-ratio-sweep/README.md): 細長い接触面では Duffy 積分の求積次数を増やす必要があった。
+
+## Exp145 — Duffy 適応求積【完了 2026-12-24】
+
+- [Exp145](../experiments/145-adaptive-duffy-quadrature/README.md): 適応細分化は通常比率で効率的だが、極端な薄片は高価で深さ制限に達した。
