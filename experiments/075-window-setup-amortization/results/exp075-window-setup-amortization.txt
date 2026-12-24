@@ -1,23 +1,23 @@
-main.cpp
-Exp075: amortization of setup across repeated source queries
-Assumes the same medium/target field can be reused across queries.
+Exp075: shared field cost across repeated queries
+Illustrative projection from single Exp074 timings.
 
 --- source x=4 ---
-setup_us=21936.500, off_query_us=188.512, window_query_us=174.618
-break_even_queries=1579.000
-queries=1, total_off_us=188.512, total_window_us=22111.118, speedup=0.009
-queries=100, total_off_us=18851.200, total_window_us=39398.300, speedup=0.478
-queries=1000, total_off_us=188512.000, total_window_us=196554.500, speedup=0.959
-queries=10000, total_off_us=1885120.000, total_window_us=1768116.500, speedup=1.066
+field_us=2133.800, off_query_us=347.360, window_query_us=298.594
+queries=1, total_off_us=2481.160, total_window_us=2432.394, speedup=1.020
+queries=100, total_off_us=36869.800, total_window_us=31993.200, speedup=1.152
+queries=1000, total_off_us=349493.800, total_window_us=300727.800, speedup=1.162
+queries=10000, total_off_us=3475733.800, total_window_us=2988073.800, speedup=1.163
 
 --- source x=8 ---
-setup_us=23947.000, off_query_us=3879.750, window_query_us=3895.280
-break_even_queries=none (window query is not faster)
+field_us=2018.200, off_query_us=7294.263, window_query_us=7524.487
+queries=1, total_off_us=9312.463, total_window_us=9542.687, speedup=0.976
+queries=100, total_off_us=731444.500, total_window_us=754466.900, speedup=0.969
+queries=1000, total_off_us=7296281.200, total_window_us=7526505.200, speedup=0.969
+queries=10000, total_off_us=72944648.200, total_window_us=75246888.200, speedup=0.969
 
 --- source x=12 ---
-setup_us=23870.500, off_query_us=120.615, window_query_us=117.576
-break_even_queries=7855.000
-queries=1, total_off_us=120.615, total_window_us=23988.076, speedup=0.005
-queries=100, total_off_us=12061.500, total_window_us=35628.100, speedup=0.339
-queries=1000, total_off_us=120615.000, total_window_us=141446.500, speedup=0.853
-queries=10000, total_off_us=1206150.000, total_window_us=1199630.500, speedup=1.005
+field_us=2023.800, off_query_us=336.143, window_query_us=382.502
+queries=1, total_off_us=2359.943, total_window_us=2406.302, speedup=0.981
+queries=100, total_off_us=35638.100, total_window_us=40274.000, speedup=0.885
+queries=1000, total_off_us=338166.800, total_window_us=384525.800, speedup=0.879
+queries=10000, total_off_us=3363453.800, total_window_us=3827043.800, speedup=0.879

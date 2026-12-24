@@ -34,7 +34,7 @@ Exp067/074 では pilot の `maxW/T_ref > theta=30` で窓を有効化する案�
 - pilot 2 回の AND は片方だけ発火する場を取りこぼす（f=0.25）。pilot 費用 40% が支配的で、発火しない限り常に損。
 - theta の校正に使った強源（Exp074 x=4, T_src=1.75e-2, maxW/T≈900）と、この実験の深い源（T_src≈1e-3–1.5e-1, maxW/T≈2–35）で重み分布のスケールが異なる。maxW/T は源強度に依存するため、theta を源強度で正規化するか、pilot を増やす/片方で判定する設計が必要。
 - 方向バイアスありの窓のみの比較（off も F 方向バイアス）。Exp071 の beta=4 利得は同設定の組合せで、この実験は窓の追加効果だけを見る。
-- 結果ファイル先頭の `main.cpp` はビルドログの混入で、生データからは除去して再生成した（数値は再実行と一致）。
+- 参照解は Gauss-Seidel 法で求め、右辺の最大絶対値に対する残差が 1e-13 以下になった時点で終了する。rho の算出費用は var×cost に含めていない。
 
 ## 次
 
@@ -47,4 +47,4 @@ Exp067/074 では pilot の `maxW/T_ref > theta=30` で窓を有効化する案�
 
 - 先行: [Exp067](../067-window-activation/README.md), [Exp071](../071-window-width-fields/README.md), [Exp074](../074-window-total-time/README.md), [Exp076](../076-window-setup-scaling/README.md)
 - 実装: `src/main.cpp`（C++17, MSVC `/W4 /EHsc /permissive-`）。実行: `build\exp077.exe`。生データ: `results/exp077-window-source-mixtures.txt`。
-- 再実行結果は保存済み results と一致（先頭のビルドログ行のみ除去）。
+- ビルドログは生データに含めない。

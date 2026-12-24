@@ -1,4 +1,4 @@
-// Exp074: cheap activation criterion for the RR/splitting window.
+// Exp074: setup inclusive window comparison.
 // The window (W=f, [0.1,4]) helped at maxW/T_ref=153 (3D periodic stop),
 // hurt at 10.45 (line source, aScale=2) and never fired at 1.38 (2D 64x64).
 // Criterion: activate iff a pilot run's maxW/T_ref exceeds theta=30.
@@ -14,6 +14,7 @@
 #include <limits>
 #include <random>
 #include <string>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -58,34 +59,33 @@ static inline int stepResolve(const Model& m, int x, int y, int z, int d,
 }
 
 static std::vector<double> solveLinear(int N, std::vector<double> A, std::vector<double> b) {
-    auto at = [&](int i, int j) -> double& { return A[static_cast<size_t>(i) * N + j]; };
-    for (int col = 0; col < N; ++col) {
-        int piv = col;
-        double best = std::fabs(at(col, col));
-        for (int r = col + 1; r < N; ++r) {
-            double v = std::fabs(at(r, col));
-            if (v > best) { best = v; piv = r; }
-        }
-        if (piv != col) {
-            for (int c = col; c < N; ++c) std::swap(at(piv, c), at(col, c));
-            std::swap(b[piv], b[col]);
-        }
-        double diag = at(col, col);
-        if (std::fabs(diag) < 1e-15) continue;
-        for (int r = col + 1; r < N; ++r) {
-            double factor = at(r, col) / diag;
-            if (factor == 0.0) continue;
-            for (int c = col; c < N; ++c) at(r, c) -= factor * at(col, c);
-            b[r] -= factor * b[col];
+    std::vector<std::vector<std::pair<int, double>>> rows(N);
+    std::vector<double> diag(N), x(N, 0.0);
+    double scale = 0.0;
+    for (int i = 0; i < N; ++i) {
+        diag[i] = A[static_cast<size_t>(i) * N + i];
+        if (std::fabs(diag[i]) < 1e-15) throw std::runtime_error("zero diagonal");
+        scale = std::max(scale, std::fabs(b[i]));
+        for (int j = 0; j < N; ++j) {
+            double v = A[static_cast<size_t>(i) * N + j];
+            if (i != j && v != 0.0) rows[i].emplace_back(j, v);
         }
     }
-    std::vector<double> x(N, 0.0);
-    for (int i = N - 1; i >= 0; --i) {
-        double sum = b[i];
-        for (int j = i + 1; j < N; ++j) sum -= at(i, j) * x[j];
-        if (std::fabs(at(i, i)) > 1e-15) x[i] = sum / at(i, i);
+    for (int it = 0; it < 10000; ++it) {
+        for (int i = 0; i < N; ++i) {
+            double v = b[i];
+            for (const auto& e : rows[i]) v -= e.second * x[e.first];
+            x[i] = v / diag[i];
+        }
+        double err = 0.0;
+        for (int i = 0; i < N; ++i) {
+            double r = diag[i] * x[i] - b[i];
+            for (const auto& e : rows[i]) r += e.second * x[e.first];
+            err = std::max(err, std::fabs(r));
+        }
+        if (err <= 1e-13 * std::max(scale, 1e-30)) return x;
     }
-    return x;
+    throw std::runtime_error("reference solve did not converge");
 }
 
 static void residual(const Model& m, const std::vector<double>& f,
@@ -234,8 +234,6 @@ static WalkOut runHistory(std::mt19937_64& rng, const Model& m,
                     if (r < cum) { dir = d; break; }
                 }
                 q = imp[dir] / sumI;
-                if (q < 1e-12) q = 1e-12;
-                if (q > 1.0 - 1e-12) q = 1.0 - 1e-12;
             }
             w *= (1.0 / m.dirs) / q;
             if (stt[dir] == 0) { out.score += w; break; }
@@ -315,7 +313,7 @@ int main() {
     const double theta = 30.0;  // activation threshold on pilot maxW/T_ref
 
 
-    std::cout << "Exp074: cheap activation criterion for the RR/splitting window\n";
+    std::cout << "Exp074: setup inclusive window comparison\n";
     std::cout << "window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=" << theta << "\n";
     std::cout << "S=" << S << " x H=" << H << " main histories, 2 pilots of " << (S * Hp)
               << " histories each\n";
@@ -376,12 +374,14 @@ int main() {
         // field at m_cert
         std::vector<double> F(N, 0.0), R(N, 0.0);
         for (int k = 0; k < c.mCert; ++k) jacobiStep(m, F, R);
+        const double fieldUs = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - setupStart).count();
 
         // theoretical variance
         std::vector<std::vector<std::pair<int, double>>> rows;
         std::vector<double> rhs;
         buildM2(m, F, rows, rhs);
-        const double fieldAndM2Us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - setupStart).count();        double minPositiveQ = 1.0;
+        const double fieldAndM2Us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - setupStart).count();
+        double minPositiveQ = 1.0;
         int nonpositivePayoffProposals = 0;
         for (int z = 1; z <= m.gz; ++z)
             for (int y = 1; y <= m.gy; ++y)
@@ -441,7 +441,7 @@ int main() {
         auto vc = [](const RunOut& r) { return r.sd * r.sd * r.cost; };
         const double neverVc = vc(never), alwaysVc = vc(always);
         const double pilotVc = (actPilot ? alwaysVc : neverVc) * (1.0 + pilotCostRatio);
-        const double rhoVc = actRho ? alwaysVc : neverVc;  // rho is free (certificate)
+        const double rhoVc = actRho ? alwaysVc : neverVc;  // excludes setup
 
         std::cout << "\n--- " << c.name << " ---\n";
         std::cout << "  T_src=" << std::scientific << std::setprecision(4) << tSrc
@@ -454,11 +454,14 @@ int main() {
                   << (actRho ? "yes" : "no") << "\n";
         const double hNever = std::max(1.0, std::ceil((never.sd * never.sd) / (0.01 * 0.01 * tSrc * tSrc)));
         const double hAlways = std::max(1.0, std::ceil((always.sd * always.sd) / (0.01 * 0.01 * tSrc * tSrc)));
-        const double totalNeverUs = (neverWallUs / static_cast<double>(S * H)) * hNever;
-        const double totalAlwaysUs = setupUs + (alwaysWallUs / static_cast<double>(S * H)) * hAlways;
-        std::cout << "  setup_us=" << setupUs << ", never_history_us=" << (neverWallUs / (S * H))
-                  << ", window_history_us=" << (alwaysWallUs / (S * H)) << ", H_1pct never/window="
-                  << hNever << "/" << hAlways << ", total_us never/window=" << totalNeverUs << "/" << totalAlwaysUs << "\\n";        std::cout << "| policy | var*cost | gain vs never |\n";
+        const double totalNeverUs = fieldUs + (neverWallUs / static_cast<double>(S * H)) * hNever;
+        const double totalAlwaysUs = fieldUs + (alwaysWallUs / static_cast<double>(S * H)) * hAlways;
+        const double totalRhoUs = setupUs + (actRho ? (alwaysWallUs / (S * H)) * hAlways : (neverWallUs / (S * H)) * hNever);
+        std::cout << "  field_setup_us=" << fieldUs << ", M2+rho_extra_us=" << (setupUs - fieldUs)
+                  << ", per_history_us off/window=" << (neverWallUs / (S * H)) << "/" << (alwaysWallUs / (S * H))
+                  << ", H_1pct off/window=" << hNever << "/" << hAlways
+                  << ", total_us off/window/rho_gate=" << totalNeverUs << "/" << totalAlwaysUs << "/" << totalRhoUs << "\n";
+        std::cout << "| policy | var*cost | gain vs never |\n";
         std::cout << "|---|---|---|\n";
         std::cout << "| never | " << std::scientific << neverVc << " | " << std::fixed
                   << std::setprecision(2) << 1.0 << " |\n";
@@ -474,33 +477,8 @@ int main() {
     std::cout << "- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the\n";
     std::cout << "  pilot cost (2 x " << (S * Hp) << " histories) is charged to its var*cost.\n";
     std::cout << "- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is\n";
-    std::cout << "  already computed by the stopping certificate, so it costs nothing extra.\n";
+    std::cout << "  an ancillary diagnostic; total_us includes its setup cost.\n";
     std::cout << "- var*cost is the sample variance times mean particle steps per history.\n";
     std::cout << "- the window is mean-preserving, so activation cannot bias the estimator.\n";
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

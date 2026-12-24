@@ -13,6 +13,7 @@
 #include <limits>
 #include <random>
 #include <string>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -56,35 +57,35 @@ static inline int stepResolve(const Model& m, int x, int y, int z, int d,
     return 1;
 }
 
+// Gauss-Seidel for the sparse M-matrices used by the reference diagnostics.
 static std::vector<double> solveLinear(int N, std::vector<double> A, std::vector<double> b) {
-    auto at = [&](int i, int j) -> double& { return A[static_cast<size_t>(i) * N + j]; };
-    for (int col = 0; col < N; ++col) {
-        int piv = col;
-        double best = std::fabs(at(col, col));
-        for (int r = col + 1; r < N; ++r) {
-            double v = std::fabs(at(r, col));
-            if (v > best) { best = v; piv = r; }
-        }
-        if (piv != col) {
-            for (int c = col; c < N; ++c) std::swap(at(piv, c), at(col, c));
-            std::swap(b[piv], b[col]);
-        }
-        double diag = at(col, col);
-        if (std::fabs(diag) < 1e-15) continue;
-        for (int r = col + 1; r < N; ++r) {
-            double factor = at(r, col) / diag;
-            if (factor == 0.0) continue;
-            for (int c = col; c < N; ++c) at(r, c) -= factor * at(col, c);
-            b[r] -= factor * b[col];
+    std::vector<std::vector<std::pair<int, double>>> rows(N);
+    std::vector<double> diag(N), x(N, 0.0);
+    double scale = 0.0;
+    for (int i = 0; i < N; ++i) {
+        diag[i] = A[static_cast<size_t>(i) * N + i];
+        if (std::fabs(diag[i]) < 1e-15) throw std::runtime_error("zero diagonal");
+        scale = std::max(scale, std::fabs(b[i]));
+        for (int j = 0; j < N; ++j) {
+            double v = A[static_cast<size_t>(i) * N + j];
+            if (i != j && v != 0.0) rows[i].emplace_back(j, v);
         }
     }
-    std::vector<double> x(N, 0.0);
-    for (int i = N - 1; i >= 0; --i) {
-        double sum = b[i];
-        for (int j = i + 1; j < N; ++j) sum -= at(i, j) * x[j];
-        if (std::fabs(at(i, i)) > 1e-15) x[i] = sum / at(i, i);
+    for (int it = 0; it < 10000; ++it) {
+        for (int i = 0; i < N; ++i) {
+            double v = b[i];
+            for (const auto& e : rows[i]) v -= e.second * x[e.first];
+            x[i] = v / diag[i];
+        }
+        double err = 0.0;
+        for (int i = 0; i < N; ++i) {
+            double r = diag[i] * x[i] - b[i];
+            for (const auto& e : rows[i]) r += e.second * x[e.first];
+            err = std::max(err, std::fabs(r));
+        }
+        if (err <= 1e-13 * std::max(scale, 1e-30)) return x;
     }
-    return x;
+    throw std::runtime_error("reference solve did not converge");
 }
 
 static void residual(const Model& m, const std::vector<double>& f,
@@ -474,7 +475,7 @@ int main() {
     std::cout << "- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the\n";
     std::cout << "  pilot cost (2 x " << (S * Hp) << " histories) is charged to its var*cost.\n";
     std::cout << "- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is\n";
-    std::cout << "  already computed by the stopping certificate, so it costs nothing extra.\n";
+    std::cout << "  an ancillary diagnostic here; its setup cost is excluded from var*cost.\n";
     std::cout << "- var*cost is the sample variance times mean particle steps per history.\n";
     std::cout << "- the window is mean-preserving, so activation cannot bias the estimator.\n";
     return 0;

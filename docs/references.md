@@ -197,3 +197,7 @@
 - <https://jannovak.info/publications/SDTracking/index.html>
 - <https://jannovak.info/>
 - <https://arxiv.org/abs/2301.03882>
+
+## Exp074–075 計時訂正
+
+場の生成費用は両方式に共通である。旧結果の7–190倍という比較と1,579回、7,855回という償却回数を撤回した。M2 と rho は rho 判定の追加費用として計上する。単一計時からの外挿には測定の揺らぎがある。

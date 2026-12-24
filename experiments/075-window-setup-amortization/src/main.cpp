@@ -1,5 +1,3 @@
-#include <algorithm>
-#include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -7,38 +5,30 @@
 
 struct Case {
     std::string name;
-    double setupUs;
-    double hOff, usOff;
-    double hWin, usWin;
+    double fieldUs, totalOffUs, totalWindowUs;
 };
 
 int main() {
-    // Exp074 measured setup + 50k-history throughput and estimated H for 1% rel error.
     const std::vector<Case> cases = {
-        {"source x=4", 21936.5, 274.0, 0.688, 267.0, 0.654},
-        {"source x=8", 23947.0, 3695.0, 1.050, 3335.0, 1.168},
-        {"source x=12", 23870.5, 187.0, 0.645, 184.0, 0.639},
+        {"source x=4", 2133.800, 2481.160, 2432.394},
+        {"source x=8", 2018.200, 9312.463, 9542.687},
+        {"source x=12", 2023.800, 2359.943, 2406.302},
     };
     std::cout << std::fixed << std::setprecision(3);
-    std::cout << "Exp075: amortization of setup across repeated source queries\n";
-    std::cout << "Assumes the same medium/target field can be reused across queries.\n";
-    for (const Case& c : cases) {
-        const double offPerQuery = c.hOff * c.usOff;
-        const double winPerQuery = c.hWin * c.usWin;
+    std::cout << "Exp075: shared field cost across repeated queries\n";
+    std::cout << "Illustrative projection from single Exp074 timings.\n";
+    for (const auto& c : cases) {
+        const double off = c.totalOffUs - c.fieldUs;
+        const double window = c.totalWindowUs - c.fieldUs;
         std::cout << "\n--- " << c.name << " ---\n";
-        std::cout << "setup_us=" << c.setupUs << ", off_query_us=" << offPerQuery
-                  << ", window_query_us=" << winPerQuery << "\n";
-        if (winPerQuery >= offPerQuery) {
-            std::cout << "break_even_queries=none (window query is not faster)\n";
-            continue;
-        }
-        const double k = std::ceil(c.setupUs / (offPerQuery - winPerQuery));
-        std::cout << "break_even_queries=" << k << "\n";
-        for (int q : {1, 100, 1000, 10000}) {
-            const double off = q * offPerQuery;
-            const double win = c.setupUs + q * winPerQuery;
-            std::cout << "queries=" << q << ", total_off_us=" << off
-                      << ", total_window_us=" << win << ", speedup=" << off / win << "\n";
+        std::cout << "field_us=" << c.fieldUs << ", off_query_us=" << off
+                  << ", window_query_us=" << window << "\n";
+        for (int k : {1, 100, 1000, 10000}) {
+            const double totalOff = c.fieldUs + k * off;
+            const double totalWindow = c.fieldUs + k * window;
+            std::cout << "queries=" << k << ", total_off_us=" << totalOff
+                      << ", total_window_us=" << totalWindow
+                      << ", speedup=" << totalOff / totalWindow << "\n";
         }
     }
 }

@@ -1,31 +1,27 @@
 # Exp074 — beta=4 window の前処理込み同一精度総時間
 
-- 日付: 2026-12-24
-- 状態: 完了（3D 16³周期、m=26、point source x=4/8/12）
-- 分類: 方向バイアスと平均保存RR/分割は B。proposal clampなし、support failures=0。
-
 ## 目的と方法
 
-Exp073のbeta=4によるvar×cost利得は1–3%で小さかった。window用の場生成費用を含めても効率が残るか、相対誤差1%までの総時間を評価する。setupはm回Jacobi場生成 + M2構築 + rho計算を実測。reference dense solveや二次モーメントdense solve（実験専用診断）は除外。MCの50k履歴wall timeからhistoryあたり時間を測り、サンプル分散から `H=ceil(s²/(0.01*T_src)²)` を見積もる。windowなしはdeterministic setupなし、windowありは上記setupを1回加算する。
+同じ方向バイアス場を使う off/window の両方式に Jacobi 場生成費用を計上する。窓を無条件に使う場合は M2 と rho は不要。rho による切替を使う場合のみ M2 と rho の追加費用を計上する。MC 50k 履歴の時間と標本分散から相対誤差 1% の履歴数を外挿する。参照解と分散の診断用 solve は実行時費用から除外する。方向バイアスと平均保存 RR/分割は B。
 
 ## 結果
 
-| source x | beta4 var×cost gain | H1% off/window | setup µs | total µs off/window | slowdown |
-|---:|---:|---:|---:|---:|---:|
-| 4 | 1.03× | 274 / 267 | 21,937 | 184 / 22,113 | 120× |
-| 8 | 1.01× | 3,695 / 3,335 | 23,947 | 3,960 / 27,842 | 7.0× |
-| 12 | 1.02× | 187 / 184 | 23,871 | 126 / 23,988 | 190× |
+| source x | 共通の場 µs | H1% off/window | 総時間 µs off/window | M2+rho 追加 µs |
+|---:|---:|---:|---:|---:|
+| 4 | 2133.8 | 274 / 267 | 2481.2 / 2432.4 | 38046.3 |
+| 8 | 2018.2 | 3695 / 3335 | 9312.5 / 9542.7 | 40419.1 |
+| 12 | 2023.8 | 187 / 184 | 2359.9 / 2406.3 | 42466.9 |
 
-総時間の多くをwindow setupが占め、小さいvar×cost差は回収できなかった。window側は3点すべて遅くなった。支配的な setup費用を複数のsource queriesで償却できるかは別問題である。
+beta=4 行を掲載。旧版の 7–190 倍の低速化という結論は、共有可能な場と M2/rho の費用を窓側だけに計上したため撤回する。
 
-## 失敗・限界
+## 失敗と限界
 
-caseごとにsetupとMCを1回ずつ計測した単一マシンの値で、wall-clock変動のCIはない。H1%は50k標本の分散推定による外挿であり、長時間の直接測定ではない。異なるsource間で同じ場・M2 certificateを再利用するbatch workloadは今回測定していない。窓ありでも推定は不偏、supportは全件成立。
+各 case の単一計時であり、wall-clock 変動の CI はない。H1% は標本分散による外挿で、小さな時間差から速度の優劣は確定できない。支持失敗は 0。旧コードの q clamp は診断された正の提案確率が境界から十分離れていたため作動しなかった。現在のコードでは clamp を除去した。
 
 ## 次
 
-同一medium/targetに対する複数source queriesでimportance fieldとrho setupを一度だけ共有するケースを測り、何queryでwindow setupが償却されるか調べる。
+同一 medium/target の場を実際に共有し、複数 query の時間を反復測定する。
 
 ## 再現
 
-MSVC C++17、`/W4 /EHsc /permissive-` warning-free。生データは `results/exp074-window-total-time.txt`。
+MSVC C++17、`/W4 /EHsc /permissive-`。生データは `results/exp074-window-total-time.txt`。

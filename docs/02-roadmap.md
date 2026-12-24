@@ -391,11 +391,11 @@
 
 ## Exp074 — setup込み1%精度総時間を測定【完了 2026-12-24】
 
-- m=26 point source x=4/8/12でwindow setup（Jacobi + M2 + rho）21.9–23.9msを含む総時間を評価。var×cost利得は1–3%に留まり、single-query totalはwindowなしより約7–190倍遅い。H1%は標本分散による外挿。次はmulti-source queryでsetup償却を測る。
+- m=26 point source x=4/8/12で総時間を再評価。場の生成は両方式に計上し、M2+rho は rho 判定にのみ計上する。以前の7–190倍という結論は非対称な費用計上のため撤回。H1%は標本分散による外挿で、単一計時には揺らぎがある。
 
 ## Exp075 — repeated source query でsetup償却を計算【完了 2026-12-24】
 
-- Exp074の計時から同じmedium/target fieldをK source queriesで再利用する場合のbreak-evenを計算。source x=4: 1,579 queries、x=12: 7,855 queries。x=8はwindow query自体が遅くbreak-evenなし。1%必要履歴数は分散外挿。別target/動的fieldには適用しない。
+- Exp074の計時から共通の場の費用を両方式に計上し、K query の時間を算術的に外挿。以前の1,579回と7,855回の償却回数は誤った費用計上のため撤回。単一計時のため速度差は未確定。
 
 ## Exp076 — 3D periodic window setup scaling【完了 2026-12-24】
 
@@ -404,3 +404,7 @@
 ## Exp077 — 窓の安価な有効化判定: 源混合（線源＋点源）【完了 2026-12-24】
 
 - `experiments/077-window-source-mixtures/`: 3D 16³ xyz 周期、m=26、中心点源と x=1 の17ノード（y=8..16,z=1 と y=1..8,z=2 に折れ曲がる実装）線源を重み f=0/0.25/0.5/0.75/1 で混合（1700多重度）。off は F 方向バイアスのみ、beta=4 窓は I=F/W=F。pilot 2×10,000（theta=30, AND）、rho>0.93。全条件 `|z|<2`（最大1.732）、support fail=0、min q=2.6266e-2、rho=0.92819。pilot/rho は全条件で不発。窓の var×cost 利得は f=0 で1.15倍、f≥0.25 で0.92–1.00（線源混合で利得消失）。pilot 判定は40%追加費用で0.71–0.72、theta=30 は強源（Exp074 maxW/T≈900）校正で深い源（maxW/T≈2–35）に高すぎる。rho 0.93 も 0.92819 で不発。次: theta/AND-OR 掃引、源強度正規化、L=20/24 と方向バイアス入り、wall-clock 反復。
+
+## Exp078 — 場を共有する batch の実時間【完了 2026-12-24】
+
+- 3D 16³、K=3/12/48 の実時間を7組で比較。中央値の off/window 比は 1.118/1.178/1.129。独立校正には約4.50秒を要し、batch 時間には含めていない。K=48 の最大推定相対 SE は約4.5%、|z|>4 も発生したため、1% 精度の達成は保証できない。詳細は [Exp078](../experiments/078-shared-field-batches/README.md)。

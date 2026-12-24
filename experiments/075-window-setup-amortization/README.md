@@ -1,35 +1,31 @@
-# Exp075 — 複数source queryでwindow setupを償却
+# Exp075 — 複数 source query で共有する場の費用
 
-- 日付: 2026-12-24
-- 状態: 完了（Exp074の実測値を再利用したbreak-even解析）
-- 分類: 計算モデルのコスト分析。推定量の不偏性を変更しない。
+## 目的
 
-## 目的・方法
+同じ medium と target の場を K 回利用する場合の総時間を比較する。
 
-Exp074は単発queryでwindow setupが不利と示した。mediumとtargetが同じ複数source queryではadjoint field、M2作用素、rho計算を共通利用できる。Exp074から source x=4/8/12 の `H_1%`・rootあたり時間・setup時間を取り、
+## 数学と分類
 
-`T_off(K)=K H_off t_off`, `T_window(K)=setup + K H_window t_window`
-
-でquery数Kごとの総時間を計算する。これは追加MC実行ではなく実測値からの算術的外挿。
+場の生成費用を F、各方式の query 費用を c とすると、総時間は両方式とも F + Kc となる。窓の有無は推定量の補正を変えない（B）。rho による判定を実際に行う場合は M2 と rho の計算費用を別に加える。
 
 ## 結果
 
-| source x | off/query µs | window/query µs | setup µs | break-even queries |
-|---:|---:|---:|---:|---:|
-| 4 | 188.5 | 174.6 | 21,936.5 | 1,579 |
-| 8 | 3,879.8 | 3,895.3 | 23,947.0 | なし（window query自体が遅い） |
-| 12 | 120.6 | 117.6 | 23,870.5 | 7,855 |
+Exp074 の beta=4 行の総時間から共通の場の費用を引いて query 費用を得る。以前の 1,579 回と 7,855 回という償却回数、および x=8 の判定は、場の費用を窓側だけに計上したため撤回する。修正後は共有費用に対する償却回数は生じない。各 query の時間差が総時間差となる。
 
-K=10,000での総時間比（off/window）はx4で1.066、x12で1.005、x8はsetup償却後もwindowが遅い。単発queryは大幅に遅く、source x=12の小さな per-query saving は約7,855回同じfieldを再利用してようやく償却する。
+| source x | 共通の場 µs | off/query µs | window/query µs |
+|---|---:|---:|---:|
+| 4 | 2133.800 | 347.360 | 298.594 |
+| 8 | 2018.200 | 7294.263 | 7524.487 |
+| 12 | 2023.800 | 336.143 | 382.502 |
 
-## 限界・解釈
+## 失敗と限界
 
-H_1%は有限標本分散から外挿。各 setup/timeは一回測定で、誤差幅なし。別source間で同一 adjoint field/M2/rhoを再利用できるという数学的性質はあるが、fieldが動的更新される workloadや、複数targetで別fieldが必要な workloadには当てはまらない。break-even件数はこの小型CPU benchmarkだけで決めた。
+Exp074 の単一計時と標本分散からの 1% 精度への外挿を使用した。小さな時間差は測定の揺らぎを含み、速度の優劣は確定できない。同じ target と medium を使う場合を仮定する。
 
 ## 次
 
-同一field再利用可能性を前提とした多数source workloadで、windowの目的と費用が現実的か確認する。単発source・小格子ではwindowは採用しない。必要なら大格子でsetup amortizationが短くなるか測る。
+共有した場を実際に再利用する複数 query の実行時間を反復測定する。
 
-## 再現
+## 出典と再現
 
-MSVC C++17 warning-free。入力値は Exp074の `results/exp074-window-total-time.txt`、出力は `results/exp075-window-setup-amortization.txt`。
+入力は Exp074 の results に記録した beta=4 行。C++17 の main.cpp を実行すると算術的外挿を再現できる。出力は results に保存した。
