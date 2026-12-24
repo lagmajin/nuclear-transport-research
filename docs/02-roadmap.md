@@ -388,3 +388,7 @@
 ## Exp073 — source位置を変えbeta=4 windowを検証【完了 2026-12-24】
 
 - 3D 16³ periodic m=26、point source x=4/8/12でbeta=4を比較。var×cost利得1.01–1.03倍と小さく、Exp071の中心源1.06–1.17倍を再現せず。rho=0.9282、min q=0.02627、support fail=0。総時間比較を次に行う。
+
+## Exp074 — setup込み1%精度総時間を測定【完了 2026-12-24】
+
+- m=26 point source x=4/8/12でwindow setup（Jacobi + M2 + rho）21.9–23.9msを含む総時間を評価。var×cost利得は1–3%に留まり、single-query totalはwindowなしより約7–190倍遅い。H1%は標本分散による外挿。次はmulti-source queryでsetup償却を測る。
