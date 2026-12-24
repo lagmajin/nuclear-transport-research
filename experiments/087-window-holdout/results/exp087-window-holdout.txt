@@ -1,0 +1,217 @@
+Exp087 holdout, frozen AND threshold=15, pilots=2x10000, main=20000, trials=30
+
+case=3D narrow source truth=0.000649923126 residual=2.77555756e-17 min_field=3.53529447e-05
+trial=0 pilot_ratios=68.2476699/31.6337107 active=1 pilot_steps=667470 off_mean/steps=0.000650708807/664162 window_mean/steps=0.00065053524/698814
+trial=1 pilot_ratios=14.226436/15.3536184 active=0 pilot_steps=664897 off_mean/steps=0.000653013369/665700 window_mean/steps=0.000652048453/700034
+trial=2 pilot_ratios=20.6268484/10.6829131 active=0 pilot_steps=665867 off_mean/steps=0.000646877542/664820 window_mean/steps=0.000646240058/696165
+trial=3 pilot_ratios=24.4890244/7.59281437 active=0 pilot_steps=665394 off_mean/steps=0.000650819576/667851 window_mean/steps=0.000650260511/701367
+trial=4 pilot_ratios=11.3538814/15.7392422 active=0 pilot_steps=664033 off_mean/steps=0.000651128686/666181 window_mean/steps=0.000652059806/701155
+trial=5 pilot_ratios=19.4578499/10.0187485 active=0 pilot_steps=668082 off_mean/steps=0.000646280522/664133 window_mean/steps=0.000649879517/698310
+trial=6 pilot_ratios=13.6555035/23.043916 active=0 pilot_steps=664751 off_mean/steps=0.000653434182/670777 window_mean/steps=0.000653822993/704723
+trial=7 pilot_ratios=15.2467884/7.93341213 active=0 pilot_steps=663938 off_mean/steps=0.000650045172/664185 window_mean/steps=0.000650734159/699388
+trial=8 pilot_ratios=12.9703563/15.6572373 active=0 pilot_steps=665148 off_mean/steps=0.000646911992/663975 window_mean/steps=0.000649421977/698956
+trial=9 pilot_ratios=10.4283579/14.2051301 active=0 pilot_steps=666814 off_mean/steps=0.000651596687/667233 window_mean/steps=0.00065042139/699414
+trial=10 pilot_ratios=14.5839685/14.881662 active=0 pilot_steps=666047 off_mean/steps=0.000653723486/666610 window_mean/steps=0.000651427192/700589
+trial=11 pilot_ratios=11.9963106/13.8836292 active=0 pilot_steps=668859 off_mean/steps=0.0006507847/665791 window_mean/steps=0.000651712345/700414
+trial=12 pilot_ratios=17.1241202/18.5087621 active=1 pilot_steps=665152 off_mean/steps=0.000649003808/665318 window_mean/steps=0.000651981562/700095
+trial=13 pilot_ratios=7.77856923/9.3598627 active=0 pilot_steps=665526 off_mean/steps=0.000648271549/665190 window_mean/steps=0.000652173703/701118
+trial=14 pilot_ratios=12.8731697/14.5545354 active=0 pilot_steps=664247 off_mean/steps=0.000652189652/666798 window_mean/steps=0.000650702251/700000
+trial=15 pilot_ratios=11.4590075/19.2389553 active=0 pilot_steps=665123 off_mean/steps=0.000649613264/666109 window_mean/steps=0.000648957998/699138
+trial=16 pilot_ratios=10.8422649/9.07149018 active=0 pilot_steps=663856 off_mean/steps=0.000647561899/665244 window_mean/steps=0.000647610154/698911
+trial=17 pilot_ratios=9.49144272/10.1728121 active=0 pilot_steps=661529 off_mean/steps=0.000649862625/666149 window_mean/steps=0.000651491977/699537
+trial=18 pilot_ratios=16.4157859/9.87474748 active=0 pilot_steps=664342 off_mean/steps=0.00064899362/664036 window_mean/steps=0.000649547947/697001
+trial=19 pilot_ratios=10.4262144/13.3089766 active=0 pilot_steps=666289 off_mean/steps=0.00064790658/665444 window_mean/steps=0.000648545268/698840
+trial=20 pilot_ratios=14.8326681/11.7877036 active=0 pilot_steps=659901 off_mean/steps=0.000648253014/665756 window_mean/steps=0.000649804393/699113
+trial=21 pilot_ratios=9.94504784/14.9539175 active=0 pilot_steps=666110 off_mean/steps=0.000651180093/665935 window_mean/steps=0.000652229807/700696
+trial=22 pilot_ratios=21.3475166/11.3556536 active=0 pilot_steps=664318 off_mean/steps=0.000646250065/665490 window_mean/steps=0.000646896248/697380
+trial=23 pilot_ratios=8.92733233/13.3494932 active=0 pilot_steps=665236 off_mean/steps=0.000651397783/665119 window_mean/steps=0.000649730265/698019
+trial=24 pilot_ratios=12.7089137/24.3588487 active=0 pilot_steps=662930 off_mean/steps=0.000649924714/663989 window_mean/steps=0.000649154921/696911
+trial=25 pilot_ratios=14.7253683/13.2280409 active=0 pilot_steps=663565 off_mean/steps=0.000648943572/664381 window_mean/steps=0.000650806499/699187
+trial=26 pilot_ratios=12.6360358/10.3334795 active=0 pilot_steps=666120 off_mean/steps=0.000654159346/665227 window_mean/steps=0.000650306961/698936
+trial=27 pilot_ratios=30.5284509/9.75148092 active=0 pilot_steps=665085 off_mean/steps=0.000648462172/664165 window_mean/steps=0.000650463705/698921
+trial=28 pilot_ratios=16.7501131/13.3936753 active=0 pilot_steps=665080 off_mean/steps=0.000647479985/662900 window_mean/steps=0.000649060723/696740
+trial=29 pilot_ratios=15.389205/29.8674618 active=1 pilot_steps=667888 off_mean/steps=0.000649635743/665004 window_mean/steps=0.000652015451/699934
+activated=3/30
+summary off relative_bias=-0.00016820249 relative_rmse=0.00333339178 rmse_approx95=[0.00258656799,0.00394115054] mean_steps=665455.733 mse_times_steps=7.3942119
+summary always relative_bias=0.000633393129 relative_rmse=0.00262208683 rmse_approx95=[0.00189504938,0.0031873918] mean_steps=699326.867 mse_times_steps=4.80810951
+summary selected relative_bias=9.76696988e-05 relative_rmse=0.00342037839 rmse_approx95=[0.00271634534,0.00400242984] mean_steps=1334054.27 mse_times_steps=15.6070853
+
+case=3D mixed source truth=0.0433811255 residual=2.77555756e-17 min_field=3.53529447e-05
+trial=0 pilot_ratios=7.03503185/5.80739879 active=0 pilot_steps=535677 off_mean/steps=0.043488246/530846 window_mean/steps=0.0437937184/554332
+trial=1 pilot_ratios=6.50855514/6.04449231 active=0 pilot_steps=533063 off_mean/steps=0.0423812083/536926 window_mean/steps=0.0425956859/559660
+trial=2 pilot_ratios=6.20943513/5.93796465 active=0 pilot_steps=533156 off_mean/steps=0.0435031256/534357 window_mean/steps=0.0432652214/559682
+trial=3 pilot_ratios=6.44633928/8.86448636 active=0 pilot_steps=535989 off_mean/steps=0.0430801332/535251 window_mean/steps=0.0428572878/561379
+trial=4 pilot_ratios=6.05202176/6.44623087 active=0 pilot_steps=530767 off_mean/steps=0.0427341759/533863 window_mean/steps=0.0426785843/558276
+trial=5 pilot_ratios=6.94511553/7.1203073 active=0 pilot_steps=534275 off_mean/steps=0.0428861176/536594 window_mean/steps=0.043020091/560169
+trial=6 pilot_ratios=6.38172669/5.61652369 active=0 pilot_steps=534586 off_mean/steps=0.0422195754/537068 window_mean/steps=0.0426040695/562741
+trial=7 pilot_ratios=7.19407621/6.04908475 active=0 pilot_steps=532107 off_mean/steps=0.0438521936/529436 window_mean/steps=0.0436667768/553949
+trial=8 pilot_ratios=6.94199627/5.84054876 active=0 pilot_steps=535166 off_mean/steps=0.0437405337/531988 window_mean/steps=0.0431919012/556960
+trial=9 pilot_ratios=7.23523376/5.39136284 active=0 pilot_steps=535083 off_mean/steps=0.043002452/534627 window_mean/steps=0.0428268035/560430
+trial=10 pilot_ratios=5.61970099/5.75064643 active=0 pilot_steps=531482 off_mean/steps=0.0432947023/529855 window_mean/steps=0.0432022419/556210
+trial=11 pilot_ratios=6.67694226/8.72660922 active=0 pilot_steps=533355 off_mean/steps=0.0420468426/537079 window_mean/steps=0.0426466905/560994
+trial=12 pilot_ratios=6.14004577/5.9859205 active=0 pilot_steps=535811 off_mean/steps=0.0435609207/531036 window_mean/steps=0.0436366468/556229
+trial=13 pilot_ratios=6.09260787/5.71023966 active=0 pilot_steps=531669 off_mean/steps=0.043331658/534901 window_mean/steps=0.0438070551/559860
+trial=14 pilot_ratios=5.87596584/6.36095969 active=0 pilot_steps=535203 off_mean/steps=0.0432285416/533806 window_mean/steps=0.042914837/561522
+trial=15 pilot_ratios=6.32588071/13.6717297 active=0 pilot_steps=533318 off_mean/steps=0.0433564651/531397 window_mean/steps=0.0434105292/556494
+trial=16 pilot_ratios=5.79358008/12.3661932 active=0 pilot_steps=537740 off_mean/steps=0.0437094446/533189 window_mean/steps=0.0439779064/558101
+trial=17 pilot_ratios=6.17783659/7.02764224 active=0 pilot_steps=530471 off_mean/steps=0.0433862945/532753 window_mean/steps=0.0431492011/558321
+trial=18 pilot_ratios=6.3921839/6.24552314 active=0 pilot_steps=531434 off_mean/steps=0.0436705876/531317 window_mean/steps=0.0434516782/557028
+trial=19 pilot_ratios=6.86617718/5.97839437 active=0 pilot_steps=531096 off_mean/steps=0.0428698449/535964 window_mean/steps=0.0431287691/560069
+trial=20 pilot_ratios=5.9101292/5.68131498 active=0 pilot_steps=534115 off_mean/steps=0.044222119/531101 window_mean/steps=0.0438948297/556271
+trial=21 pilot_ratios=6.07088014/6.38581937 active=0 pilot_steps=535992 off_mean/steps=0.0431177296/531348 window_mean/steps=0.0434368521/554345
+trial=22 pilot_ratios=6.30822443/6.60217284 active=0 pilot_steps=533573 off_mean/steps=0.0425957912/536097 window_mean/steps=0.0433030416/561540
+trial=23 pilot_ratios=6.07452416/5.63411105 active=0 pilot_steps=531532 off_mean/steps=0.0435774814/533791 window_mean/steps=0.0431426063/561700
+trial=24 pilot_ratios=5.58020006/10.4418714 active=0 pilot_steps=533662 off_mean/steps=0.0431977927/534589 window_mean/steps=0.0429978282/561139
+trial=25 pilot_ratios=5.63054893/5.98015401 active=0 pilot_steps=533529 off_mean/steps=0.0427962864/534356 window_mean/steps=0.0427662956/558589
+trial=26 pilot_ratios=8.3245164/6.65673954 active=0 pilot_steps=532756 off_mean/steps=0.0432126215/531460 window_mean/steps=0.0433921405/555093
+trial=27 pilot_ratios=5.8975332/6.89794309 active=0 pilot_steps=533343 off_mean/steps=0.0433855855/533284 window_mean/steps=0.0433063875/559346
+trial=28 pilot_ratios=6.50346852/5.74273875 active=0 pilot_steps=535388 off_mean/steps=0.0423291814/535421 window_mean/steps=0.0432619286/558477
+trial=29 pilot_ratios=6.38009148/5.68276455 active=0 pilot_steps=533910 off_mean/steps=0.0435685812/533623 window_mean/steps=0.0436537985/556394
+activated=0/30
+summary off relative_bias=-0.0046775591 relative_rmse=0.0125563603 rmse_approx95=[0.00843675833,0.0156251552] mean_steps=533577.433 mse_times_steps=84.1249828
+summary always relative_bias=-0.00342112124 relative_rmse=0.00958931557 rmse_approx95=[0.00744792893,0.0113330623] mean_steps=558510 mse_times_steps=51.357772
+summary selected relative_bias=-0.0046775591 relative_rmse=0.0125563603 rmse_approx95=[0.00843675833,0.0156251552] mean_steps=1067219.03 mse_times_steps=168.260082
+
+case=3D line source truth=0.171574733 residual=2.77555756e-17 min_field=3.53529447e-05
+trial=0 pilot_ratios=2.32671752/2.03833012 active=0 pilot_steps=135014 off_mean/steps=0.171805586/137681 window_mean/steps=0.171805586/137681
+trial=1 pilot_ratios=1.61716972/1.75911526 active=0 pilot_steps=138305 off_mean/steps=0.171635972/137436 window_mean/steps=0.171635972/137436
+trial=2 pilot_ratios=1.76818959/1.620811 active=0 pilot_steps=137662 off_mean/steps=0.171568758/136796 window_mean/steps=0.171568758/136796
+trial=3 pilot_ratios=1.71352718/1.52594459 active=0 pilot_steps=137382 off_mean/steps=0.171616034/137167 window_mean/steps=0.171616034/137167
+trial=4 pilot_ratios=1.8530733/1.91825922 active=0 pilot_steps=137601 off_mean/steps=0.171962288/135597 window_mean/steps=0.171962288/135597
+trial=5 pilot_ratios=1.96322513/1.6920605 active=0 pilot_steps=137417 off_mean/steps=0.171285762/137096 window_mean/steps=0.171285762/137096
+trial=6 pilot_ratios=1.84701152/2.23956793 active=0 pilot_steps=136120 off_mean/steps=0.170827548/137189 window_mean/steps=0.170827548/137189
+trial=7 pilot_ratios=1.66175495/1.81046429 active=0 pilot_steps=136711 off_mean/steps=0.172000622/136481 window_mean/steps=0.172000622/136481
+trial=8 pilot_ratios=2.05638166/1.59436625 active=0 pilot_steps=136778 off_mean/steps=0.171733128/135974 window_mean/steps=0.171733128/135974
+trial=9 pilot_ratios=1.58186035/2.02051544 active=0 pilot_steps=137401 off_mean/steps=0.170971524/137232 window_mean/steps=0.170971524/137232
+trial=10 pilot_ratios=1.6744553/1.64589967 active=0 pilot_steps=136567 off_mean/steps=0.171743958/136649 window_mean/steps=0.171743958/136649
+trial=11 pilot_ratios=1.43127855/2.40820567 active=0 pilot_steps=137181 off_mean/steps=0.171881958/136918 window_mean/steps=0.171881958/136918
+trial=12 pilot_ratios=1.86478983/2.4492886 active=0 pilot_steps=137458 off_mean/steps=0.17177064/138196 window_mean/steps=0.17177064/138196
+trial=13 pilot_ratios=1.93997494/1.65904667 active=0 pilot_steps=138223 off_mean/steps=0.171872548/136807 window_mean/steps=0.171872548/136807
+trial=14 pilot_ratios=1.51712558/1.55929723 active=0 pilot_steps=138050 off_mean/steps=0.170993428/136943 window_mean/steps=0.170993428/136943
+trial=15 pilot_ratios=1.81028813/2.68254524 active=0 pilot_steps=137273 off_mean/steps=0.171660745/139321 window_mean/steps=0.171660745/139321
+trial=16 pilot_ratios=1.80664308/1.8150418 active=0 pilot_steps=137747 off_mean/steps=0.171430113/136933 window_mean/steps=0.171430113/136933
+trial=17 pilot_ratios=2.10884037/1.72048772 active=0 pilot_steps=137661 off_mean/steps=0.171503569/136649 window_mean/steps=0.171503569/136649
+trial=18 pilot_ratios=1.67952673/1.53866798 active=0 pilot_steps=135668 off_mean/steps=0.171913623/137062 window_mean/steps=0.171913623/137062
+trial=19 pilot_ratios=1.83736062/1.70226045 active=0 pilot_steps=136293 off_mean/steps=0.171940827/136316 window_mean/steps=0.171940827/136316
+trial=20 pilot_ratios=5.81694855/2.34354071 active=0 pilot_steps=137045 off_mean/steps=0.171458966/136211 window_mean/steps=0.171458966/136211
+trial=21 pilot_ratios=1.53450413/1.71164791 active=0 pilot_steps=136383 off_mean/steps=0.17129858/137348 window_mean/steps=0.17129858/137348
+trial=22 pilot_ratios=2.14104244/1.68581273 active=0 pilot_steps=136949 off_mean/steps=0.171454143/135478 window_mean/steps=0.171454143/135478
+trial=23 pilot_ratios=1.80688742/1.61623496 active=0 pilot_steps=137365 off_mean/steps=0.171804807/135905 window_mean/steps=0.171804807/135905
+trial=24 pilot_ratios=3.10859226/1.82166858 active=0 pilot_steps=136607 off_mean/steps=0.17144797/137287 window_mean/steps=0.17144797/137287
+trial=25 pilot_ratios=1.6997749/1.68106632 active=0 pilot_steps=135791 off_mean/steps=0.171603986/137144 window_mean/steps=0.171603986/137144
+trial=26 pilot_ratios=1.60276045/1.58545673 active=0 pilot_steps=136721 off_mean/steps=0.171257042/135578 window_mean/steps=0.171257042/135578
+trial=27 pilot_ratios=1.67035962/1.7897586 active=0 pilot_steps=135865 off_mean/steps=0.171316502/136680 window_mean/steps=0.171316502/136680
+trial=28 pilot_ratios=1.69236291/1.76101334 active=0 pilot_steps=136757 off_mean/steps=0.171560333/137630 window_mean/steps=0.171560333/137630
+trial=29 pilot_ratios=1.6229545/1.52251042 active=0 pilot_steps=137735 off_mean/steps=0.171347213/136706 window_mean/steps=0.171347213/136706
+activated=0/30
+summary off relative_bias=-0.000111479903 relative_rmse=0.00174365031 rmse_approx95=[0.00122774466,0.00213852189] mean_steps=136880.333 mse_times_steps=0.416159523
+summary always relative_bias=-0.000111479903 relative_rmse=0.00174365031 rmse_approx95=[0.00122774466,0.00213852189] mean_steps=136880.333 mse_times_steps=0.416159523
+summary selected relative_bias=-0.000111479903 relative_rmse=0.00174365031 rmse_approx95=[0.00122774466,0.00213852189] mean_steps=273871.333 mse_times_steps=0.832655507
+
+case=3D stronger absorption truth=2.86076041e-05 residual=2.77555756e-17 min_field=8.73905537e-07
+trial=0 pilot_ratios=4.56401826/2.80104658 active=0 pilot_steps=618799 off_mean/steps=2.86087527e-05/618313 window_mean/steps=2.86076956e-05/618313
+trial=1 pilot_ratios=2.83379274/3.02678638 active=0 pilot_steps=618066 off_mean/steps=2.85880206e-05/617220 window_mean/steps=2.85871178e-05/617220
+trial=2 pilot_ratios=2.71740276/2.49780363 active=0 pilot_steps=618459 off_mean/steps=2.85898245e-05/615180 window_mean/steps=2.85898245e-05/615180
+trial=3 pilot_ratios=2.6761714/2.77865353 active=0 pilot_steps=618229 off_mean/steps=2.8601969e-05/617788 window_mean/steps=2.8601241e-05/617788
+trial=4 pilot_ratios=3.83746803/2.61903672 active=0 pilot_steps=617196 off_mean/steps=2.8599542e-05/618094 window_mean/steps=2.85994017e-05/618142
+trial=5 pilot_ratios=4.08657408/3.50111113 active=0 pilot_steps=616082 off_mean/steps=2.86284845e-05/618927 window_mean/steps=2.8628387e-05/618984
+trial=6 pilot_ratios=2.38894652/3.24645913 active=0 pilot_steps=616625 off_mean/steps=2.85822192e-05/619331 window_mean/steps=2.85823383e-05/619370
+trial=7 pilot_ratios=3.39814894/2.46650411 active=0 pilot_steps=617198 off_mean/steps=2.8561207e-05/617648 window_mean/steps=2.85609495e-05/617648
+trial=8 pilot_ratios=2.95653124/2.86303048 active=0 pilot_steps=617585 off_mean/steps=2.86134616e-05/617451 window_mean/steps=2.86134616e-05/617451
+trial=9 pilot_ratios=3.39704213/2.52719747 active=0 pilot_steps=617546 off_mean/steps=2.86634853e-05/618949 window_mean/steps=2.8664048e-05/618949
+trial=10 pilot_ratios=2.99654058/2.97371164 active=0 pilot_steps=621498 off_mean/steps=2.86035589e-05/618099 window_mean/steps=2.86032302e-05/618131
+trial=11 pilot_ratios=2.67258589/2.99031068 active=0 pilot_steps=617559 off_mean/steps=2.85729453e-05/615007 window_mean/steps=2.85729453e-05/615007
+trial=12 pilot_ratios=3.69107545/3.44043628 active=0 pilot_steps=617899 off_mean/steps=2.85682065e-05/616481 window_mean/steps=2.85679329e-05/616498
+trial=13 pilot_ratios=2.92492968/3.2450806 active=0 pilot_steps=616075 off_mean/steps=2.86047705e-05/618770 window_mean/steps=2.86046238e-05/618798
+trial=14 pilot_ratios=3.21129993/3.06916646 active=0 pilot_steps=619298 off_mean/steps=2.86574889e-05/620955 window_mean/steps=2.8658153e-05/620991
+trial=15 pilot_ratios=2.79970375/2.7232208 active=0 pilot_steps=616744 off_mean/steps=2.86390899e-05/618550 window_mean/steps=2.86399392e-05/618611
+trial=16 pilot_ratios=4.20494264/2.82873567 active=0 pilot_steps=618551 off_mean/steps=2.85762118e-05/617354 window_mean/steps=2.85762762e-05/617390
+trial=17 pilot_ratios=4.15515072/2.53041717 active=0 pilot_steps=616926 off_mean/steps=2.85816572e-05/617216 window_mean/steps=2.8580796e-05/617306
+trial=18 pilot_ratios=2.96821537/4.46725943 active=0 pilot_steps=618838 off_mean/steps=2.86220771e-05/618310 window_mean/steps=2.86220771e-05/618310
+trial=19 pilot_ratios=3.49340212/2.7507937 active=0 pilot_steps=618548 off_mean/steps=2.86007244e-05/617844 window_mean/steps=2.86007244e-05/617844
+trial=20 pilot_ratios=3.613522/2.77654311 active=0 pilot_steps=618189 off_mean/steps=2.86182028e-05/619533 window_mean/steps=2.86176302e-05/619643
+trial=21 pilot_ratios=3.59395584/3.89526677 active=0 pilot_steps=618408 off_mean/steps=2.85444546e-05/617588 window_mean/steps=2.85447409e-05/617620
+trial=22 pilot_ratios=3.43607283/3.38840195 active=0 pilot_steps=620605 off_mean/steps=2.85875626e-05/618773 window_mean/steps=2.85879972e-05/618809
+trial=23 pilot_ratios=2.99642626/2.90523854 active=0 pilot_steps=619515 off_mean/steps=2.86276981e-05/617818 window_mean/steps=2.86280183e-05/617891
+trial=24 pilot_ratios=2.56424873/2.59135068 active=0 pilot_steps=618833 off_mean/steps=2.86190491e-05/619343 window_mean/steps=2.86200513e-05/619477
+trial=25 pilot_ratios=3.40029827/3.00714786 active=0 pilot_steps=620292 off_mean/steps=2.86190925e-05/618664 window_mean/steps=2.86190149e-05/618694
+trial=26 pilot_ratios=2.49217183/2.40063014 active=0 pilot_steps=617216 off_mean/steps=2.86142462e-05/616743 window_mean/steps=2.86146084e-05/616807
+trial=27 pilot_ratios=2.58387771/2.82375203 active=0 pilot_steps=619609 off_mean/steps=2.85728471e-05/617865 window_mean/steps=2.85733237e-05/617865
+trial=28 pilot_ratios=3.3223698/3.03863513 active=0 pilot_steps=618068 off_mean/steps=2.86137015e-05/617064 window_mean/steps=2.86137015e-05/617064
+trial=29 pilot_ratios=4.13600876/2.70548359 active=0 pilot_steps=617406 off_mean/steps=2.85745148e-05/618101 window_mean/steps=2.85735696e-05/618133
+activated=0/30
+summary off relative_bias=-0.000201643362 relative_rmse=0.000966065038 rmse_approx95=[0.00070334538,0.00117126794] mean_steps=617965.967 mse_times_steps=0.576736302
+summary always relative_bias=-0.000203096723 relative_rmse=0.000972703852 rmse_approx95=[0.000710411945,0.00117797302] mean_steps=617997.8 mse_times_steps=0.584720338
+summary selected relative_bias=-0.000201643362 relative_rmse=0.000966065038 rmse_approx95=[0.00070334538,0.00117126794] mean_steps=1236161.37 mse_times_steps=1.15368673
+
+case=2D narrow source truth=1.02344244e-05 residual=2.77555756e-17 min_field=7.82872518e-08
+trial=0 pilot_ratios=7.16833509/7.33318053 active=0 pilot_steps=934895 off_mean/steps=1.02102667e-05/928970 window_mean/steps=1.02129618e-05/933569
+trial=1 pilot_ratios=6.47677418/5.87833315 active=0 pilot_steps=933802 off_mean/steps=1.02847809e-05/932188 window_mean/steps=1.02721274e-05/938710
+trial=2 pilot_ratios=5.07199462/5.30722774 active=0 pilot_steps=934227 off_mean/steps=1.0218055e-05/931755 window_mean/steps=1.02177654e-05/937302
+trial=3 pilot_ratios=5.36765238/7.50681683 active=0 pilot_steps=929720 off_mean/steps=1.02613087e-05/930137 window_mean/steps=1.02656594e-05/937043
+trial=4 pilot_ratios=5.12193911/7.06917603 active=0 pilot_steps=931119 off_mean/steps=1.0246012e-05/931909 window_mean/steps=1.02528804e-05/937898
+trial=5 pilot_ratios=6.09944535/5.28505222 active=0 pilot_steps=933035 off_mean/steps=1.02232272e-05/928385 window_mean/steps=1.02137915e-05/933307
+trial=6 pilot_ratios=5.21282318/5.94524114 active=0 pilot_steps=932836 off_mean/steps=1.02268755e-05/929811 window_mean/steps=1.02373775e-05/936256
+trial=7 pilot_ratios=6.22303287/5.43141483 active=0 pilot_steps=932204 off_mean/steps=1.02151626e-05/930063 window_mean/steps=1.0219281e-05/935662
+trial=8 pilot_ratios=5.47729024/5.57288812 active=0 pilot_steps=929267 off_mean/steps=1.02148226e-05/931541 window_mean/steps=1.02074502e-05/936535
+trial=9 pilot_ratios=6.09892895/4.77878572 active=0 pilot_steps=928384 off_mean/steps=1.02284229e-05/930678 window_mean/steps=1.02221871e-05/935798
+trial=10 pilot_ratios=4.94905203/8.35629442 active=0 pilot_steps=931512 off_mean/steps=1.02135224e-05/929609 window_mean/steps=1.02007961e-05/935433
+trial=11 pilot_ratios=9.57190362/4.81766645 active=0 pilot_steps=932050 off_mean/steps=1.02369667e-05/928972 window_mean/steps=1.02267392e-05/934027
+trial=12 pilot_ratios=5.25731095/5.55235988 active=0 pilot_steps=930246 off_mean/steps=1.01883933e-05/927812 window_mean/steps=1.01828528e-05/932709
+trial=13 pilot_ratios=4.67203313/8.31471929 active=0 pilot_steps=930085 off_mean/steps=1.0214577e-05/928516 window_mean/steps=1.02233911e-05/935623
+trial=14 pilot_ratios=10.0834901/4.86249427 active=0 pilot_steps=930235 off_mean/steps=1.02625282e-05/930645 window_mean/steps=1.0271754e-05/937422
+trial=15 pilot_ratios=7.95902641/4.51084084 active=0 pilot_steps=929075 off_mean/steps=1.02502693e-05/932568 window_mean/steps=1.02627697e-05/939264
+trial=16 pilot_ratios=5.5514138/5.89680593 active=0 pilot_steps=932911 off_mean/steps=1.02752196e-05/933535 window_mean/steps=1.02622747e-05/940536
+trial=17 pilot_ratios=4.56899761/4.54319374 active=0 pilot_steps=931474 off_mean/steps=1.02217125e-05/928756 window_mean/steps=1.02180922e-05/934245
+trial=18 pilot_ratios=5.98775429/6.13963152 active=0 pilot_steps=935203 off_mean/steps=1.02513318e-05/933485 window_mean/steps=1.02579864e-05/939738
+trial=19 pilot_ratios=7.11976603/4.41717935 active=0 pilot_steps=929344 off_mean/steps=1.02569756e-05/929856 window_mean/steps=1.0255654e-05/936406
+trial=20 pilot_ratios=8.87854282/5.88125511 active=0 pilot_steps=929621 off_mean/steps=1.02664973e-05/931617 window_mean/steps=1.02679814e-05/938003
+trial=21 pilot_ratios=14.5304171/6.20837151 active=0 pilot_steps=929404 off_mean/steps=1.02184507e-05/929007 window_mean/steps=1.02029417e-05/933401
+trial=22 pilot_ratios=6.32911523/5.39950773 active=0 pilot_steps=932480 off_mean/steps=1.02144614e-05/927704 window_mean/steps=1.02159265e-05/932610
+trial=23 pilot_ratios=5.25653948/7.12452401 active=0 pilot_steps=931760 off_mean/steps=1.02310408e-05/929405 window_mean/steps=1.02202942e-05/935546
+trial=24 pilot_ratios=5.56673855/10.6003838 active=0 pilot_steps=933393 off_mean/steps=1.02504292e-05/929974 window_mean/steps=1.02416004e-05/935605
+trial=25 pilot_ratios=5.22476583/5.97094246 active=0 pilot_steps=931379 off_mean/steps=1.02182752e-05/931689 window_mean/steps=1.0244943e-05/937242
+trial=26 pilot_ratios=5.34351397/13.459497 active=0 pilot_steps=929748 off_mean/steps=1.0230004e-05/931514 window_mean/steps=1.02329104e-05/938257
+trial=27 pilot_ratios=9.26340919/5.24597821 active=0 pilot_steps=932468 off_mean/steps=1.02521476e-05/930928 window_mean/steps=1.02524017e-05/937360
+trial=28 pilot_ratios=5.77498313/13.5563118 active=0 pilot_steps=932279 off_mean/steps=1.02734919e-05/932211 window_mean/steps=1.02703173e-05/937683
+trial=29 pilot_ratios=5.40942957/4.57514961 active=0 pilot_steps=929783 off_mean/steps=1.02359836e-05/931988 window_mean/steps=1.02304917e-05/937549
+activated=0/30
+summary off relative_bias=0.000190472598 relative_rmse=0.00225003328 rmse_approx95=[0.00169925627,0.00269032111] mean_steps=930507.6 mse_times_steps=4.71083409
+summary always relative_bias=0.000100540228 relative_rmse=0.00237228014 rmse_approx95=[0.00190123274,0.00276418889] mean_steps=936357.967 mse_times_steps=5.26955398
+summary selected relative_bias=0.000190472598 relative_rmse=0.00225003328 rmse_approx95=[0.00169925627,0.00269032111] mean_steps=1861972.23 mse_times_steps=9.4265133
+
+case=2D mixed source truth=0.0944225592 residual=2.77555756e-17 min_field=7.82872518e-08
+trial=0 pilot_ratios=2.68780341/2.68343199 active=0 pilot_steps=513936 off_mean/steps=0.0946942063/516567 window_mean/steps=0.0947212605/519159
+trial=1 pilot_ratios=2.68351427/2.67481745 active=0 pilot_steps=522093 off_mean/steps=0.094401623/518973 window_mean/steps=0.0940675544/523195
+trial=2 pilot_ratios=2.67573982/2.67440493 active=0 pilot_steps=516329 off_mean/steps=0.093173403/520916 window_mean/steps=0.0930722901/523061
+trial=3 pilot_ratios=2.75435517/2.66676282 active=0 pilot_steps=512846 off_mean/steps=0.0951340253/511912 window_mean/steps=0.0952481706/514983
+trial=4 pilot_ratios=2.75214356/2.67752701 active=0 pilot_steps=517404 off_mean/steps=0.0952484791/516610 window_mean/steps=0.0951341065/520343
+trial=5 pilot_ratios=2.67240424/2.67115507 active=0 pilot_steps=516183 off_mean/steps=0.0943033459/518695 window_mean/steps=0.094125895/522035
+trial=6 pilot_ratios=2.69972066/2.69448529 active=0 pilot_steps=513940 off_mean/steps=0.0948722526/515707 window_mean/steps=0.0951778368/517711
+trial=7 pilot_ratios=2.66876494/2.67191808 active=0 pilot_steps=514870 off_mean/steps=0.094288907/517833 window_mean/steps=0.0944977239/519817
+trial=8 pilot_ratios=2.68559621/2.67563264 active=0 pilot_steps=514287 off_mean/steps=0.0953559014/513105 window_mean/steps=0.0951581238/518128
+trial=9 pilot_ratios=2.67368288/2.66852246 active=0 pilot_steps=517781 off_mean/steps=0.0945845289/513087 window_mean/steps=0.0944163778/516275
+trial=10 pilot_ratios=2.66446927/2.67298453 active=0 pilot_steps=519286 off_mean/steps=0.0959540413/510183 window_mean/steps=0.0958395682/513825
+trial=11 pilot_ratios=2.68648162/2.68793816 active=0 pilot_steps=512696 off_mean/steps=0.0931689675/521178 window_mean/steps=0.0934317746/523600
+trial=12 pilot_ratios=2.69158713/2.67036792 active=0 pilot_steps=513574 off_mean/steps=0.0948814638/515697 window_mean/steps=0.0947952678/519263
+trial=13 pilot_ratios=2.69432933/2.68266204 active=0 pilot_steps=516996 off_mean/steps=0.094531083/516453 window_mean/steps=0.0949196704/517462
+trial=14 pilot_ratios=2.67906741/2.66753704 active=0 pilot_steps=519039 off_mean/steps=0.0929050476/521486 window_mean/steps=0.0931550055/523296
+trial=15 pilot_ratios=2.67792148/2.67662139 active=0 pilot_steps=517464 off_mean/steps=0.0939236666/519208 window_mean/steps=0.0941457066/522071
+trial=16 pilot_ratios=2.69577411/2.66882404 active=0 pilot_steps=513529 off_mean/steps=0.0946383997/516797 window_mean/steps=0.094632467/520161
+trial=17 pilot_ratios=2.68509843/2.6702112 active=0 pilot_steps=520136 off_mean/steps=0.0935072071/521194 window_mean/steps=0.0935806573/523727
+trial=18 pilot_ratios=2.77133833/2.75644551 active=0 pilot_steps=516191 off_mean/steps=0.0940522028/518787 window_mean/steps=0.0939835448/522406
+trial=19 pilot_ratios=2.67393936/2.66985347 active=0 pilot_steps=516633 off_mean/steps=0.0939146824/517133 window_mean/steps=0.0937961763/520142
+trial=20 pilot_ratios=2.67885178/2.67097909 active=0 pilot_steps=516956 off_mean/steps=0.0951821932/515492 window_mean/steps=0.0952612496/518574
+trial=21 pilot_ratios=2.6682296/2.76730806 active=0 pilot_steps=517436 off_mean/steps=0.0940958836/520985 window_mean/steps=0.0940841122/525182
+trial=22 pilot_ratios=2.67430881/2.72795187 active=0 pilot_steps=515701 off_mean/steps=0.0949204109/517842 window_mean/steps=0.0949454368/520635
+trial=23 pilot_ratios=2.67809459/2.7190201 active=0 pilot_steps=525585 off_mean/steps=0.0942946334/519019 window_mean/steps=0.0941898043/522379
+trial=24 pilot_ratios=2.77188876/2.68491366 active=0 pilot_steps=518560 off_mean/steps=0.0950547828/514692 window_mean/steps=0.0947240548/518764
+trial=25 pilot_ratios=2.68580583/2.69419849 active=0 pilot_steps=513824 off_mean/steps=0.0936377611/518826 window_mean/steps=0.0935128891/521845
+trial=26 pilot_ratios=2.68085065/2.67891078 active=0 pilot_steps=513377 off_mean/steps=0.0949672034/511761 window_mean/steps=0.0951121514/513843
+trial=27 pilot_ratios=2.68925914/2.67901638 active=0 pilot_steps=514897 off_mean/steps=0.094311219/518186 window_mean/steps=0.0940493335/521928
+trial=28 pilot_ratios=2.6764409/2.67030334 active=0 pilot_steps=516992 off_mean/steps=0.0963567055/508309 window_mean/steps=0.0961060795/512669
+trial=29 pilot_ratios=2.72747266/2.69731681 active=0 pilot_steps=516867 off_mean/steps=0.0943075549/516274 window_mean/steps=0.0939119297/521139
+activated=0/30
+summary off relative_bias=0.000700753121 relative_rmse=0.00819256371 rmse_approx95=[0.00564169723,0.0101196567] mean_steps=516763.567 mse_times_steps=34.6841888
+summary always relative_bias=0.000395189364 relative_rmse=0.00787856135 rmse_approx95=[0.00589035758,0.0094576501] mean_steps=519920.6 mse_times_steps=32.2723706
+summary selected relative_bias=0.000700753121 relative_rmse=0.00819256371 rmse_approx95=[0.00564169723,0.0101196567] mean_steps=1033277.17 mse_times_steps=69.3516003

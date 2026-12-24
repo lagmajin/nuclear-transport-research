@@ -1,0 +1,6 @@
+Exp086 source control variate
+roots=12000 trials=200 truth=0.03596839655 control_mean=0.03390192118 setup_us=3047.4 reference_residual=2.775557562e-17
+between_source_variance=0.001485683291 between_residual_variance=1.162493074e-06
+random bias=-1.910954075e-05 rmse=0.0003305904747 mean_variance=1.245253959e-07 coverage95=193/200 mean_steps=223849.05 mean_us=9348.446
+control bias=-1.268494457e-06 rmse=2.869946732e-05 mean_variance=8.785980808e-10 coverage95=188/200 mean_steps=223849.05 mean_us=9405.8005
+stratified bias=2.770310964e-06 rmse=2.988443284e-05 mean_variance=8.571583499e-10 coverage95=193/200 mean_steps=223948.445 mean_us=9320.831

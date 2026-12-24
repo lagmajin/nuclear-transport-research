@@ -420,3 +420,10 @@
 - [Exp082](../experiments/082-source-stratification/README.md): 3点源混合の200回反復で RMSE は源の毎回選択 3.657e-4、均等層別 3.194e-5、Neyman 2.633e-5。校正60万履歴は別費用。
 - [Exp083](../experiments/083-window-criterion-sweep/README.md): 閾値と AND/OR を探索。pilot 費用込みの判定は有利な条件を特定できず、別 seed での検証が必要。
 - [Exp084](../experiments/084-cost-aware-stratification/README.md): 期待ステップ数を合わせた費用考慮配分と Neyman の RMSE は 2.12e-5 と 2.13e-5。差は不確実。校正費用は別途必要。
+
+## Exp085–088 — 校正の再現性と停止【完了 2026-12-24】
+
+- [Exp085](../experiments/085-pilot-allocation-sensitivity/README.md): pilot を毎回引き直すと、300履歴/層で MSE×ステップの利得は2.14倍。大きな pilot は費用が支配した。
+- [Exp086](../experiments/086-source-control-variate/README.md): 源の制御変量と層別化はランダム源選択より RMSE を約11倍改善。両者の差は不確実。
+- [Exp087](../experiments/087-window-holdout/README.md): 固定した窓判定を別条件で評価。6条件すべてで判定費用込み指標は off より悪化。
+- [Exp088](../experiments/088-stopping-bias/README.md): 同じ標本で停止すると x=4 の相対 bias は −0.487%。独立 pilot の結果と費用を比較した。

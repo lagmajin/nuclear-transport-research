@@ -1,0 +1,32 @@
+Exp085 repeated independent pilot allocation
+truth=0.0359684 residual=2.77556e-17 trials=200 main_budget=12000
+
+pilot_per_stratum=0 bias=2.4321e-07 rmse=2.93991e-05 mean_conditional_variance=8.30118e-10 mse_over_mean_variance=1.04118 coverage=186/200 Wilson95=[0.885944,0.957848]
+mean_total_steps=223848 mean_pilot_steps=0 mse_times_steps=0.000193473 gain_vs_equal=1 empirical_mse_se=9.33785e-11
+x=2 quota_mean=4000 quota_sd=0
+x=8 quota_mean=4000 quota_sd=0
+x=12 quota_mean=4000 quota_sd=0
+
+pilot_per_stratum=30 bias=-5.29175e-06 rmse=2.81056e-05 mean_conditional_variance=6.03764e-10 mse_over_mean_variance=1.30833 coverage=177/200 Wilson95=[0.833352,0.922137]
+mean_total_steps=176426 mean_pilot_steps=1670.13 mse_times_steps=0.000139363 gain_vs_equal=1.38827 empirical_mse_se=8.14537e-11
+x=2 quota_mean=6930.09 quota_sd=1685.36
+x=8 quota_mean=1216.69 quota_sd=792.36
+x=12 quota_mean=3853.23 quota_sd=1509.49
+
+pilot_per_stratum=300 bias=-6.48021e-07 rmse=2.19416e-05 mean_conditional_variance=5.68069e-10 mse_over_mean_variance=0.847489 coverage=192/200 Wilson95=[0.923067,0.979595]
+mean_total_steps=188148 mean_pilot_steps=16788.8 mse_times_steps=9.05808e-05 gain_vs_equal=2.13592 empirical_mse_se=4.74252e-11
+x=2 quota_mean=7188.24 quota_sd=1016.27
+x=8 quota_mean=1054.66 quota_sd=363.609
+x=12 quota_mean=3757.1 quota_sd=927.232
+
+pilot_per_stratum=3000 bias=1.49092e-06 rmse=2.61467e-05 mean_conditional_variance=6.48058e-10 mse_over_mean_variance=1.05492 coverage=191/200 Wilson95=[0.916702,0.976148]
+mean_total_steps=337141 mean_pilot_steps=167973 mse_times_steps=0.000230486 gain_vs_equal=0.839414 empirical_mse_se=1.21411e-10
+x=2 quota_mean=7457.49 quota_sd=616.786
+x=8 quota_mean=1001.52 quota_sd=186.973
+x=12 quota_mean=3540.99 quota_sd=539.151
+
+pilot_per_stratum=30000 bias=-3.24868e-06 rmse=2.44645e-05 mean_conditional_variance=5.82882e-10 mse_over_mean_variance=1.02681 coverage=190/200 Wilson95=[0.910421,0.972618]
+mean_total_steps=1.84762e+06 mean_pilot_steps=1.67903e+06 mse_times_steps=0.00110582 gain_vs_equal=0.174959 empirical_mse_se=5.58727e-11
+x=2 quota_mean=7486.89 quota_sd=383.481
+x=8 quota_mean=981.925 quota_sd=127.19
+x=12 quota_mean=3531.18 quota_sd=341.067
