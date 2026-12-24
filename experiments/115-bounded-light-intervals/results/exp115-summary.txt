@@ -1,0 +1,112 @@
+Exp115 bounded area-light intervals
+trials=2000 delta=0.05 range=0.537943708
+
+shadow=0 radius=0 reference=0.346247684 reference_tolerance_diff=6.70674627e-12
+n=32 zero_hits=0/2000 mean_hits=32
+ normal coverage=1891/2000 Wilson95=[0.934670267,0.954621644] mean_width=0.0642170728
+ t coverage=1911/2000 Wilson95=[0.945556235,0.963697335] mean_width=0.0668234071
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.258299801
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.416863249
+n=128 zero_hits=0/2000 mean_hits=128
+ normal coverage=1897/2000 Wilson95=[0.937925129,0.95735528] mean_width=0.0320902656
+ t coverage=1902/2000 Wilson95=[0.940644363,0.95962646] mean_width=0.0323989853
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.129149901
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.135089872
+n=512 zero_hits=0/2000 mean_hits=512
+ normal coverage=1904/2000 Wilson95=[0.941733908,0.960533081] mean_width=0.0160476741
+ t coverage=1907/2000 Wilson95=[0.943370307,0.961890931] mean_width=0.0160857736
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0645749504
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0457668056
+n=2048 zero_hits=0/2000 mean_hits=2048
+ normal coverage=1899/2000 Wilson95=[0.939012048,0.958264527] mean_width=0.00801965323
+ t coverage=1899/2000 Wilson95=[0.939012048,0.958264527] mean_width=0.00802439791
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0322874752
+ empirical_bernstein coverage=1999/2000 Wilson95=[0.997173137,0.999911732] mean_width=0.0174872697
+
+shadow=1 radius=0.7 reference=0.241335952 reference_tolerance_diff=5.62772051e-13
+n=32 zero_hits=0/2000 mean_hits=24.6855
+ normal coverage=1892/2000 Wilson95=[0.935212149,0.955077845] mean_width=0.100645367
+ t coverage=1908/2000 Wilson95=[0.943916344,0.962342977] mean_width=0.104730191
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.258299801
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.487396769
+n=128 zero_hits=0/2000 mean_hits=98.895
+ normal coverage=1900/2000 Wilson95=[0.939555891,0.958718766] mean_width=0.0504027302
+ t coverage=1907/2000 Wilson95=[0.943370307,0.961890931] mean_width=0.0508876223
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.129149901
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.162749811
+n=512 zero_hits=0/2000 mean_hits=395.644
+ normal coverage=1912/2000 Wilson95=[0.946103473,0.96414818] mean_width=0.0252315529
+ t coverage=1913/2000 Wilson95=[0.946651024,0.964598712] mean_width=0.0252914562
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0645749504
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0596385334
+n=2048 zero_hits=0/2000 mean_hits=1582.321
+ normal coverage=1902/2000 Wilson95=[0.940644363,0.95962646] mean_width=0.0126191953
+ t coverage=1902/2000 Wilson95=[0.940644363,0.95962646] mean_width=0.0126266612
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0322874752
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.024434617
+
+shadow=2 radius=1.7 reference=0.00202413026 reference_tolerance_diff=2.84461257e-13
+n=32 zero_hits=1358/2000 mean_hits=0.39
+ normal coverage=642/2000 Wilson95=[0.300899192,0.341787111] mean_width=0.00579481853
+ t coverage=642/2000 Wilson95=[0.300899192,0.341787111] mean_width=0.00594468465
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.13126296
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.185105199
+n=128 zero_hits=446/2000 mean_hits=1.5195
+ normal coverage=1553/2000 Wilson95=[0.757722191,0.794217682] mean_width=0.0048139035
+ t coverage=1553/2000 Wilson95=[0.757722191,0.794217682] mean_width=0.0048440566
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0666337724
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0495692926
+n=512 zero_hits=2/2000 mean_hits=6.005
+ normal coverage=1857/2000 Wilson95=[0.916367345,0.938989745] mean_width=0.00313336716
+ t coverage=1858/2000 Wilson95=[0.916902708,0.939452465] mean_width=0.00314049627
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0343215647
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0151866086
+n=2048 zero_hits=0/2000 mean_hits=24.021
+ normal coverage=1855/2000 Wilson95=[0.915297093,0.938063831] mean_width=0.00160859789
+ t coverage=1855/2000 Wilson95=[0.915297093,0.938063831] mean_width=0.00160954959
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0181771783
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.00593530795
+
+shadow=3 radius=1.82 reference=3.24312765e-05 reference_tolerance_diff=3.40866387e-16
+n=32 zero_hits=1987/2000 mean_hits=0.007
+ normal coverage=13/2000 Wilson95=[0.00380259649,0.0110895292] mean_width=0.000100496721
+ t coverage=13/2000 Wilson95=[0.00380259649,0.0110895292] mean_width=0.000103156567
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.129184862
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.177563901
+n=128 zero_hits=1946/2000 mean_hits=0.028
+ normal coverage=54/2000 Wilson95=[0.0207523962,0.0350611305] mean_width=0.000102119814
+ t coverage=54/2000 Wilson95=[0.0207523962,0.0350611305] mean_width=0.000102765626
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0646099404
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0434460592
+n=512 zero_hits=1799/2000 mean_hits=0.107
+ normal coverage=201/2000 Wilson95=[0.0880792332,0.114452488] mean_width=9.65957076e-05
+ t coverage=201/2000 Wilson95=[0.0880792332,0.114452488] mean_width=9.67456871e-05
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0323208989
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0108926937
+n=2048 zero_hits=1312/2000 mean_hits=0.427
+ normal coverage=687/2000 Wilson95=[0.323005811,0.364594225] mean_width=9.09956732e-05
+ t coverage=687/2000 Wilson95=[0.323005811,0.364594225] mean_width=9.10302627e-05
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0161770892
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.00280749524
+
+shadow=4 radius=1.85 reference=0 reference_tolerance_diff=0
+n=32 zero_hits=2000/2000 mean_hits=0
+ normal coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ t coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.129149901
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.177429953
+n=128 zero_hits=2000/2000 mean_hits=0
+ normal coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ t coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0645749504
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0433096734
+n=512 zero_hits=2000/2000 mean_hits=0
+ normal coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ t coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0322874752
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0107638523
+n=2048 zero_hits=2000/2000 mean_hits=0
+ normal coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ t coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0
+ hoeffding coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.0161437376
+ empirical_bernstein coverage=2000/2000 Wilson95=[0.998082953,1] mean_width=0.00268701931

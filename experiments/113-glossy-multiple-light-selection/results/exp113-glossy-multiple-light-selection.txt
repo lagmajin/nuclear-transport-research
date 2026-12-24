@@ -1,0 +1,163 @@
+Exp113 glossy multiple lights, trials=100 roots=1024
+angle=15 exponent=8 shadow=0 truth=1.580301047 ref_difference=0 aware_p=0.01391761017/0.9707306775/0.01535171235
+method=power_area relative_bias=0.0001962924897 relative_bias_se=0.002621949569 relative_rmse=0.02608880728 mean_relative_var=0.000798336198 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=aware_area relative_bias=-0.0001661654783 relative_bias_se=0.001431252102 relative_rmse=0.01424174801 mean_relative_var=0.0001820468307 mean_hits=1024 mean_checks=1024 coverage=92/100
+method=glossy relative_bias=-0.001619920427 relative_bias_se=0.003877742118 relative_rmse=0.03861703836 mean_relative_var=0.001656864836 mean_hits=417.88 mean_checks=417.88 coverage=95/100
+method=power_mis relative_bias=0.00208346503 relative_bias_se=0.002671980908 relative_rmse=0.02666738723 mean_relative_var=0.001092937855 mean_hits=723.25 mean_checks=723.25 coverage=99/100
+method=aware_mis relative_bias=0.002823932002 relative_bias_se=0.002359325534 relative_rmse=0.0236442355 mean_relative_var=0.0005902515268 mean_hits=721.69 mean_checks=721.69 coverage=92/100
+angle=15 exponent=8 shadow=1 truth=0.6382304136 ref_difference=4.440892099e-16 aware_p=0.02805719621/0.9552881904/0.01665461337
+method=power_area relative_bias=-0.009909740494 relative_bias_se=0.005859169706 relative_rmse=0.05913425447 mean_relative_var=0.003662791459 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=aware_area relative_bias=0.004504605897 relative_bias_se=0.004512867163 relative_rmse=0.04512784625 mean_relative_var=0.002127796274 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=glossy relative_bias=0.0001295984617 relative_bias_se=0.007058777263 relative_rmse=0.07023406655 mean_relative_var=0.005345046993 mean_hits=416.93 mean_checks=416.93 coverage=93/100
+method=power_mis relative_bias=-0.01228480186 relative_bias_se=0.005896357995 relative_rmse=0.05994041274 mean_relative_var=0.004267727306 mean_hits=721.93 mean_checks=721.93 coverage=96/100
+method=aware_mis relative_bias=0.0005574048855 relative_bias_se=0.005342127486 relative_rmse=0.05315641995 mean_relative_var=0.003112717711 mean_hits=721.01 mean_checks=721.01 coverage=97/100
+angle=15 exponent=8 shadow=2 truth=0.01723563013 ref_difference=2.038300084e-14 aware_p=0.9116992187/0.0313253012/0.0569754801
+method=power_area relative_bias=-0.020545559 relative_bias_se=0.01329922859 relative_rmse=0.1339111594 mean_relative_var=0.01631084605 mean_hits=1024 mean_checks=1024 coverage=91/100
+method=aware_area relative_bias=0.001179080636 relative_bias_se=0.003070526732 relative_rmse=0.03057409913 mean_relative_var=0.0007593831008 mean_hits=1024 mean_checks=1024 coverage=93/100
+method=glossy relative_bias=0.01653712838 relative_bias_se=0.01712284487 relative_rmse=0.1711708691 mean_relative_var=0.02248765753 mean_hits=417.07 mean_checks=417.07 coverage=91/100
+method=power_mis relative_bias=0.01792314833 relative_bias_se=0.01220785485 relative_rmse=0.1227818371 mean_relative_var=0.01740090173 mean_hits=721.29 mean_checks=721.29 coverage=97/100
+method=aware_mis relative_bias=-0.003440488051 relative_bias_se=0.004670635418 relative_rmse=0.04659941677 mean_relative_var=0.002201594551 mean_hits=719.73 mean_checks=719.73 coverage=95/100
+angle=15 exponent=64 shadow=0 truth=2.596608141 ref_difference=2.531308496e-14 aware_p=0.004229257849/0.9813129108/0.01445783133
+method=power_area relative_bias=-0.002900699103 relative_bias_se=0.006781089961 relative_rmse=0.06753331756 mean_relative_var=0.004646003455 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=aware_area relative_bias=-0.00202655542 relative_bias_se=0.004534004154 relative_rmse=0.04515826724 mean_relative_var=0.002619143869 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=0.001423993607 relative_bias_se=0.002181409197 relative_rmse=0.02175140962 mean_relative_var=0.0005063063197 mean_hits=675.41 mean_checks=675.41 coverage=96/100
+method=power_mis relative_bias=-0.004282188758 relative_bias_se=0.002848464801 relative_rmse=0.02866354063 mean_relative_var=0.001184276816 mean_hits=849.53 mean_checks=849.53 coverage=99/100
+method=aware_mis relative_bias=0.003282290388 relative_bias_se=0.002939961083 relative_rmse=0.02943581452 mean_relative_var=0.0009453994836 mean_hits=849.84 mean_checks=849.84 coverage=96/100
+angle=15 exponent=64 shadow=1 truth=1.63425122 ref_difference=2.775557562e-14 aware_p=0.004233919869/0.9813082488/0.01445783133
+method=power_area relative_bias=-0.01484713764 relative_bias_se=0.009696197636 relative_rmse=0.09761171091 mean_relative_var=0.008956318659 mean_hits=1024 mean_checks=1024 coverage=92/100
+method=aware_area relative_bias=-0.0005942559099 relative_bias_se=0.006464383858 relative_rmse=0.0643225524 mean_relative_var=0.00553984311 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=-0.007028169977 relative_bias_se=0.00365650013 relative_rmse=0.03705434523 mean_relative_var=0.001354036587 mean_hits=674.02 mean_checks=674.02 coverage=92/100
+method=power_mis relative_bias=-0.0004557810798 relative_bias_se=0.005335324754 relative_rmse=0.0530877676 mean_relative_var=0.002588710988 mean_hits=850.68 mean_checks=850.68 coverage=94/100
+method=aware_mis relative_bias=-0.002991824536 relative_bias_se=0.004535446001 relative_rmse=0.04522618474 mean_relative_var=0.002226315451 mean_hits=848.23 mean_checks=848.23 coverage=98/100
+angle=15 exponent=64 shadow=2 truth=5.381411033e-05 ref_difference=2.526863945e-14 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=-0.007060390896 relative_bias_se=0.03238224625 relative_rmse=0.3222766304 mean_relative_var=0.1014589453 mean_hits=1024 mean_checks=1024 coverage=87/100
+method=aware_area relative_bias=-0.006864896387 relative_bias_se=0.008094707559 relative_rmse=0.08083335672 mean_relative_var=0.008097221034 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=-0.11171943 relative_bias_se=0.2310178306 relative_rmse=2.301311756 mean_relative_var=6.072596939 mean_hits=675.86 mean_checks=675.86 coverage=13/100
+method=power_mis relative_bias=-0.07272784072 relative_bias_se=0.04382911208 relative_rmse=0.4421170143 mean_relative_var=0.1803889676 mean_hits=850.33 mean_checks=850.33 coverage=84/100
+method=aware_mis relative_bias=-0.006093162578 relative_bias_se=0.01409954568 relative_rmse=0.1404209681 mean_relative_var=0.01674257568 mean_hits=849.53 mean_checks=849.53 coverage=91/100
+angle=15 exponent=256 shadow=0 truth=3.109015407 ref_difference=6.085798532e-12 aware_p=0.00421686747/0.9813253012/0.01445783133
+method=power_area relative_bias=-0.0006767316179 relative_bias_se=0.01460301391 relative_rmse=0.1452997298 mean_relative_var=0.01706592383 mean_hits=1024 mean_checks=1024 coverage=89/100
+method=aware_area relative_bias=-0.004160070395 relative_bias_se=0.01088612298 relative_rmse=0.1083954144 mean_relative_var=0.01054749682 mean_hits=1024 mean_checks=1024 coverage=93/100
+method=glossy relative_bias=-0.0004632413219 relative_bias_se=0.001748982597 relative_rmse=0.01740832171 mean_relative_var=0.0002453423843 mean_hits=818.31 mean_checks=818.31 coverage=95/100
+method=power_mis relative_bias=0.001157109811 relative_bias_se=0.002978958301 relative_rmse=0.02966283814 mean_relative_var=0.001207036197 mean_hits=922.22 mean_checks=922.22 coverage=99/100
+method=aware_mis relative_bias=-0.001502042766 relative_bias_se=0.003334315561 relative_rmse=0.033210006 mean_relative_var=0.001105068316 mean_hits=920.79 mean_checks=920.79 coverage=93/100
+angle=15 exponent=256 shadow=1 truth=2.622460174 ref_difference=3.304023721e-13 aware_p=0.00421686747/0.9813253012/0.01445783133
+method=power_area relative_bias=0.0174463726 relative_bias_se=0.01640206233 relative_rmse=0.1641283435 mean_relative_var=0.02330413842 mean_hits=1024 mean_checks=1024 coverage=98/100
+method=aware_area relative_bias=-0.00503277377 relative_bias_se=0.011655258 relative_rmse=0.1160775072 mean_relative_var=0.0139166661 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=glossy relative_bias=0.0007198274442 relative_bias_se=0.002115891373 relative_rmse=0.02106515572 mean_relative_var=0.000466627731 mean_hits=818.18 mean_checks=818.18 coverage=97/100
+method=power_mis relative_bias=-0.001483096492 relative_bias_se=0.004134980763 relative_rmse=0.0411692616 mean_relative_var=0.001661426558 mean_hits=922.42 mean_checks=922.42 coverage=95/100
+method=aware_mis relative_bias=-0.002554945864 relative_bias_se=0.003529178437 relative_rmse=0.03520770785 mean_relative_var=0.001554571129 mean_hits=921.96 mean_checks=921.96 coverage=97/100
+angle=15 exponent=256 shadow=2 truth=4.139668177e-13 ref_difference=2.524354897e-28 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=-0.7602226994 relative_bias_se=0.02053930935 relative_rmse=0.7872121774 mean_relative_var=0.04420478425 mean_hits=1024 mean_checks=1024 coverage=15/100
+method=aware_area relative_bias=-0.748485581 relative_bias_se=0.006272720399 relative_rmse=0.7510832311 mean_relative_var=0.004005710626 mean_hits=1024 mean_checks=1024 coverage=0/100
+method=glossy relative_bias=-1 relative_bias_se=0 relative_rmse=1 mean_relative_var=0 mean_hits=819.09 mean_checks=819.09 coverage=0/100
+method=power_mis relative_bias=-0.7915135798 relative_bias_se=0.02351384129 relative_rmse=0.8253671423 mean_relative_var=0.0628276137 mean_hits=920.64 mean_checks=920.64 coverage=21/100
+method=aware_mis relative_bias=-0.7572621552 relative_bias_se=0.008102849723 relative_rmse=0.761541813 mean_relative_var=0.007491637196 mean_hits=922.85 mean_checks=922.85 coverage=0/100
+angle=35 exponent=8 shadow=0 truth=0.6193409239 ref_difference=8.269163132e-12 aware_p=0.08248756006/0.9030505075/0.01446193248
+method=power_area relative_bias=0.005421953941 relative_bias_se=0.003164446398 relative_rmse=0.03194927173 mean_relative_var=0.001283513604 mean_hits=1024 mean_checks=1024 coverage=100/100
+method=aware_area relative_bias=0.0008447205903 relative_bias_se=0.002477815811 relative_rmse=0.02466842316 mean_relative_var=0.0006197431051 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=-0.01292928848 relative_bias_se=0.007040486827 relative_rmse=0.07123512843 mean_relative_var=0.005212648003 mean_hits=276.99 mean_checks=276.99 coverage=93/100
+method=power_mis relative_bias=0.003000960421 relative_bias_se=0.00467791381 relative_rmse=0.04664129766 mean_relative_var=0.002153223565 mean_hits=651.11 mean_checks=651.11 coverage=97/100
+method=aware_mis relative_bias=-0.003768413307 relative_bias_se=0.003711305497 relative_rmse=0.03711880924 mean_relative_var=0.001406779175 mean_hits=649.72 mean_checks=649.72 coverage=95/100
+angle=35 exponent=8 shadow=1 truth=0.3746383075 ref_difference=8.270106822e-12 aware_p=0.1293341632/0.8562014497/0.0144643871
+method=power_area relative_bias=-5.419698214e-05 relative_bias_se=0.005554193274 relative_rmse=0.05526355188 mean_relative_var=0.003404494 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=aware_area relative_bias=0.003603165352 relative_bias_se=0.004292904348 relative_rmse=0.04286556365 mean_relative_var=0.002218917703 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=glossy relative_bias=0.001513795462 relative_bias_se=0.009198679589 relative_rmse=0.09153822419 mean_relative_var=0.008698901699 mean_hits=277.62 mean_checks=277.62 coverage=95/100
+method=power_mis relative_bias=-0.0006076673673 relative_bias_se=0.006836513452 relative_rmse=0.06802516418 mean_relative_var=0.004823998497 mean_hits=652.87 mean_checks=652.87 coverage=92/100
+method=aware_mis relative_bias=0.006518340464 relative_bias_se=0.005805849838 relative_rmse=0.05813407008 mean_relative_var=0.003697007704 mean_hits=652.37 mean_checks=652.37 coverage=97/100
+angle=35 exponent=8 shadow=2 truth=0.05135162189 ref_difference=5.003983339e-13 aware_p=0.9541945427/0.0313253012/0.01448015611
+method=power_area relative_bias=0.01003830926 relative_bias_se=0.0114019684 relative_rmse=0.1138914005 mean_relative_var=0.0141657256 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=aware_area relative_bias=-0.001201805882 relative_bias_se=0.002004006155 relative_rmse=0.01997579444 mean_relative_var=0.0003451007879 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=glossy relative_bias=-0.006799906992 relative_bias_se=0.007831616665 relative_rmse=0.078219732 mean_relative_var=0.006088667256 mean_hits=277.64 mean_checks=277.64 coverage=93/100
+method=power_mis relative_bias=0.002013348704 relative_bias_se=0.01002916684 relative_rmse=0.09980925873 mean_relative_var=0.008340354524 mean_hits=653.48 mean_checks=653.48 coverage=94/100
+method=aware_mis relative_bias=0.0013561952 relative_bias_se=0.003674382357 relative_rmse=0.03658478851 mean_relative_var=0.001210501315 mean_hits=652.09 mean_checks=652.09 coverage=94/100
+angle=35 exponent=64 shadow=0 truth=0.1087114144 ref_difference=1.103284131e-14 aware_p=0.7461253566/0.2394168121/0.01445783133
+method=power_area relative_bias=0.0004888402224 relative_bias_se=0.0136919827 relative_rmse=0.1362343848 mean_relative_var=0.01957688419 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=aware_area relative_bias=0.001057750976 relative_bias_se=0.00739863405 relative_rmse=0.07362307812 mean_relative_var=0.004885736388 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=glossy relative_bias=0.01513401171 relative_bias_se=0.01088617779 relative_rmse=0.1093682593 mean_relative_var=0.01191078545 mean_hits=228.33 mean_checks=228.33 coverage=94/100
+method=power_mis relative_bias=-0.00228855146 relative_bias_se=0.007854223907 relative_rmse=0.07818204367 mean_relative_var=0.005268979578 mean_hits=623.21 mean_checks=623.21 coverage=97/100
+method=aware_mis relative_bias=-0.002270151575 relative_bias_se=0.008566619118 relative_rmse=0.08526700966 mean_relative_var=0.006067640216 mean_hits=624.65 mean_checks=624.65 coverage=93/100
+angle=35 exponent=64 shadow=1 truth=0.1077960124 ref_difference=2.036149027e-13 aware_p=0.747338544/0.2382036247/0.01445783133
+method=power_area relative_bias=-0.008713683646 relative_bias_se=0.01366530586 relative_rmse=0.1362470041 mean_relative_var=0.01961361431 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=aware_area relative_bias=0.000748182694 relative_bias_se=0.006261038873 relative_rmse=0.0623010429 mean_relative_var=0.005106068654 mean_hits=1024 mean_checks=1024 coverage=98/100
+method=glossy relative_bias=0.00381098331 relative_bias_se=0.01014805838 relative_rmse=0.1010437994 mean_relative_var=0.01150348415 mean_hits=227.78 mean_checks=227.78 coverage=95/100
+method=power_mis relative_bias=0.005627914657 relative_bias_se=0.007573871812 relative_rmse=0.07556893086 mean_relative_var=0.005374257224 mean_hits=628.96 mean_checks=628.96 coverage=95/100
+method=aware_mis relative_bias=-0.01009940524 relative_bias_se=0.008566336407 relative_rmse=0.08583022667 mean_relative_var=0.005927867019 mean_hits=624.04 mean_checks=624.04 coverage=88/100
+angle=35 exponent=64 shadow=2 truth=0.07718413083 ref_difference=7.494005416e-16 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=0.02416696937 relative_bias_se=0.01886054824 relative_rmse=0.1892098045 mean_relative_var=0.03863738323 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=aware_area relative_bias=0.002773024446 relative_bias_se=0.005341926991 relative_rmse=0.05322379053 mean_relative_var=0.002425166009 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=glossy relative_bias=-0.00912375906 relative_bias_se=0.006674745911 relative_rmse=0.06703666194 mean_relative_var=0.003570251468 mean_hits=225.74 mean_checks=225.74 coverage=91/100
+method=power_mis relative_bias=0.01214192967 relative_bias_se=0.007673675959 relative_rmse=0.07731152194 mean_relative_var=0.006672017708 mean_hits=629.29 mean_checks=629.29 coverage=94/100
+method=aware_mis relative_bias=-0.005761001476 relative_bias_se=0.004919469135 relative_rmse=0.04928595762 mean_relative_var=0.002505055077 mean_hits=625.57 mean_checks=625.57 coverage=95/100
+angle=35 exponent=256 shadow=0 truth=0.02486525012 ref_difference=3.755294686e-13 aware_p=0.9542142421/0.03132792653/0.01445783133
+method=power_area relative_bias=-0.0448253499 relative_bias_se=0.04367426603 relative_rmse=0.4368592701 mean_relative_var=0.1701096018 mean_hits=1024 mean_checks=1024 coverage=84/100
+method=aware_area relative_bias=-0.005216493565 relative_bias_se=0.0117976809 relative_rmse=0.1175012936 mean_relative_var=0.01608808372 mean_hits=1024 mean_checks=1024 coverage=98/100
+method=glossy relative_bias=0.03597316647 relative_bias_se=0.01018926973 relative_rmse=0.1075749471 mean_relative_var=0.01412427009 mean_hits=70.79 mean_checks=70.79 coverage=99/100
+method=power_mis relative_bias=-0.005324133476 relative_bias_se=0.01492822302 relative_rmse=0.1486293336 mean_relative_var=0.0239959092 mean_hits=544.41 mean_checks=544.41 coverage=93/100
+method=aware_mis relative_bias=0.00706593667 relative_bias_se=0.01114273616 relative_rmse=0.1110937613 mean_relative_var=0.01278068204 mean_hits=545.26 mean_checks=545.26 coverage=95/100
+angle=35 exponent=256 shadow=1 truth=0.0248652501 ref_difference=3.613225691e-11 aware_p=0.9542142421/0.03132792653/0.01445783133
+method=power_area relative_bias=0.01205650751 relative_bias_se=0.04621203896 relative_rmse=0.4599620216 mean_relative_var=0.1929989063 mean_hits=1024 mean_checks=1024 coverage=81/100
+method=aware_area relative_bias=-0.003972803862 relative_bias_se=0.01136662856 relative_rmse=0.1131662821 mean_relative_var=0.01609085877 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=glossy relative_bias=0.01716334913 relative_bias_se=0.01118752856 relative_rmse=0.1126299218 mean_relative_var=0.01388091451 mean_hits=69.52 mean_checks=69.52 coverage=95/100
+method=power_mis relative_bias=-0.02033530373 relative_bias_se=0.01488245594 relative_rmse=0.1494683463 mean_relative_var=0.02375019083 mean_hits=546.44 mean_checks=546.44 coverage=96/100
+method=aware_mis relative_bias=-0.006049943424 relative_bias_se=0.01000509222 relative_rmse=0.09973307863 mean_relative_var=0.01256633166 mean_hits=547.49 mean_checks=547.49 coverage=97/100
+angle=35 exponent=256 shadow=2 truth=0.02486200131 ref_difference=1.37737044e-14 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=0.03371609841 relative_bias_se=0.04633946263 relative_rmse=0.4623029409 mean_relative_var=0.2048007984 mean_hits=1024 mean_checks=1024 coverage=84/100
+method=aware_area relative_bias=0.00975311826 relative_bias_se=0.01226235052 relative_rmse=0.1223980477 mean_relative_var=0.01613920062 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=0.001376007816 relative_bias_se=0.01301210936 relative_rmse=0.1294761654 mean_relative_var=0.01367436453 mean_hits=68.45 mean_checks=68.45 coverage=91/100
+method=power_mis relative_bias=0.01635265217 relative_bias_se=0.01464741872 relative_rmse=0.1466545256 mean_relative_var=0.02462836674 mean_hits=546.16 mean_checks=546.16 coverage=96/100
+method=aware_mis relative_bias=0.006976792227 relative_bias_se=0.0117315318 relative_rmse=0.1169355833 mean_relative_var=0.01278451762 mean_hits=546.74 mean_checks=546.74 coverage=94/100
+angle=55 exponent=8 shadow=0 truth=0.1330326933 ref_difference=9.93649607e-15 aware_p=0.4313814727/0.5541606959/0.01445783133
+method=power_area relative_bias=0.00287210792 relative_bias_se=0.004745517418 relative_rmse=0.04730457298 mean_relative_var=0.00280095904 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=aware_area relative_bias=-0.0004063087753 relative_bias_se=0.002837086045 relative_rmse=0.02823157368 mean_relative_var=0.0009410377607 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=-0.00245182412 relative_bias_se=0.01308290362 relative_rmse=0.1301963356 mean_relative_var=0.01760798973 mean_hits=184.05 mean_checks=184.05 coverage=94/100
+method=power_mis relative_bias=-0.005330667227 relative_bias_se=0.005323772799 relative_rmse=0.05323841787 mean_relative_var=0.002935772936 mean_hits=602.65 mean_checks=602.65 coverage=98/100
+method=aware_mis relative_bias=0.009090210517 relative_bias_se=0.004887175265 relative_rmse=0.04946913838 mean_relative_var=0.002341308111 mean_hits=604.93 mean_checks=604.93 coverage=94/100
+angle=55 exponent=8 shadow=1 truth=0.1147672375 ref_difference=5.329070518e-15 aware_p=0.4876609346/0.4978812341/0.01445783133
+method=power_area relative_bias=-0.006567943685 relative_bias_se=0.007459899089 relative_rmse=0.07451508057 mean_relative_var=0.003834894527 mean_hits=1024 mean_checks=1024 coverage=90/100
+method=aware_area relative_bias=0.005345363752 relative_bias_se=0.003630398301 relative_rmse=0.03651537079 mean_relative_var=0.001519556506 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=glossy relative_bias=0.00328145726 relative_bias_se=0.01442969036 relative_rmse=0.1436111012 mean_relative_var=0.01832052069 mean_hits=184.46 mean_checks=184.46 coverage=95/100
+method=power_mis relative_bias=0.0132905503 relative_bias_se=0.00547662675 relative_rmse=0.05608911965 mean_relative_var=0.003981689106 mean_hits=604.01 mean_checks=604.01 coverage=96/100
+method=aware_mis relative_bias=0.003877600264 relative_bias_se=0.006081793833 relative_rmse=0.06063719312 mean_relative_var=0.003284140355 mean_hits=603.01 mean_checks=603.01 coverage=93/100
+angle=55 exponent=8 shadow=2 truth=0.05883020877 ref_difference=1.734723476e-16 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=0.009779381108 relative_bias_se=0.0115908989 relative_rmse=0.1157418727 mean_relative_var=0.01181656217 mean_hits=1024 mean_checks=1024 coverage=93/100
+method=aware_area relative_bias=-0.001031327487 relative_bias_se=0.001107189886 relative_rmse=0.01106457009 mean_relative_var=0.0001475796964 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=glossy relative_bias=-0.0002427006499 relative_bias_se=0.006932137886 relative_rmse=0.06897432809 mean_relative_var=0.005088289431 mean_hits=183.83 mean_checks=183.83 coverage=94/100
+method=power_mis relative_bias=0.001995631476 relative_bias_se=0.008358936559 relative_rmse=0.08319430728 mean_relative_var=0.007153690996 mean_hits=607.37 mean_checks=607.37 coverage=94/100
+method=aware_mis relative_bias=-0.0006731572036 relative_bias_se=0.002945725931 relative_rmse=0.02931733217 mean_relative_var=0.0009088422066 mean_hits=604.03 mean_checks=604.03 coverage=95/100
+angle=55 exponent=64 shadow=0 truth=0.1747661886 ref_difference=1.667554983e-12 aware_p=0.9542167526/0.03132541603/0.01445783133
+method=power_area relative_bias=0.01628390806 relative_bias_se=0.01076583534 relative_rmse=0.1083493586 mean_relative_var=0.01381017709 mean_hits=1024 mean_checks=1024 coverage=98/100
+method=aware_area relative_bias=0.0008522700669 relative_bias_se=0.001899647776 relative_rmse=0.01892046167 mean_relative_var=0.0003006148034 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=glossy relative_bias=0.003479461628 relative_bias_se=0.003251398223 relative_rmse=0.03253757986 mean_relative_var=0.0008092853306 mean_hits=565.91 mean_checks=565.91 coverage=91/100
+method=power_mis relative_bias=-0.00367116463 relative_bias_se=0.004230890678 relative_rmse=0.0422566043 mean_relative_var=0.002127005897 mean_hits=793.04 mean_checks=793.04 coverage=95/100
+method=aware_mis relative_bias=0.0003943225065 relative_bias_se=0.002210687096 relative_rmse=0.0219995931 mean_relative_var=0.0004550990508 mean_hits=793.53 mean_checks=793.53 coverage=93/100
+angle=55 exponent=64 shadow=1 truth=0.1747661885 ref_difference=5.155376126e-12 aware_p=0.9542167527/0.03132541602/0.01445783133
+method=power_area relative_bias=-0.01927825858 relative_bias_se=0.01164605803 relative_rmse=0.1174695167 mean_relative_var=0.01319004495 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=aware_area relative_bias=-0.002219371241 relative_bias_se=0.001614952355 relative_rmse=0.01622111736 mean_relative_var=0.0002992181921 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=glossy relative_bias=0.0001245658202 relative_bias_se=0.002745023188 relative_rmse=0.02731291992 mean_relative_var=0.0008103813135 mean_hits=563.96 mean_checks=563.96 coverage=95/100
+method=power_mis relative_bias=0.0002531944837 relative_bias_se=0.004728375635 relative_rmse=0.04704742486 mean_relative_var=0.002133306382 mean_hits=792.88 mean_checks=792.88 coverage=97/100
+method=aware_mis relative_bias=-0.0008553151606 relative_bias_se=0.001957363028 relative_rmse=0.01949428882 mean_relative_var=0.0004545954816 mean_hits=794.19 mean_checks=794.19 coverage=98/100
+angle=55 exponent=64 shadow=2 truth=0.1747660507 ref_difference=2.498001805e-16 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=-0.006473805098 relative_bias_se=0.01106089963 relative_rmse=0.1102448035 mean_relative_var=0.01338208546 mean_hits=1024 mean_checks=1024 coverage=94/100
+method=aware_area relative_bias=0.0004032227545 relative_bias_se=0.001871419178 relative_rmse=0.01862475109 mean_relative_var=0.0003004661964 mean_hits=1024 mean_checks=1024 coverage=92/100
+method=glossy relative_bias=0.002301439107 relative_bias_se=0.002527729551 relative_rmse=0.02525567013 mean_relative_var=0.0008091909274 mean_hits=565.51 mean_checks=565.51 coverage=98/100
+method=power_mis relative_bias=-0.006460384495 relative_bias_se=0.00499843199 relative_rmse=0.05015161494 mean_relative_var=0.00212444199 mean_hits=793.23 mean_checks=793.23 coverage=90/100
+method=aware_mis relative_bias=0.001509388272 relative_bias_se=0.00187570393 relative_rmse=0.01872395554 mean_relative_var=0.0004551404503 mean_hits=793.81 mean_checks=793.81 coverage=99/100
+angle=55 exponent=256 shadow=0 truth=0.2171650693 ref_difference=5.551115123e-17 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=0.02126585895 relative_bias_se=0.01783980362 relative_rmse=0.1787731453 mean_relative_var=0.03495767957 mean_hits=1024 mean_checks=1024 coverage=96/100
+method=aware_area relative_bias=-0.0004902578127 relative_bias_se=0.004524001839 relative_rmse=0.04501591968 mean_relative_var=0.002119894281 mean_hits=1024 mean_checks=1024 coverage=93/100
+method=glossy relative_bias=0.0005528550368 relative_bias_se=0.00202902794 relative_rmse=0.02019614152 mean_relative_var=0.0003712553525 mean_hits=744.79 mean_checks=744.79 coverage=93/100
+method=power_mis relative_bias=-0.003206261652 relative_bias_se=0.004190175174 relative_rmse=0.04181482207 mean_relative_var=0.001534547055 mean_hits=883.31 mean_checks=883.31 coverage=95/100
+method=aware_mis relative_bias=-0.001115933218 relative_bias_se=0.002862273023 relative_rmse=0.02850111202 mean_relative_var=0.0007450606563 mean_hits=885.13 mean_checks=885.13 coverage=92/100
+angle=55 exponent=256 shadow=1 truth=0.2171650693 ref_difference=5.551115123e-17 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=0.01763304945 relative_bias_se=0.02016485329 relative_rmse=0.2014111068 mean_relative_var=0.03482309315 mean_hits=1024 mean_checks=1024 coverage=89/100
+method=aware_area relative_bias=0.003214016049 relative_bias_se=0.004861516039 relative_rmse=0.04847813301 mean_relative_var=0.002118058431 mean_hits=1024 mean_checks=1024 coverage=97/100
+method=glossy relative_bias=-0.002080341347 relative_bias_se=0.001905548515 relative_rmse=0.01907375735 mean_relative_var=0.0003723372805 mean_hits=743.13 mean_checks=743.13 coverage=96/100
+method=power_mis relative_bias=0.004517817597 relative_bias_se=0.00335915121 relative_rmse=0.03372708799 mean_relative_var=0.001538446156 mean_hits=881.59 mean_checks=881.59 coverage=97/100
+method=aware_mis relative_bias=-0.001508725759 relative_bias_se=0.002933540375 relative_rmse=0.02922732468 mean_relative_var=0.0007457757508 mean_hits=885.95 mean_checks=885.95 coverage=95/100
+angle=55 exponent=256 shadow=2 truth=0.2171650693 ref_difference=5.551115123e-17 aware_p=0.9542168675/0.0313253012/0.01445783133
+method=power_area relative_bias=-0.01317879148 relative_bias_se=0.01771492175 relative_rmse=0.1767532386 mean_relative_var=0.03322388736 mean_hits=1024 mean_checks=1024 coverage=95/100
+method=aware_area relative_bias=-0.001433764375 relative_bias_se=0.005134238785 relative_rmse=0.05110514713 mean_relative_var=0.00210871709 mean_hits=1024 mean_checks=1024 coverage=93/100
+method=glossy relative_bias=0.004985795965 relative_bias_se=0.001995634688 relative_rmse=0.02047269851 mean_relative_var=0.0003682157347 mean_hits=748.25 mean_checks=748.25 coverage=93/100
+method=power_mis relative_bias=-0.001878948668 relative_bias_se=0.004314564156 relative_rmse=0.04297047091 mean_relative_var=0.001536129447 mean_hits=883.71 mean_checks=883.71 coverage=95/100
+method=aware_mis relative_bias=-0.001494653505 relative_bias_se=0.002741273559 relative_rmse=0.02731624939 mean_relative_var=0.0007467646143 mean_hits=885.8 mean_checks=885.8 coverage=93/100

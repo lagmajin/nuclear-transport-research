@@ -1,0 +1,32 @@
+Exp081 variance estimator variability
+B=40 H=100000 reference_residual=2.77556e-17
+
+x=4 method=off relative_variance=0.0314108 kurtosis_est=29064.9 max_abs_error=101.644
+group_n=100000 independent_groups=40 observed_variance_cv=0.535245 plugin_cv=0.53911
+group_n=500000 independent_groups=8 observed_variance_cv=0.239305 plugin_cv=0.241097
+group_n=1000000 independent_groups=4 observed_variance_cv=0.155787 plugin_cv=0.170481
+
+x=4 method=window relative_variance=0.0296277 kurtosis_est=947.676 max_abs_error=28.3193
+group_n=100000 independent_groups=40 observed_variance_cv=0.107781 plugin_cv=0.0972973
+group_n=500000 independent_groups=8 observed_variance_cv=0.0557613 plugin_cv=0.0435127
+group_n=1000000 independent_groups=4 observed_variance_cv=0.0350149 plugin_cv=0.0307681
+
+x=8 method=off relative_variance=0.388622 kurtosis_est=429.774 max_abs_error=70.8836
+group_n=100000 independent_groups=40 observed_variance_cv=0.0633201 plugin_cv=0.0654808
+group_n=500000 independent_groups=8 observed_variance_cv=0.0220604 plugin_cv=0.0292839
+group_n=1000000 independent_groups=4 observed_variance_cv=0.00505098 plugin_cv=0.0207069
+
+x=8 method=window relative_variance=0.321082 kurtosis_est=40.5916 max_abs_error=20.6477
+group_n=100000 independent_groups=40 observed_variance_cv=0.0208145 plugin_cv=0.0198976
+group_n=500000 independent_groups=8 observed_variance_cv=0.00908267 plugin_cv=0.00889849
+group_n=1000000 independent_groups=4 observed_variance_cv=0.00500968 plugin_cv=0.00629218
+
+x=12 method=off relative_variance=0.017449 kurtosis_est=1512.44 max_abs_error=25.0919
+group_n=100000 independent_groups=40 observed_variance_cv=0.141562 plugin_cv=0.122941
+group_n=500000 independent_groups=8 observed_variance_cv=0.0610645 plugin_cv=0.0549807
+group_n=1000000 independent_groups=4 observed_variance_cv=0.0264841 plugin_cv=0.0388772
+
+x=12 method=window relative_variance=0.0170759 kurtosis_est=837.603 max_abs_error=19.5607
+group_n=100000 independent_groups=40 observed_variance_cv=0.0980435 plugin_cv=0.091466
+group_n=500000 independent_groups=8 observed_variance_cv=0.03781 plugin_cv=0.0409048
+group_n=1000000 independent_groups=4 observed_variance_cv=0.016775 plugin_cv=0.0289241

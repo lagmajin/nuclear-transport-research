@@ -1,0 +1,72 @@
+main.cpp
+Exp069: cheap activation criterion for the RR/splitting window
+window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=30
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- 3D xyz periodic barrier x=6 m=26 ---
+  T_src=9.9489e-04, var_th=4.0046e-07, rho(m_cert)=9.2825e-01, min q=2.6266e-02, support failures=0, never sd=0.0007 z=0.064, always sd=0.001 z=0.406
+  pilot maxW/T_ref: 13.787, 24.600 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.209e-05 | 1.00 |
+| always | 9.54e-06 | 1.27 |
+| pilot criterion | 1.69e-05 | 0.71 |
+| rho criterion | 1.21e-05 | 1.00 |
+
+--- 3D xyz periodic barrier x=6 m=28 ---
+  T_src=9.9489e-04, var_th=2.2115e-07, rho(m_cert)=9.1495e-01, min q=2.6800e-02, support failures=0, never sd=0.0005 z=-0.515, always sd=0.000 z=-0.053
+  pilot maxW/T_ref: 10.345, 8.380 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 6.149e-06 | 1.00 |
+| always | 5.92e-06 | 1.04 |
+| pilot criterion | 8.60e-06 | 0.71 |
+| rho criterion | 6.15e-06 | 1.00 |
+
+--- 3D xyz periodic barrier x=10 m=26 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=-0.351
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 9.36e-06 | 1.08 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- 3D xyz periodic barrier x=10 m=28 ---
+  T_src=9.9488e-04, var_th=2.2113e-07, rho(m_cert)=9.1483e-01, min q=2.6800e-02, support failures=0, never sd=0.0005 z=0.355, always sd=0.000 z=0.403
+  pilot maxW/T_ref: 8.093, 9.327 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 6.803e-06 | 1.00 |
+| always | 5.91e-06 | 1.15 |
+| pilot criterion | 9.53e-06 | 0.71 |
+| rho criterion | 6.80e-06 | 1.00 |
+
+--- 3D xyz periodic barrier x=14 m=26 ---
+  T_src=9.9627e-04, var_th=4.5741e-07, rho(m_cert)=9.3671e-01, min q=2.7197e-02, support failures=0, never sd=0.0006 z=0.115, always sd=0.001 z=0.902
+  pilot maxW/T_ref: 41.029, 24.901 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: yes
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.150e-05 | 1.00 |
+| always | 1.09e-05 | 1.05 |
+| pilot criterion | 1.61e-05 | 0.71 |
+| rho criterion | 1.09e-05 | 1.05 |
+
+--- 3D xyz periodic barrier x=14 m=28 ---
+  T_src=9.9627e-04, var_th=2.4791e-07, rho(m_cert)=9.2319e-01, min q=2.7211e-02, support failures=0, never sd=0.0005 z=-0.432, always sd=0.000 z=-0.106
+  pilot maxW/T_ref: 20.967, 15.130 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 6.548e-06 | 1.00 |
+| always | 6.42e-06 | 1.02 |
+| pilot criterion | 9.18e-06 | 0.71 |
+| rho criterion | 6.55e-06 | 1.00 |
+
+=== notes ===
+- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the
+  pilot cost (2 x 10000 histories) is charged to its var*cost.
+- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is
+  already computed by the stopping certificate, so it costs nothing extra.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.

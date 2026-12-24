@@ -1,0 +1,112 @@
+Exp123 unoccluded control variate
+full_exact=0.554126424 quadrature_error=-1.110223025e-16 setup_us=0.9 trials=300
+
+center=0 radius=0.03 truth=0.5539014746 blocked_integral=0.0002249493864 ref_diff=0
+n=64 method=direct bias=-2.459444344e-05 rmse=0.03313336079 mean_se=0.03508064927 coverage=286/300 zero_se=0 mean_hits=0.003333333333 mean_us=1.004333333
+n=64 method=control bias=0.0001586646429 rmse=0.00115710024 mean_se=6.628474346e-05 coverage=1/300 zero_se=299 mean_hits=0.003333333333 mean_us=0.9723333333
+n=64 method=blocked bias=3.35300215e-10 rmse=3.702540811e-09 mean_se=3.632653354e-09 coverage=277/300 zero_se=0 mean_hits=64 mean_us=1.836333333
+n=512 method=direct bias=0.0005422741269 rmse=0.01258778703 mean_se=0.01236124296 coverage=285/300 zero_se=0 mean_hits=0.1166666667 mean_us=4.367
+n=512 method=control bias=-6.511233541e-05 rmse=0.0008745926647 mean_se=0.000275462259 coverage=32/300 zero_se=268 mean_hits=0.1166666667 mean_us=3.941333333
+n=512 method=blocked bias=-4.707537508e-11 rmse=1.271557215e-09 mean_se=1.290947408e-09 coverage=287/300 zero_se=0 mean_hits=512 mean_us=10.97233333
+n=4096 method=direct bias=0.0001364125537 rmse=0.004510874729 mean_se=0.00437502934 coverage=282/300 zero_se=0 mean_hits=0.73 mean_us=47.01833333
+n=4096 method=control bias=-1.919279056e-06 rmse=0.0002716029832 mean_se=0.0001861151772 coverage=155/300 zero_se=145 mean_hits=0.73 mean_us=39.56533333
+n=4096 method=blocked bias=1.134590459e-11 rmse=4.229792883e-10 mean_se=4.565295588e-10 coverage=289/300 zero_se=0 mean_hits=4096 mean_us=113.801
+
+center=0 radius=0.1 truth=0.5516326584 blocked_integral=0.002493765586 ref_diff=4.744468707e-16
+n=64 method=direct bias=-0.001733582205 rmse=0.03399305363 mean_se=0.03479933265 coverage=282/300 zero_se=0 mean_hits=0.13 mean_us=1.016333333
+n=64 method=control bias=-8.564759016e-05 rmse=0.007055891285 mean_se=0.002500417073 coverage=37/300 zero_se=263 mean_hits=0.13 mean_us=0.9553333333
+n=64 method=blocked bias=3.964972962e-09 rmse=4.751415352e-07 mean_se=4.489718414e-07 coverage=277/300 zero_se=0 mean_hits=64 mean_us=1.826666667
+n=512 method=direct bias=0.0001145552511 rmse=0.01262526812 mean_se=0.01235585375 coverage=285/300 zero_se=0 mean_hits=1.066666667 mean_us=5.264666667
+n=512 method=control bias=-0.0001520522579 rmse=0.002520301447 mean_se=0.001996325597 coverage=192/300 zero_se=108 mean_hits=1.066666667 mean_us=4.504666667
+n=512 method=blocked bias=-2.742938775e-09 rmse=1.560858423e-07 mean_se=1.585908811e-07 coverage=287/300 zero_se=0 mean_hits=512 mean_us=12.71033333
+n=4096 method=direct bias=-0.0001671362603 rmse=0.004591359977 mean_se=0.004363211065 coverage=278/300 zero_se=0 mean_hits=7.976666667 mean_us=52.58666667
+n=4096 method=control bias=2.054223346e-05 rmse=0.000830181732 mean_se=0.0008616027448 coverage=270/300 zero_se=0 mean_hits=7.976666667 mean_us=43.42566667
+n=4096 method=blocked bias=5.266487925e-09 rmse=5.309055115e-08 mean_se=5.616891688e-08 coverage=291/300 zero_se=0 mean_hits=4096 mean_us=125.4906667
+
+center=0 radius=0.35 truth=0.5244114452 blocked_integral=0.02971497878 ref_diff=6.245004514e-16
+n=64 method=direct bias=-0.001225264209 rmse=0.03208436218 mean_se=0.03375314394 coverage=286/300 zero_se=0 mean_hits=1.54 mean_us=1.711666667
+n=64 method=control bias=1.746714608e-05 rmse=0.02285146428 mean_se=0.02053761151 coverage=240/300 zero_se=60 mean_hits=1.54 mean_us=1.299333333
+n=64 method=blocked bias=-6.815525419e-06 rmse=6.509167879e-05 mean_se=6.430874065e-05 coverage=280/300 zero_se=0 mean_hits=64 mean_us=2.648
+n=512 method=direct bias=-0.0008376026356 rmse=0.0124802732 mean_se=0.01197279646 coverage=282/300 zero_se=0 mean_hits=12.38333333 mean_us=6.947
+n=512 method=control bias=-0.0001461222391 rmse=0.008744801347 mean_se=0.008294194182 coverage=268/300 zero_se=0 mean_hits=12.38333333 mean_us=5.936
+n=512 method=blocked bias=2.54114987e-06 rmse=2.348387363e-05 mean_se=2.285401779e-05 coverage=284/300 zero_se=0 mean_hits=512 mean_us=15.87566667
+n=4096 method=direct bias=6.313669556e-05 rmse=0.004123828315 mean_se=0.004241163045 coverage=288/300 zero_se=0 mean_hits=98.69 mean_us=52.51366667
+n=4096 method=control bias=-5.376531786e-05 rmse=0.002927609927 mean_se=0.002957322965 coverage=287/300 zero_se=0 mean_hits=98.69 mean_us=45.748
+n=4096 method=blocked bias=-5.387536016e-07 rmse=7.772283686e-06 mean_se=8.0802889e-06 coverage=286/300 zero_se=0 mean_hits=4096 mean_us=126.2443333
+
+center=0 radius=0.8 truth=0.4161953895 blocked_integral=0.1379310345 ref_diff=3.053113318e-16
+n=64 method=direct bias=-0.0002749764067 rmse=0.03161599532 mean_se=0.03041344389 coverage=282/300 zero_se=0 mean_hits=8.07 mean_us=1.669333333
+n=64 method=control bias=-0.0007837895743 rmse=0.04735157982 mean_se=0.04528322848 coverage=270/300 zero_se=0 mean_hits=8.07 mean_us=1.580333333
+n=64 method=blocked bias=-2.938294801e-05 rmse=0.001452766731 mean_se=0.001477669792 coverage=284/300 zero_se=0 mean_hits=64 mean_us=2.876
+n=512 method=direct bias=-0.0003751211629 rmse=0.01040216728 mean_se=0.01080768739 coverage=289/300 zero_se=0 mean_hits=65.01666667 mean_us=6.882666667
+n=512 method=control bias=-0.001529198556 rmse=0.01587216752 mean_se=0.01620813529 coverage=283/300 zero_se=0 mean_hits=65.01666667 mean_us=6.353
+n=512 method=blocked bias=-1.780631115e-05 rmse=0.0005238310451 mean_se=0.0005236203226 coverage=286/300 zero_se=0 mean_hits=512 mean_us=14.49433333
+n=4096 method=direct bias=-6.364465496e-07 rmse=0.004079765953 mean_se=0.003817739941 coverage=281/300 zero_se=0 mean_hits=514.8166667 mean_us=43.57366667
+n=4096 method=control bias=-1.607038279e-05 rmse=0.005894112842 mean_se=0.005707661822 coverage=279/300 zero_se=0 mean_hits=514.8166667 mean_us=40.32666667
+n=4096 method=blocked bias=-1.365439305e-06 rmse=0.0001859115167 mean_se=0.0001848863213 coverage=284/300 zero_se=0 mean_hits=4096 mean_us=97.92466667
+
+center=0 radius=1.1 truth=0.3218807426 blocked_integral=0.2322456814 ref_diff=0
+n=64 method=direct bias=0.0007556787767 rmse=0.0305952618 mean_se=0.02785069274 coverage=277/300 zero_se=0 mean_hits=15.30333333 mean_us=1.553
+n=64 method=control bias=-0.001273819916 rmse=0.05837170077 mean_se=0.0525200471 coverage=269/300 zero_se=0 mean_hits=15.30333333 mean_us=1.525666667
+n=64 method=blocked bias=0.0004582954679 rmse=0.004021558358 mean_se=0.004433451119 coverage=289/300 zero_se=0 mean_hits=64 mean_us=2.558666667
+n=512 method=direct bias=0.0001198542835 rmse=0.009478359229 mean_se=0.009809888462 coverage=290/300 zero_se=0 mean_hits=120.8066667 mean_us=7.254666667
+n=512 method=control bias=0.001408710498 rmse=0.01876873977 mean_se=0.01862554791 coverage=283/300 zero_se=0 mean_hits=120.8066667 mean_us=7.059333333
+n=512 method=blocked bias=-0.0001292884549 rmse=0.001603963314 mean_se=0.001568322503 coverage=281/300 zero_se=0 mean_hits=512 mean_us=13.41333333
+n=4096 method=direct bias=-0.0001197273506 rmse=0.003540524418 mean_se=0.003475330471 coverage=285/300 zero_se=0 mean_hits=973.5866667 mean_us=43.608
+n=4096 method=control bias=-7.128970108e-05 rmse=0.006819327525 mean_se=0.006599243799 coverage=282/300 zero_se=0 mean_hits=973.5866667 mean_us=41.65366667
+n=4096 method=blocked bias=-3.097192003e-05 rmse=0.0005599856516 mean_se=0.0005551594464 coverage=283/300 zero_se=0 mean_hits=4096 mean_us=87.09933333
+
+center=1 radius=0.03 truth=0.5539904341 blocked_integral=0.0001359898481 ref_diff=5.421010862e-20
+n=64 method=direct bias=0.002317675742 rmse=0.03178827238 mean_se=0.03511788638 coverage=288/300 zero_se=0 mean_hits=0.01 mean_us=1.009666667
+n=64 method=control bias=1.565995205e-05 rmse=0.001197443981 mean_se=0.000120329896 coverage=3/300 zero_se=297 mean_hits=0.01 mean_us=0.9506666667
+n=64 method=blocked bias=2.145401158e-09 rmse=2.24734221e-07 mean_se=2.123954612e-07 coverage=282/300 zero_se=0 mean_hits=64 mean_us=1.857333333
+n=512 method=direct bias=-0.000468852194 rmse=0.01307742812 mean_se=0.01236053795 coverage=278/300 zero_se=0 mean_hits=0.07 mean_us=7.938333333
+n=512 method=control bias=3.087941246e-05 rmse=0.0003844019885 mean_se=0.0001051104356 coverage=21/300 zero_se=279 mean_hits=0.07 mean_us=6.924333333
+n=512 method=blocked bias=-6.411842524e-10 rmse=7.566911933e-08 mean_se=7.501143289e-08 coverage=288/300 zero_se=0 mean_hits=512 mean_us=20.019
+n=4096 method=direct bias=0.0001527204496 rmse=0.004589658266 mean_se=0.004375310428 coverage=278/300 zero_se=0 mean_hits=0.7266666667 mean_us=46.33633333
+n=4096 method=control bias=-6.02137352e-07 rmse=0.0001600166689 mean_se=0.0001122932605 coverage=154/300 zero_se=146 mean_hits=0.7266666667 mean_us=39.94266667
+n=4096 method=blocked bias=8.719211904e-10 rmse=2.69344093e-08 mean_se=2.650378912e-08 coverage=285/300 zero_se=0 mean_hits=4096 mean_us=119.819
+
+center=1 radius=0.1 truth=0.5526163156 blocked_integral=0.001510108411 ref_diff=6.297046218e-16
+n=64 method=direct bias=0.002448686732 rmse=0.03749178566 mean_se=0.03486844249 coverage=277/300 zero_se=0 mean_hits=0.09 mean_us=1.704
+n=64 method=control bias=0.0004191880388 rmse=0.003755360178 mean_se=0.00104365487 coverage=25/300 zero_se=275 mean_hits=0.09 mean_us=1.498666667
+n=64 method=blocked bias=-4.955075794e-07 rmse=8.257033199e-06 mean_se=7.870311922e-06 coverage=285/300 zero_se=0 mean_hits=64 mean_us=2.994
+n=512 method=direct bias=-0.00118391155 rmse=0.01300758419 mean_se=0.01240755725 coverage=280/300 zero_se=0 mean_hits=0.9366666667 mean_us=6.296333333
+n=512 method=control bias=0.0001049446645 rmse=0.001574089084 mean_se=0.001069020822 coverage=172/300 zero_se=127 mean_hits=0.9366666667 mean_us=5.177666667
+n=512 method=blocked bias=2.877403618e-07 rmse=2.907906223e-06 mean_se=2.76934613e-06 coverage=283/300 zero_se=0 mean_hits=512 mean_us=14.98066667
+n=4096 method=direct bias=-2.97060207e-05 rmse=0.004495676485 mean_se=0.004388169038 coverage=282/300 zero_se=0 mean_hits=7.946666667 mean_us=54.67333333
+n=4096 method=control bias=1.873162877e-05 rmse=0.0005418836917 mean_se=0.0005198779305 coverage=274/300 zero_se=0 mean_hits=7.946666667 mean_us=44.64566667
+n=4096 method=blocked bias=-7.323704965e-08 rmse=9.291553495e-07 mean_se=9.803285697e-07 coverage=287/300 zero_se=0 mean_hits=4096 mean_us=127.5563333
+
+center=1 radius=0.35 truth=0.5357649707 blocked_integral=0.01836145325 ref_diff=6.279698983e-16
+n=64 method=direct bias=-0.004066924135 rmse=0.03516988189 mean_se=0.03584473221 coverage=281/300 zero_se=0 mean_hits=1.633333333 mean_us=1.365333333
+n=64 method=control bias=-0.0008228290108 rmse=0.01499930045 mean_se=0.01295402937 coverage=242/300 zero_se=58 mean_hits=1.633333333 mean_us=1.266
+n=64 method=blocked bias=-1.818918956e-05 rmse=0.0003152205829 mean_se=0.0003305547294 coverage=285/300 zero_se=0 mean_hits=64 mean_us=2.437666667
+n=512 method=direct bias=0.00112199605 rmse=0.01267305661 mean_se=0.01283162498 coverage=289/300 zero_se=0 mean_hits=12.27666667 mean_us=4.571333333
+n=512 method=control bias=9.567139123e-05 rmse=0.005268173868 mean_se=0.005143977124 coverage=282/300 zero_se=0 mean_hits=12.27666667 mean_us=4.132
+n=512 method=blocked bias=-4.231503407e-06 rmse=0.000109452448 mean_se=0.000116809058 coverage=287/300 zero_se=0 mean_hits=512 mean_us=11.05633333
+n=4096 method=direct bias=-8.695051923e-05 rmse=0.004867259866 mean_se=0.004528421244 coverage=280/300 zero_se=0 mean_hits=97.96 mean_us=43.347
+n=4096 method=control bias=8.004141256e-05 rmse=0.001830248409 mean_se=0.001841599901 coverage=290/300 zero_se=0 mean_hits=97.96 mean_us=37.71133333
+n=4096 method=blocked bias=-1.868853091e-07 rmse=3.965108178e-05 mean_se=4.120296576e-05 coverage=281/300 zero_se=0 mean_hits=4096 mean_us=106.5533333
+
+center=1 radius=0.8 truth=0.4617559742 blocked_integral=0.09237044979 ref_diff=5.551115123e-16
+n=64 method=direct bias=0.001572247444 rmse=0.03866910085 mean_se=0.03891766213 coverage=290/300 zero_se=0 mean_hits=7.966666667 mean_us=1.605333333
+n=64 method=control bias=0.0009707598891 rmse=0.03115126976 mean_se=0.03139991083 coverage=273/300 zero_se=0 mean_hits=7.966666667 mean_us=1.439666667
+n=64 method=blocked bias=-0.0004499643576 rmse=0.003770288734 mean_se=0.003564599816 coverage=278/300 zero_se=0 mean_hits=64 mean_us=2.406
+n=512 method=direct bias=-0.0001443069728 rmse=0.01271941005 mean_se=0.01381327259 coverage=292/300 zero_se=0 mean_hits=63.68666667 mean_us=7.353
+n=512 method=control bias=0.0008512934801 rmse=0.01195175222 mean_se=0.01127128481 coverage=279/300 zero_se=0 mean_hits=63.68666667 mean_us=6.706333333
+n=512 method=blocked bias=5.392571209e-05 rmse=0.001266474264 mean_se=0.001262811836 coverage=284/300 zero_se=0 mean_hits=512 mean_us=14.83166667
+n=4096 method=direct bias=-0.0003276986933 rmse=0.004708460554 mean_se=0.004880065804 coverage=286/300 zero_se=0 mean_hits=513.3 mean_us=47.02266667
+n=4096 method=control bias=0.0002591972459 rmse=0.003986128977 mean_se=0.004004533313 coverage=290/300 zero_se=0 mean_hits=513.3 mean_us=43.15566667
+n=4096 method=blocked bias=-1.959949998e-06 rmse=0.0004666998793 mean_se=0.0004471889721 coverage=285/300 zero_se=0 mean_hits=4096 mean_us=103.8413333
+
+center=1 radius=1.1 truth=0.3874371859 blocked_integral=0.1666892381 ref_diff=7.494005416e-16
+n=64 method=direct bias=-0.003561963586 rmse=0.04188976311 mean_se=0.03891041912 coverage=281/300 zero_se=0 mean_hits=15.38333333 mean_us=1.556333333
+n=64 method=control bias=0.0002577139905 rmse=0.04069673699 mean_se=0.04037893577 coverage=282/300 zero_se=0 mean_hits=15.38333333 mean_us=1.476
+n=64 method=blocked bias=-0.0003831428927 rmse=0.008385903296 mean_se=0.008378124851 coverage=283/300 zero_se=0 mean_hits=64 mean_us=2.493
+n=512 method=direct bias=-0.0002416508967 rmse=0.01372479265 mean_se=0.01395906521 coverage=284/300 zero_se=0 mean_hits=122.35 mean_us=7.579666667
+n=512 method=control bias=-0.0006281261628 rmse=0.01435661065 mean_se=0.01452113704 coverage=286/300 zero_se=0 mean_hits=122.35 mean_us=7.479
+n=512 method=blocked bias=5.516870355e-05 rmse=0.002971622455 mean_se=0.002958587249 coverage=286/300 zero_se=0 mean_hits=512 mean_us=15.03366667
+n=4096 method=direct bias=-0.000566147968 rmse=0.005095347543 mean_se=0.004925005711 coverage=287/300 zero_se=0 mean_hits=974.2533333 mean_us=55.825
+n=4096 method=control bias=-0.0002145517336 rmse=0.004998600442 mean_se=0.005136740031 coverage=282/300 zero_se=0 mean_hits=974.2533333 mean_us=51.955
+n=4096 method=blocked bias=7.551441339e-05 rmse=0.001038665352 mean_se=0.001045357422 coverage=286/300 zero_se=0 mean_hits=4096 mean_us=110.4843333

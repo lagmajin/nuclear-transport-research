@@ -1,0 +1,223 @@
+Exp083: cheap window-activation criteria on source mixtures
+window W=f [0.1,4], beta=4; policies sweep theta in {5,10,15,20,30}
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- deep f=0 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=-0.219, always sd=0.001 z=1.084
+  pilot maxW/T_ref: 12.503, 18.085
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.152e-05 | 1.00 |
+| always | - | yes | 9.994e-06 | 1.15 |
+| pilot min (AND) | 5.000000 | yes | 1.40e-05 | 0.82 |
+| pilot max (OR) | 5.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min (AND) | 10.000000 | yes | 1.40e-05 | 0.82 |
+| pilot max (OR) | 10.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min (AND) | 15.000000 | no | 1.61e-05 | 0.71 |
+| pilot max (OR) | 15.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min (AND) | 20.000000 | no | 1.61e-05 | 0.71 |
+| pilot max (OR) | 20.000000 | no | 1.61e-05 | 0.71 |
+| pilot min (AND) | 30.000000 | no | 1.61e-05 | 0.71 |
+| pilot max (OR) | 30.000000 | no | 1.61e-05 | 0.71 |
+| rho | 0.930000 | no | 1.15e-05 | 1.00 |
+| rho | 0.900000 | yes | 9.99e-06 | 1.15 |
+| pilot min OR rho0.93 | 5.000000 | yes | 1.40e-05 | 0.82 |
+| pilot max OR rho0.90 | 5.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min OR rho0.93 | 10.000000 | yes | 1.40e-05 | 0.82 |
+| pilot max OR rho0.90 | 10.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min OR rho0.93 | 15.000000 | no | 1.61e-05 | 0.71 |
+| pilot max OR rho0.90 | 15.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min OR rho0.93 | 20.000000 | no | 1.61e-05 | 0.71 |
+| pilot max OR rho0.90 | 20.000000 | yes | 1.40e-05 | 0.82 |
+| pilot min OR rho0.93 | 30.000000 | no | 1.61e-05 | 0.71 |
+| pilot max OR rho0.90 | 30.000000 | yes | 1.40e-05 | 0.82 |
+
+--- deep f=0.25 ---
+  T_src=3.8580e-02, var_th=4.7291e-03, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0686 z=-0.688, always sd=0.069 z=-0.745
+  pilot maxW/T_ref: 35.271, 10.057
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.064e-01 | 1.00 |
+| always | - | yes | 1.156e-01 | 0.92 |
+| pilot min (AND) | 5.000000 | yes | 1.62e-01 | 0.66 |
+| pilot max (OR) | 5.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min (AND) | 10.000000 | yes | 1.62e-01 | 0.66 |
+| pilot max (OR) | 10.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min (AND) | 15.000000 | no | 1.49e-01 | 0.71 |
+| pilot max (OR) | 15.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min (AND) | 20.000000 | no | 1.49e-01 | 0.71 |
+| pilot max (OR) | 20.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min (AND) | 30.000000 | no | 1.49e-01 | 0.71 |
+| pilot max (OR) | 30.000000 | yes | 1.62e-01 | 0.66 |
+| rho | 0.930000 | no | 1.06e-01 | 1.00 |
+| rho | 0.900000 | yes | 1.16e-01 | 0.92 |
+| pilot min OR rho0.93 | 5.000000 | yes | 1.62e-01 | 0.66 |
+| pilot max OR rho0.90 | 5.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min OR rho0.93 | 10.000000 | yes | 1.62e-01 | 0.66 |
+| pilot max OR rho0.90 | 10.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min OR rho0.93 | 15.000000 | no | 1.49e-01 | 0.71 |
+| pilot max OR rho0.90 | 15.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min OR rho0.93 | 20.000000 | no | 1.49e-01 | 0.71 |
+| pilot max OR rho0.90 | 20.000000 | yes | 1.62e-01 | 0.66 |
+| pilot min OR rho0.93 | 30.000000 | no | 1.49e-01 | 0.71 |
+| pilot max OR rho0.90 | 30.000000 | yes | 1.62e-01 | 0.66 |
+
+--- deep f=0.5 ---
+  T_src=7.6165e-02, var_th=6.6326e-03, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0815 z=0.072, always sd=0.081 z=-0.211
+  pilot maxW/T_ref: 3.663, 3.628
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.142e-01 | 1.00 |
+| always | - | yes | 1.224e-01 | 0.93 |
+| pilot min (AND) | 5.000000 | no | 1.60e-01 | 0.71 |
+| pilot max (OR) | 5.000000 | no | 1.60e-01 | 0.71 |
+| pilot min (AND) | 10.000000 | no | 1.60e-01 | 0.71 |
+| pilot max (OR) | 10.000000 | no | 1.60e-01 | 0.71 |
+| pilot min (AND) | 15.000000 | no | 1.60e-01 | 0.71 |
+| pilot max (OR) | 15.000000 | no | 1.60e-01 | 0.71 |
+| pilot min (AND) | 20.000000 | no | 1.60e-01 | 0.71 |
+| pilot max (OR) | 20.000000 | no | 1.60e-01 | 0.71 |
+| pilot min (AND) | 30.000000 | no | 1.60e-01 | 0.71 |
+| pilot max (OR) | 30.000000 | no | 1.60e-01 | 0.71 |
+| rho | 0.930000 | no | 1.14e-01 | 1.00 |
+| rho | 0.900000 | yes | 1.22e-01 | 0.93 |
+| pilot min OR rho0.93 | 5.000000 | no | 1.60e-01 | 0.71 |
+| pilot max OR rho0.90 | 5.000000 | yes | 1.72e-01 | 0.66 |
+| pilot min OR rho0.93 | 10.000000 | no | 1.60e-01 | 0.71 |
+| pilot max OR rho0.90 | 10.000000 | yes | 1.72e-01 | 0.66 |
+| pilot min OR rho0.93 | 15.000000 | no | 1.60e-01 | 0.71 |
+| pilot max OR rho0.90 | 15.000000 | yes | 1.72e-01 | 0.66 |
+| pilot min OR rho0.93 | 20.000000 | no | 1.60e-01 | 0.71 |
+| pilot max OR rho0.90 | 20.000000 | yes | 1.72e-01 | 0.66 |
+| pilot min OR rho0.93 | 30.000000 | no | 1.60e-01 | 0.71 |
+| pilot max OR rho0.90 | 30.000000 | yes | 1.72e-01 | 0.66 |
+
+--- deep f=0.75 ---
+  T_src=1.1375e-01, var_th=5.7109e-03, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0754 z=-1.732, always sd=0.075 z=-0.598
+  pilot maxW/T_ref: 4.253, 2.643
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 6.721e-02 | 1.00 |
+| always | - | yes | 7.046e-02 | 0.95 |
+| pilot min (AND) | 5.000000 | no | 9.43e-02 | 0.71 |
+| pilot max (OR) | 5.000000 | no | 9.43e-02 | 0.71 |
+| pilot min (AND) | 10.000000 | no | 9.43e-02 | 0.71 |
+| pilot max (OR) | 10.000000 | no | 9.43e-02 | 0.71 |
+| pilot min (AND) | 15.000000 | no | 9.43e-02 | 0.71 |
+| pilot max (OR) | 15.000000 | no | 9.43e-02 | 0.71 |
+| pilot min (AND) | 20.000000 | no | 9.43e-02 | 0.71 |
+| pilot max (OR) | 20.000000 | no | 9.43e-02 | 0.71 |
+| pilot min (AND) | 30.000000 | no | 9.43e-02 | 0.71 |
+| pilot max (OR) | 30.000000 | no | 9.43e-02 | 0.71 |
+| rho | 0.930000 | no | 6.72e-02 | 1.00 |
+| rho | 0.900000 | yes | 7.05e-02 | 0.95 |
+| pilot min OR rho0.93 | 5.000000 | no | 9.43e-02 | 0.71 |
+| pilot max OR rho0.90 | 5.000000 | yes | 9.89e-02 | 0.68 |
+| pilot min OR rho0.93 | 10.000000 | no | 9.43e-02 | 0.71 |
+| pilot max OR rho0.90 | 10.000000 | yes | 9.89e-02 | 0.68 |
+| pilot min OR rho0.93 | 15.000000 | no | 9.43e-02 | 0.71 |
+| pilot max OR rho0.90 | 15.000000 | yes | 9.89e-02 | 0.68 |
+| pilot min OR rho0.93 | 20.000000 | no | 9.43e-02 | 0.71 |
+| pilot max OR rho0.90 | 20.000000 | yes | 9.89e-02 | 0.68 |
+| pilot min OR rho0.93 | 30.000000 | no | 9.43e-02 | 0.71 |
+| pilot max OR rho0.90 | 30.000000 | yes | 9.89e-02 | 0.68 |
+
+--- deep f=1 ---
+  T_src=1.5133e-01, var_th=1.9638e-03, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0444 z=0.665, always sd=0.044 z=0.665
+  pilot maxW/T_ref: 2.073, 2.911
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.256e-02 | 1.00 |
+| always | - | yes | 1.256e-02 | 1.00 |
+| pilot min (AND) | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 30.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 30.000000 | no | 1.76e-02 | 0.72 |
+| rho | 0.930000 | no | 1.26e-02 | 1.00 |
+| rho | 0.900000 | yes | 1.26e-02 | 1.00 |
+| pilot min OR rho0.93 | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 5.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 10.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 15.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 20.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 30.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 30.000000 | yes | 1.76e-02 | 0.72 |
+
+--- strong f=0 ---
+  T_src=1.7508e-02, var_th=9.3793e-06, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0029 z=0.035, always sd=0.003 z=0.132
+  pilot maxW/T_ref: 3.710, 4.930
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.487e-04 | 1.00 |
+| always | - | yes | 1.540e-04 | 0.97 |
+| pilot min (AND) | 5.000000 | no | 2.08e-04 | 0.72 |
+| pilot max (OR) | 5.000000 | no | 2.08e-04 | 0.72 |
+| pilot min (AND) | 10.000000 | no | 2.08e-04 | 0.72 |
+| pilot max (OR) | 10.000000 | no | 2.08e-04 | 0.72 |
+| pilot min (AND) | 15.000000 | no | 2.08e-04 | 0.72 |
+| pilot max (OR) | 15.000000 | no | 2.08e-04 | 0.72 |
+| pilot min (AND) | 20.000000 | no | 2.08e-04 | 0.72 |
+| pilot max (OR) | 20.000000 | no | 2.08e-04 | 0.72 |
+| pilot min (AND) | 30.000000 | no | 2.08e-04 | 0.72 |
+| pilot max (OR) | 30.000000 | no | 2.08e-04 | 0.72 |
+| rho | 0.930000 | no | 1.49e-04 | 1.00 |
+| rho | 0.900000 | yes | 1.54e-04 | 0.97 |
+| pilot min OR rho0.93 | 5.000000 | no | 2.08e-04 | 0.72 |
+| pilot max OR rho0.90 | 5.000000 | yes | 2.15e-04 | 0.69 |
+| pilot min OR rho0.93 | 10.000000 | no | 2.08e-04 | 0.72 |
+| pilot max OR rho0.90 | 10.000000 | yes | 2.15e-04 | 0.69 |
+| pilot min OR rho0.93 | 15.000000 | no | 2.08e-04 | 0.72 |
+| pilot max OR rho0.90 | 15.000000 | yes | 2.15e-04 | 0.69 |
+| pilot min OR rho0.93 | 20.000000 | no | 2.08e-04 | 0.72 |
+| pilot max OR rho0.90 | 20.000000 | yes | 2.15e-04 | 0.69 |
+| pilot min OR rho0.93 | 30.000000 | no | 2.08e-04 | 0.72 |
+| pilot max OR rho0.90 | 30.000000 | yes | 2.15e-04 | 0.69 |
+
+--- strong f=1 ---
+  T_src=1.5133e-01, var_th=1.9638e-03, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0444 z=0.665, always sd=0.044 z=0.665
+  pilot maxW/T_ref: 2.073, 2.911
+| policy | param | activate | var*cost | gain vs never |
+|---|---:|---:|---:|---:|
+| never | - | no | 1.256e-02 | 1.00 |
+| always | - | yes | 1.256e-02 | 1.00 |
+| pilot min (AND) | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot min (AND) | 30.000000 | no | 1.76e-02 | 0.72 |
+| pilot max (OR) | 30.000000 | no | 1.76e-02 | 0.72 |
+| rho | 0.930000 | no | 1.26e-02 | 1.00 |
+| rho | 0.900000 | yes | 1.26e-02 | 1.00 |
+| pilot min OR rho0.93 | 5.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 5.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 10.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 10.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 15.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 15.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 20.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 20.000000 | yes | 1.76e-02 | 0.72 |
+| pilot min OR rho0.93 | 30.000000 | no | 1.76e-02 | 0.72 |
+| pilot max OR rho0.90 | 30.000000 | yes | 1.76e-02 | 0.72 |
+
+=== notes ===
+- pilot min requires BOTH pilots above theta; pilot max requires EITHER.
+  The pilot cost (2 x 10000 histories) is charged to any
+  policy that uses the pilots, including the combined policies.
+- rho is a diagnostic here; its setup cost is
+  excluded from var*cost. The combined policies charge the pilot cost once.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.
+- wall-clock is not measured here; the cost model is steps-based.

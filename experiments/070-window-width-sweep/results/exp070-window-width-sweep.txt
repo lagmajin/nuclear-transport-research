@@ -1,0 +1,200 @@
+main.cpp
+Exp070: cheap activation criterion for the RR/splitting window
+window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=30
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- window off ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=0.987
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.01e-05 | 1.00 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=4 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=-0.351
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 9.36e-06 | 1.08 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.05 beta=4 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=-0.351
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 9.36e-06 | 1.08 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.20 beta=4 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=-0.351
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 9.36e-06 | 1.08 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=2 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.000 z=0.811
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.12e-05 | 0.90 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.20 beta=2 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.000 z=0.811
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.12e-05 | 0.90 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=.5 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.000 z=0.773
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.32e-05 | 0.77 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=1 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.000 z=0.148
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.15e-05 | 0.87 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=8 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=1.118
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 9.93e-06 | 1.01 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+--- alpha=.10 beta=16 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=0.987, always sd=0.001 z=1.119
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.007e-05 | 1.00 |
+| always | 1.01e-05 | 0.99 |
+| pilot criterion | 1.41e-05 | 0.71 |
+| rho criterion | 1.01e-05 | 1.00 |
+
+=== notes ===
+- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the
+  pilot cost (2 x 10000 histories) is charged to its var*cost.
+- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is
+  already computed by the stopping certificate, so it costs nothing extra.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.
+
+=== independent seed base 20261224 ===
+main.cpp
+Exp070: cheap activation criterion for the RR/splitting window
+window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=30
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- window off ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=1.495, always sd=0.001 z=1.495
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.183e-05 | 1.00 |
+| always | 1.18e-05 | 1.00 |
+| pilot criterion | 1.66e-05 | 0.71 |
+| rho criterion | 1.18e-05 | 1.00 |
+
+--- alpha=.10 beta=2 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=1.495, always sd=0.000 z=0.078
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.183e-05 | 1.00 |
+| always | 1.11e-05 | 1.06 |
+| pilot criterion | 1.66e-05 | 0.71 |
+| rho criterion | 1.18e-05 | 1.00 |
+
+--- alpha=.10 beta=4 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=1.495, always sd=0.001 z=0.423
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 1.183e-05 | 1.00 |
+| always | 9.94e-06 | 1.19 |
+| pilot criterion | 1.66e-05 | 0.71 |
+| rho criterion | 1.18e-05 | 1.00 |
+
+=== notes ===
+- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the
+  pilot cost (2 x 10000 histories) is charged to its var*cost.
+- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is
+  already computed by the stopping certificate, so it costs nothing extra.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.
+
+=== independent seed base 20261225 ===
+main.cpp
+Exp070: cheap activation criterion for the RR/splitting window
+window W=f [0.1,4]; activate iff pilot maxW/T_ref > theta=30
+S=5 x H=10000 main histories, 2 pilots of 10000 histories each
+
+--- window off ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=-1.688, always sd=0.001 z=-1.688
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 9.440e-06 | 1.00 |
+| always | 9.44e-06 | 1.00 |
+| pilot criterion | 1.32e-05 | 0.71 |
+| rho criterion | 9.44e-06 | 1.00 |
+
+--- alpha=.10 beta=2 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=-1.688, always sd=0.000 z=-1.290
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 9.440e-06 | 1.00 |
+| always | 1.07e-05 | 0.88 |
+| pilot criterion | 1.32e-05 | 0.71 |
+| rho criterion | 9.44e-06 | 1.00 |
+
+--- alpha=.10 beta=4 ---
+  T_src=9.9488e-04, var_th=4.0042e-07, rho(m_cert)=9.2819e-01, min q=2.6266e-02, support failures=0, never sd=0.0006 z=-1.688, always sd=0.001 z=-1.995
+  pilot maxW/T_ref: 12.503, 18.085 (theta=30.000) -> activate: no; rho margin criterion (rho>0.93) -> activate: no
+| policy | var*cost | gain vs never |
+|---|---|---|
+| never | 9.440e-06 | 1.00 |
+| always | 9.23e-06 | 1.02 |
+| pilot criterion | 1.32e-05 | 0.71 |
+| rho criterion | 9.44e-06 | 1.00 |
+
+=== notes ===
+- pilot criterion: activate only if BOTH pilot maxW/T_ref exceed theta; the
+  pilot cost (2 x 10000 histories) is charged to its var*cost.
+- rho criterion: activate if the certified rho at m_cert exceeds 0.93; rho is
+  already computed by the stopping certificate, so it costs nothing extra.
+- var*cost is the sample variance times mean particle steps per history.
+- the window is mean-preserving, so activation cannot bias the estimator.

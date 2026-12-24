@@ -1,0 +1,31 @@
+Exp112 randomized 3D area quadrature
+shadow=0 reference=0.346247684 ref_diff=6.70674627e-12
+n=128 method=iid bias=0.000108061932 rmse=0.00872912324 rms_se=0.00833011102 coverage_normal=356/400 coverage_t7=374/400
+n=128 method=jitter_grid bias=-4.97824677e-05 rmse=0.00405944767 rms_se=0.00401772142 coverage_normal=359/400 coverage_t7=378/400
+n=128 method=shift_lattice bias=-1.96278142e-06 rmse=0.000118116042 rms_se=0.000117258228 coverage_normal=358/400 coverage_t7=378/400
+n=512 method=iid bias=0.000443961275 rmse=0.0038811514 rms_se=0.0041720109 coverage_normal=366/400 coverage_t7=383/400
+n=512 method=jitter_grid bias=5.60331024e-05 rmse=0.00106522392 rms_se=0.00100358893 coverage_normal=360/400 coverage_t7=377/400
+n=512 method=shift_lattice bias=3.2076997e-07 rmse=8.30871233e-06 rms_se=8.51649144e-06 coverage_normal=366/400 coverage_t7=384/400
+n=2048 method=iid bias=-2.26805974e-05 rmse=0.00207271224 rms_se=0.00206322735 coverage_normal=371/400 coverage_t7=383/400
+n=2048 method=jitter_grid bias=-5.24749172e-06 rmse=0.000263931481 rms_se=0.000251715349 coverage_normal=361/400 coverage_t7=378/400
+n=2048 method=shift_lattice bias=-4.78032322e-08 rmse=5.18109307e-07 rms_se=5.35549147e-07 coverage_normal=364/400 coverage_t7=381/400
+shadow=1 reference=0.241335952 ref_diff=5.62772051e-13
+n=128 method=iid bias=0.000178674946 rmse=0.0127282738 rms_se=0.0130485629 coverage_normal=366/400 coverage_t7=381/400
+n=128 method=jitter_grid bias=-0.000616301283 rmse=0.0101557462 rms_se=0.00979999705 coverage_normal=357/400 coverage_t7=372/400
+n=128 method=shift_lattice bias=0.000321352975 rmse=0.00761729877 rms_se=0.00743007516 coverage_normal=356/400 coverage_t7=362/400
+n=512 method=iid bias=-2.47217994e-05 rmse=0.00608082412 rms_se=0.00657526999 coverage_normal=371/400 coverage_t7=383/400
+n=512 method=jitter_grid bias=5.23712114e-05 rmse=0.00330249917 rms_se=0.0032932845 coverage_normal=365/400 coverage_t7=373/400
+n=512 method=shift_lattice bias=-2.67758072e-05 rmse=0.00178652171 rms_se=0.00183590091 coverage_normal=368/400 coverage_t7=382/400
+n=2048 method=iid bias=4.82817896e-05 rmse=0.00326931004 rms_se=0.00319239693 coverage_normal=356/400 coverage_t7=377/400
+n=2048 method=jitter_grid bias=0.000164907303 rmse=0.00127204669 rms_se=0.00125424658 coverage_normal=362/400 coverage_t7=376/400
+n=2048 method=shift_lattice bias=-1.48510282e-05 rmse=0.000864155737 rms_se=0.000765965296 coverage_normal=351/400 coverage_t7=368/400
+shadow=2 reference=0.00202413026 ref_diff=2.84461257e-13
+n=128 method=iid bias=-9.90056199e-05 rmse=0.00158909918 rms_se=0.00162905184 coverage_normal=302/400 coverage_t7=302/400
+n=128 method=jitter_grid bias=-0.000141593551 rmse=0.00159230078 rms_se=0.00154443502 coverage_normal=296/400 coverage_t7=297/400
+n=128 method=shift_lattice bias=-9.06027277e-05 rmse=0.00147185805 rms_se=0.00146752608 coverage_normal=317/400 coverage_t7=317/400
+n=512 method=iid bias=-3.29494312e-05 rmse=0.000832233982 rms_se=0.000818082059 coverage_normal=347/400 coverage_t7=367/400
+n=512 method=jitter_grid bias=5.74376487e-05 rmse=0.00070398481 rms_se=0.000751043974 coverage_normal=354/400 coverage_t7=381/400
+n=512 method=shift_lattice bias=2.86731644e-05 rmse=0.000617341793 rms_se=0.000632239964 coverage_normal=357/400 coverage_t7=375/400
+n=2048 method=iid bias=3.85314461e-06 rmse=0.000404954306 rms_se=0.000413084024 coverage_normal=349/400 coverage_t7=371/400
+n=2048 method=jitter_grid bias=4.91703705e-06 rmse=0.000239596831 rms_se=0.000254384432 coverage_normal=373/400 coverage_t7=385/400
+n=2048 method=shift_lattice bias=-1.62342844e-05 rmse=0.000281474457 rms_se=0.00028426832 coverage_normal=335/400 coverage_t7=357/400

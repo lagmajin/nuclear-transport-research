@@ -1,0 +1,40 @@
+Exp078 shared field batch benchmark
+16^3 periodic, m=26, reference Jacobi=500, max residual=2.776e-17
+x=4 H off/window=300/294 relative_variance=0.030/0.029 half_variance_ratio=0.964/0.989 pilot_z=-0.099/0.596
+x=8 H off/window=4220/3167 relative_variance=0.422/0.317 half_variance_ratio=1.154/0.985 pilot_z=1.373/-1.975
+x=12 H off/window=173/171 relative_variance=0.017/0.017 half_variance_ratio=1.129/1.072 pilot_z=-0.523/-1.245
+calibration_us=4499260.700 (excluded from batch totals; 1M histories per method/source)
+One warmup and seven measured pairs, alternating execution order.
+
+K=3
+rep=0 setup_us=1586.300 off_total_us=5896.500 window_total_us=5001.500
+rep=1 setup_us=1543.300 off_total_us=5854.700 window_total_us=5027.800
+rep=2 setup_us=3412.700 off_total_us=8754.600 window_total_us=6929.300
+rep=3 setup_us=1571.000 off_total_us=5723.000 window_total_us=5233.400
+rep=4 setup_us=1589.700 off_total_us=5801.900 window_total_us=5356.300
+rep=5 setup_us=1648.600 off_total_us=5835.100 window_total_us=5288.500
+rep=6 setup_us=1626.600 off_total_us=6110.200 window_total_us=5236.800
+median_total_us off/window=5854.700/5236.800 ratio=1.118 mean_paired_saving_us=843.200 sd_paired_saving_us=472.488
+max_relative_SE off/window=0.011/0.011 max_abs_z=2.043/1.338 mean_z_squared=0.747/0.528
+
+K=12
+rep=0 setup_us=1533.600 off_total_us=18485.900 window_total_us=15477.100
+rep=1 setup_us=1534.600 off_total_us=18685.300 window_total_us=15858.900
+rep=2 setup_us=1603.900 off_total_us=18679.400 window_total_us=16016.900
+rep=3 setup_us=1586.100 off_total_us=18276.300 window_total_us=15652.100
+rep=4 setup_us=1636.900 off_total_us=19018.500 window_total_us=15744.200
+rep=5 setup_us=1630.500 off_total_us=19593.200 window_total_us=17008.500
+rep=6 setup_us=1539.200 off_total_us=18888.100 window_total_us=18504.100
+median_total_us off/window=18685.300/15858.900 ratio=1.178 mean_paired_saving_us=2480.700 sd_paired_saving_us=956.453
+max_relative_SE off/window=0.024/0.023 max_abs_z=2.393/2.418 mean_z_squared=0.822/0.835
+
+K=48
+rep=0 setup_us=1602.400 off_total_us=72907.100 window_total_us=65387.300
+rep=1 setup_us=2068.400 off_total_us=69907.900 window_total_us=65367.300
+rep=2 setup_us=1591.100 off_total_us=69351.600 window_total_us=58995.400
+rep=3 setup_us=1776.200 off_total_us=71637.400 window_total_us=63017.900
+rep=4 setup_us=1505.100 off_total_us=69937.500 window_total_us=61963.700
+rep=5 setup_us=1657.300 off_total_us=70309.400 window_total_us=61352.900
+rep=6 setup_us=1664.700 off_total_us=69150.800 window_total_us=60581.800
+median_total_us off/window=69937.500/61963.700 ratio=1.129 mean_paired_saving_us=8076.486 sd_paired_saving_us=1794.988
+max_relative_SE off/window=0.044/0.045 max_abs_z=4.277/4.159 mean_z_squared=1.104/1.147

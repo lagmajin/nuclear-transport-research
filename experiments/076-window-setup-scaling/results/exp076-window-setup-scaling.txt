@@ -1,0 +1,5 @@
+main.cpp
+Exp076: window setup scaling (field + M2 + rho)
+No dense reference solve or Monte Carlo is included.
+L=16, N=4096, m=32, repeats=5, setup_us_mean=31455.5, min=27887.8, max=37480.9, rho=0.897736, min_q=0.0274958, support_failures=0\nL=20, N=8000, m=40, repeats=5, setup_us_mean=85029.1, min=82808.4, max=87199.3, rho=0.900925, min_q=0.0274899, support_failures=0\nL=24, N=13824, m=48, repeats=5, setup_us_mean=155281, min=150830, max=159389, rho=0.905802, min_q=0.0273297, support_failures=0\n
+

@@ -1,0 +1,70 @@
+Exp118 stratified bounded intervals
+trials=1000 delta=0.05 global_bound=0.537943708
+
+shadow=0 radius=0 reference=0.346247684 ref_diff=6.70674627e-12
+grid=1 strata=1 known_dark=0
+ n=128 per_stratum=128 zero_hits=0 normal=943/1000,width=0.0320742528 hoeffding=1000/1000,width=0.129149901 bernstein=1000/1000,width=0.135065686
+ n=512 per_stratum=512 zero_hits=0 normal=946/1000,width=0.0160486048 hoeffding=1000/1000,width=0.0645749504 bernstein=1000/1000,width=0.0457682114
+ n=2048 per_stratum=2048 zero_hits=0 normal=956/1000,width=0.00802725812 hoeffding=1000/1000,width=0.0322874752 bernstein=1000/1000,width=0.0174987565
+ n=8192 per_stratum=8192 zero_hits=0 normal=952/1000,width=0.00401090222 hoeffding=1000/1000,width=0.0161437376 bernstein=1000/1000,width=0.00740125777
+grid=4 strata=16 known_dark=0
+ n=128 per_stratum=8 zero_hits=0 normal=949/1000,width=0.0157578402 hoeffding=1000/1000,width=0.108112887 bernstein=1000/1000,width=0.446186814
+ n=512 per_stratum=32 zero_hits=0 normal=950/1000,width=0.00789058097 hoeffding=1000/1000,width=0.0540564433 bernstein=1000/1000,width=0.370365384
+ n=2048 per_stratum=128 zero_hits=0 normal=953/1000,width=0.00394325805 hoeffding=1000/1000,width=0.0270282217 bernstein=1000/1000,width=0.143184717
+ n=8192 per_stratum=512 zero_hits=0 normal=964/1000,width=0.00197271493 hoeffding=1000/1000,width=0.0135141108 bernstein=1000/1000,width=0.0442925652
+grid=8 strata=64 known_dark=0
+ n=128 per_stratum=2 zero_hits=0 normal=946/1000,width=0.00796215004 hoeffding=1000/1000,width=0.0971840163 bernstein=1000/1000,width=0.396874197
+ n=512 per_stratum=8 zero_hits=0 normal=946/1000,width=0.00398037141 hoeffding=1000/1000,width=0.0486939249 bernstein=1000/1000,width=0.396874197
+ n=2048 per_stratum=32 zero_hits=0 normal=950/1000,width=0.00199050866 hoeffding=1000/1000,width=0.0243469624 bernstein=1000/1000,width=0.322230552
+ n=8192 per_stratum=128 zero_hits=0 normal=946/1000,width=0.000994978144 hoeffding=1000/1000,width=0.0121734812 bernstein=1000/1000,width=0.120816159
+
+shadow=1 radius=0.7 reference=0.241335952 ref_diff=5.62772051e-13
+grid=1 strata=1 known_dark=0
+ n=128 per_stratum=128 zero_hits=0 normal=940/1000,width=0.0505141863 hoeffding=1000/1000,width=0.129149901 bernstein=1000/1000,width=0.162918159
+ n=512 per_stratum=512 zero_hits=0 normal=942/1000,width=0.0252580453 hoeffding=1000/1000,width=0.0645749504 bernstein=1000/1000,width=0.0596785488
+ n=2048 per_stratum=2048 zero_hits=0 normal=943/1000,width=0.0126233415 hoeffding=1000/1000,width=0.0322874752 bernstein=1000/1000,width=0.0244408797
+ n=8192 per_stratum=8192 zero_hits=0 normal=955/1000,width=0.0063139429 hoeffding=1000/1000,width=0.0161437376 bernstein=1000/1000,width=0.01087987
+grid=4 strata=16 known_dark=1
+ n=128 per_stratum=8 zero_hits=0 normal=918/1000,width=0.0380667034 hoeffding=1000/1000,width=0.103179044 bernstein=1000/1000,width=0.412565332
+ n=512 per_stratum=32 zero_hits=0 normal=956/1000,width=0.019061718 hoeffding=1000/1000,width=0.0515895222 bernstein=1000/1000,width=0.381780668
+ n=2048 per_stratum=128 zero_hits=0 normal=959/1000,width=0.0095317166 hoeffding=1000/1000,width=0.0257947611 bernstein=1000/1000,width=0.163861129
+ n=8192 per_stratum=512 zero_hits=0 normal=951/1000,width=0.00476549892 hoeffding=1000/1000,width=0.0128973806 bernstein=1000/1000,width=0.0567708341
+grid=8 strata=64 known_dark=7
+ n=128 per_stratum=2 zero_hits=0 normal=925/1000,width=0.0250901609 hoeffding=1000/1000,width=0.0882380197 bernstein=1000/1000,width=0.34013951
+ n=512 per_stratum=8 zero_hits=0 normal=936/1000,width=0.0128594474 hoeffding=1000/1000,width=0.0441190098 bernstein=1000/1000,width=0.34013951
+ n=2048 per_stratum=32 zero_hits=0 normal=938/1000,width=0.00644886987 hoeffding=1000/1000,width=0.0220595049 bernstein=1000/1000,width=0.298931608
+ n=8192 per_stratum=128 zero_hits=0 normal=940/1000,width=0.00322882554 hoeffding=1000/1000,width=0.0110297525 bernstein=1000/1000,width=0.127765146
+
+shadow=2 radius=1.7 reference=0.00202413026 ref_diff=2.84461257e-13
+grid=1 strata=1 known_dark=0
+ n=128 per_stratum=128 zero_hits=230 normal=769/1000,width=0.00466208661 hoeffding=1000/1000,width=0.0665561889 bernstein=1000/1000,width=0.0493835805
+ n=512 per_stratum=512 zero_hits=4 normal=930/1000,width=0.00312027228 hoeffding=1000/1000,width=0.0343013472 bernstein=1000/1000,width=0.0151553913
+ n=2048 per_stratum=2048 zero_hits=0 normal=934/1000,width=0.00160032963 hoeffding=1000/1000,width=0.0181550984 bernstein=1000/1000,width=0.00590698364
+ n=8192 per_stratum=8192 zero_hits=0 normal=948/1000,width=0.000803319796 hoeffding=1000/1000,width=0.0100828551 bernstein=1000/1000,width=0.00255638655
+grid=4 strata=16 known_dark=12
+ n=128 per_stratum=8 zero_hits=222 normal=775/1000,width=0.00474251871 hoeffding=1000/1000,width=0.0240658675 bernstein=1000/1000,width=0.0916662068
+ n=512 per_stratum=32 zero_hits=0 normal=955/1000,width=0.00309846882 hoeffding=1000/1000,width=0.0130388435 bernstein=1000/1000,width=0.0567183079
+ n=2048 per_stratum=128 zero_hits=0 normal=953/1000,width=0.00157532265 hoeffding=1000/1000,width=0.00751665815 bernstein=1000/1000,width=0.0170554172
+ n=8192 per_stratum=512 zero_hits=0 normal=940/1000,width=0.000791515275 hoeffding=1000/1000,width=0.0047742308 bernstein=1000/1000,width=0.00654032549
+grid=8 strata=64 known_dark=60
+ n=128 per_stratum=2 zero_hits=178 normal=765/1000,width=0.00424861033 hoeffding=1000/1000,width=0.00941694019 bernstein=1000/1000,width=0.0154471657
+ n=512 per_stratum=8 zero_hits=0 normal=948/1000,width=0.00289074683 hoeffding=1000/1000,width=0.00574726289 bernstein=1000/1000,width=0.0154471657
+ n=2048 per_stratum=32 zero_hits=0 normal=950/1000,width=0.0014601706 hoeffding=1000/1000,width=0.00363301895 bernstein=1000/1000,width=0.0147102076
+ n=8192 per_stratum=128 zero_hits=0 normal=950/1000,width=0.000732742975 hoeffding=1000/1000,width=0.00185428316 bernstein=1000/1000,width=0.00599800115
+
+shadow=3 radius=1.82 reference=3.24312765e-05 ref_diff=3.40866387e-16
+grid=1 strata=1 known_dark=0
+ n=128 per_stratum=128 zero_hits=972 normal=28/1000,width=0.000103611293 hoeffding=1000/1000,width=0.0646099546 bernstein=1000/1000,width=0.0434483047
+ n=512 per_stratum=512 zero_hits=880 normal=120/1000,width=0.000114898444 hoeffding=1000/1000,width=0.0323271433 bernstein=1000/1000,width=0.0109171515
+ n=2048 per_stratum=2048 zero_hits=637 normal=363/1000,width=9.46489573e-05 hoeffding=1000/1000,width=0.0161780387 bernstein=1000/1000,width=0.00281247242
+ n=8192 per_stratum=8192 zero_hits=170 normal=830/1000,width=7.68217449e-05 hoeffding=1000/1000,width=0.00810518913 bernstein=1000/1000,width=0.000771336253
+grid=4 strata=16 known_dark=12
+ n=128 per_stratum=8 zero_hits=971 normal=29/1000,width=0.000107241432 hoeffding=1000/1000,width=0.0220435176 bernstein=1000/1000,width=0.0916662068
+ n=512 per_stratum=32 zero_hits=905 normal=95/1000,width=9.34932475e-05 hoeffding=1000/1000,width=0.011036456 bernstein=1000/1000,width=0.0495188094
+ n=2048 per_stratum=128 zero_hits=658 normal=342/1000,width=9.12884878e-05 hoeffding=1000/1000,width=0.00553541837 bernstein=1000/1000,width=0.0122048977
+ n=8192 per_stratum=512 zero_hits=174 normal=824/1000,width=7.7592806e-05 hoeffding=1000/1000,width=0.00278479752 bernstein=1000/1000,width=0.00314173313
+grid=8 strata=64 known_dark=60
+ n=128 per_stratum=2 zero_hits=967 normal=33/1000,width=0.000122264176 hoeffding=1000/1000,width=0.00745843861 bernstein=1000/1000,width=0.0154471657
+ n=512 per_stratum=8 zero_hits=913 normal=87/1000,width=8.66250018e-05 hoeffding=1000/1000,width=0.0037391855 bernstein=1000/1000,width=0.0154471657
+ n=2048 per_stratum=32 zero_hits=666 normal=333/1000,width=8.84299291e-05 hoeffding=1000/1000,width=0.00188677793 bernstein=1000/1000,width=0.0100924407
+ n=8192 per_stratum=128 zero_hits=186 normal=810/1000,width=7.65724833e-05 hoeffding=1000/1000,width=0.000960791029 bernstein=1000/1000,width=0.00258100767

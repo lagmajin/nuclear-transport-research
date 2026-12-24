@@ -1,0 +1,39 @@
+Exp093 paired guide control variate
+fine_steps=26 pilot_pairs=500 baseline_roots=12000 trials=100
+
+coarse=10 x=4 min_q=0.00461542 support_failures=0 beta_mean=0.0203235 beta_sd=0.0136496 pilot_corr=0.179679
+ rmse_cv/direct=0.000510716/2.60821e-05 coverage=98/94 of 100 estimated_var=2.63727e-07/7.57465e-10
+ total_steps=207732/207250 pilot_steps=15138.7 mse_step_gain=0.00260206
+
+coarse=10 x=8 min_q=0.00461542 support_failures=0 beta_mean=0.0363495 beta_sd=0.0343229 pilot_corr=0.148569
+ rmse_cv/direct=3.20794e-05/5.48619e-06 coverage=93/98 of 100 estimated_var=9.01376e-10/3.27233e-11
+ total_steps=336565/336449 pilot_steps=23374.9 mse_step_gain=0.0292374
+
+coarse=10 x=12 min_q=0.00461542 support_failures=0 beta_mean=0.0442467 beta_sd=0.0227191 pilot_corr=0.491755
+ rmse_cv/direct=7.72417e-05/2.19799e-05 coverage=94/94 of 100 estimated_var=5.40925e-09/4.33525e-10
+ total_steps=205843/206279 pilot_steps=15053.4 mse_step_gain=0.0811459
+
+coarse=16 x=4 min_q=0.019115 support_failures=0 beta_mean=0.107907 beta_sd=0.0522845 pilot_corr=0.384019
+ rmse_cv/direct=8.93202e-05/2.42777e-05 coverage=97/97 of 100 estimated_var=6.80677e-09/7.45054e-10
+ total_steps=207584/207385 pilot_steps=16295.6 mse_step_gain=0.0738071
+
+coarse=16 x=8 min_q=0.019115 support_failures=0 beta_mean=0.0781433 beta_sd=0.0567097 pilot_corr=0.281238
+ rmse_cv/direct=3.52937e-05/5.41896e-06 coverage=95/96 of 100 estimated_var=1.0795e-09/3.22179e-11
+ total_steps=336458/336599 pilot_steps=25773.2 mse_step_gain=0.0235841
+
+coarse=16 x=12 min_q=0.019115 support_failures=0 beta_mean=0.173453 beta_sd=0.0442793 pilot_corr=0.773595
+ rmse_cv/direct=5.86921e-05/2.04387e-05 coverage=92/95 of 100 estimated_var=3.12821e-09/3.90047e-10
+ total_steps=206131/205967 pilot_steps=16314.9 mse_step_gain=0.121172
+
+coarse=22 x=4 min_q=0.0245804 support_failures=0 beta_mean=0.456166 beta_sd=0.133325 pilot_corr=0.737471
+ rmse_cv/direct=5.82274e-05/2.61108e-05 coverage=94/95 of 100 estimated_var=3.51134e-09/7.0082e-10
+ total_steps=207100/207281 pilot_steps=17001.5 mse_step_gain=0.201264
+
+coarse=22 x=8 min_q=0.0245804 support_failures=0 beta_mean=0.363727 beta_sd=0.125176 pilot_corr=0.593406
+ rmse_cv/direct=4.26996e-05/5.68571e-06 coverage=99/95 of 100 estimated_var=1.88594e-09/3.21385e-11
+ total_steps=336179/336539 pilot_steps=27348 mse_step_gain=0.0177495
+
+coarse=22 x=12 min_q=0.0245804 support_failures=0 beta_mean=0.524541 beta_sd=0.0777829 pilot_corr=0.935511
+ rmse_cv/direct=4.51169e-05/1.98492e-05 coverage=96/94 of 100 estimated_var=1.70632e-09/4.20485e-10
+ total_steps=206087/206070 pilot_steps=16928.9 mse_step_gain=0.19354
+reference_residual=2.77556e-17

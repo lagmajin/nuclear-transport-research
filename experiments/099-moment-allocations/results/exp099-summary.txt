@@ -1,0 +1,12 @@
+Exp099 moment-based source allocation
+common_field_ms=1.8831 numeric_setup_ms=58.0039 reference_residual=2.77555756e-17 rho_upper=0.928188237 iterations=293 weighted_residual=9.45305195e-15 min_q=0.0262655313 support_failures=0
+deterministic_quota=7538/964/3498 truth=0.0359683965
+equal rmse=2.73355448e-05 bias=-2.00120892e-06 predicted_var=8.40020613e-10 estimated_var=9.01245089e-10 coverage=196/200 main_steps=223909.14 pilot_steps=0 mean_trial_ms=7.690441 quota_mean=4000/4000/4000
+moments rmse=2.4357962e-05 bias=-7.83528903e-08 predicted_var=5.7599178e-10 estimated_var=6.42076954e-10 coverage=193/200 main_steps=168150.44 pilot_steps=0 mean_trial_ms=5.8366105 quota_mean=7538/964/3498
+pilot300 rmse=2.23989354e-05 bias=-7.00189284e-07 predicted_var=5.98270707e-10 estimated_var=5.57933724e-10 coverage=195/200 main_steps=171087.835 pilot_steps=16778.415 mean_trial_ms=6.56351 quota_mean=7232.935/1045.38/3721.685
+pilot3000 rmse=2.33184564e-05 bias=-1.35110298e-06 predicted_var=5.8355323e-10 estimated_var=5.72146757e-10 coverage=192/200 main_steps=169127.025 pilot_steps=167870.105 mean_trial_ms=11.6492855 quota_mean=7430.915/996.255/3572.83
+Equal-variance projections use linear main-work scaling.
+queries=1 equal_total_ms=9.5730985 moments_total_ms=63.8888008 pilot300_total_ms=6.72370954 pilot3000_total_ms=11.7340945
+queries=10 equal_total_ms=78.783085 moments_total_ms=99.905008 pilot300_total_ms=50.2891954 pilot3000_total_ms=100.393045
+queries=100 equal_total_ms=770.88295 moments_total_ms=460.06708 pilot300_total_ms=485.944054 pilot3000_total_ms=986.982546
+queries=1000 equal_total_ms=7691.8816 moments_total_ms=4061.6878 pilot300_total_ms=4842.49264 pilot3000_total_ms=9852.87756

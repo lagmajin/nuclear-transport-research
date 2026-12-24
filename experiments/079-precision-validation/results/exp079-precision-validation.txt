@@ -1,0 +1,21 @@
+Exp079 independent precision validation
+16^3 periodic, m=26, reference residual=2.7756e-17, setup_us=1443.0000
+3 independent 1M pilot batches, 100 independent validation batches.
+
+x=4 method=off pilot_relative_variances=0.0297/0.0299/0.0300 mean=0.0298 H=300 pilot_ms=1925.1646 validation_ms=17.8210
+relative_bias=0.0009 relative_RMSE=0.0100 mean_relative_SE=0.0092 coverage95=94/100 Wilson95=[0.8752,0.9722] within3=99/100 max_abs_z=3.1473
+
+x=4 method=window pilot_relative_variances=0.0285/0.0286/0.0298 mean=0.0290 H=299 pilot_ms=2175.5065 validation_ms=18.0149
+relative_bias=-0.0006 relative_RMSE=0.0106 mean_relative_SE=0.0099 coverage95=92/100 Wilson95=[0.8500,0.9589] within3=98/100 max_abs_z=3.7023
+
+x=8 method=off pilot_relative_variances=0.3941/0.4251/0.3869 mean=0.4020 H=4251 pilot_ms=3018.5312 validation_ms=409.8385
+relative_bias=-0.0008 relative_RMSE=0.0084 mean_relative_SE=0.0095 coverage95=97/100 Wilson95=[0.9155,0.9897] within3=99/100 max_abs_z=5.3476
+
+x=8 method=window pilot_relative_variances=0.3211/0.3208/0.3188 mean=0.3203 H=3212 pilot_ms=3445.9520 validation_ms=361.9358
+relative_bias=0.0015 relative_RMSE=0.0111 mean_relative_SE=0.0100 coverage95=94/100 Wilson95=[0.8752,0.9722] within3=100/100 max_abs_z=2.7078
+
+x=12 method=off pilot_relative_variances=0.0177/0.0184/0.0169 mean=0.0177 H=185 pilot_ms=1923.1551 validation_ms=12.0101
+relative_bias=0.0019 relative_RMSE=0.0139 mean_relative_SE=0.0104 coverage95=92/100 Wilson95=[0.8500,0.9589] within3=100/100 max_abs_z=2.8419
+
+x=12 method=window pilot_relative_variances=0.0176/0.0175/0.0176 mean=0.0176 H=177 pilot_ms=2227.7023 validation_ms=12.9047
+relative_bias=0.0004 relative_RMSE=0.0096 mean_relative_SE=0.0091 coverage95=96/100 Wilson95=[0.9016,0.9843] within3=100/100 max_abs_z=2.3700

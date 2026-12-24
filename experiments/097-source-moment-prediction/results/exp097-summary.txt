@@ -1,0 +1,14 @@
+Exp097 deterministic source variance prediction
+reference_residual=2.77555756e-17 min_q=0.0262655313 support_failures=0
+rho_lower=0.928188237 rho_upper=0.928188237 iterations=293 residual=9.13852327e-15 weighted_residual=9.45305195e-15 sup_error_bound=1.31636538e-13
+truth=0.0359683965 iid_root_variance=0.00149576354 equal_estimator_variance=8.40020613e-10 neyman_estimator_variance=5.75991695e-10
+x=2 mean_theory/MC=0.0896651643/0.0896640183 var_theory/MC=2.45543513e-05/2.22306214e-05 variance_MC_SE=1.26881525e-06
+x=8 mean_theory/MC=0.000994879798/0.000994599142 var_theory/MC=4.00423205e-07/3.83936142e-07 variance_MC_SE=1.73013137e-08
+x=12 mean_theory/MC=0.0172451455/0.0172453063 var_theory/MC=5.28596756e-06/5.34715077e-06 variance_MC_SE=2.81730665e-07
+iid_var_MC=0.0014913405 variance_MC_SE=1.77932648e-06
+guide_steps=4 covariance=0.000169144819 beta=8.52329647 controlled_var_theory/MC=5.40921033e-05/5.40119872e-05 variance_MC_SE=6.24519875e-07 mean_error=8.76638204e-06
+guide_steps=8 covariance=0.00070817919 beta=2.05488372 controlled_var_theory/MC=4.05376513e-05/4.04148806e-05 variance_MC_SE=6.22271846e-07 mean_error=8.52338024e-06
+guide_steps=16 covariance=0.00128270086 beta=1.15362001 controlled_var_theory/MC=1.60141597e-05/1.58115982e-05 variance_MC_SE=6.19619854e-07 mean_error=6.40426998e-06
+guide_steps=26 covariance=0.0014505103 beta=1.02401024 controlled_var_theory/MC=1.04261403e-05/1.02047156e-05 variance_MC_SE=6.19901394e-07 mean_error=4.14449608e-06
+guide_steps=500 covariance=0.00148568329 beta=1 controlled_var_theory/MC=1.00802474e-05/9.85745992e-06 variance_MC_SE=6.20238527e-07 mean_error=3.27379223e-06
+equal_variance_MC=7.7671412e-10 neyman_variance_MC=5.41443358e-10

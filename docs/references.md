@@ -133,6 +133,30 @@
 
 ## D. 検索・取得失敗ログ（理由の報告）
 
+Exp074–084 は既存コードと内部の反復データを使用した。外部資料の検索・取得は行っていない。層別配分の式と計時条件は各実験の README に記録した。
+
+Exp085–088 も内部の実験データを使用した。外部検索は行っていない。
+
+Exp089–092 は内部の反復実験。外部検索は行っていない。
+
+Exp093–096 は内部の反復実験。外部検索は行っていない。
+
+Exp097–098 は内部の数値検証。外部検索は行っていない。
+
+Exp099–104 のモデルと数値検証は各 README に記録した。外部検索は行っていない。
+
+Exp105–108 のモデルと数値検証は各 README に記録した。外部検索は行っていない。
+
+Exp109–112 のモデルと数値検証は各 README に記録した。外部検索は行っていない。
+
+Exp113–116 のモデルと数値検証は各 README に記録した。Exp115 の経験的 Bernstein 上界の出典は Maurer と Pontil, [2009](https://arxiv.org/abs/0907.3740)。
+
+Exp117–120 の数値検証は各 README に記録した。
+
+Exp121–124 の数値検証は各 README に記録した。
+
+Exp125–152 の数値検証は各 README に記録した。
+
 - `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。
   - 失敗クエリ例: 初回6件並列（CADIS/FW-CADIS/ADRRS/DSA/残差/暗黙的捕獲）の全件、DSA・残差・暗黙的捕獲の3件並列、global-VR/FW-CADIS-in-rendering と DSA の2件並列。単発リトライでも DSA・残差・暗黙的捕獲・global-VR は 502 だった。
   - 成功したクエリ: CADIS 単独、FW-CADIS、ADRRS、"residual ratio tracking Novak ..."（jannovak.info とコース資料を返した）。並列バーストで顕著だが単発でも失敗があり、クエリ内容ではなく検索バックエンド側の障害/レート制限と判断した。
@@ -197,3 +221,7 @@
 - <https://jannovak.info/publications/SDTracking/index.html>
 - <https://jannovak.info/>
 - <https://arxiv.org/abs/2301.03882>
+
+## Exp074–075 計時訂正
+
+場の生成費用は両方式に共通である。旧結果の7–190倍という比較と1,579回、7,855回という償却回数を撤回した。M2 と rho は rho 判定の追加費用として計上する。単一計時からの外挿には測定の揺らぎがある。
