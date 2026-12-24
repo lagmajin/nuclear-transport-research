@@ -1,0 +1,42 @@
+Exp122 optional stopping for bounded light samples
+trials=1000 delta=0.05 epsilon=0.01 range=0.537943708 checkpoints=11
+
+shadow=0 radius=0 reference=0.346247684 ref_diff=6.70674627e-12
+normal_stop coverage=961/1000 mean_n=512 bias=8.70909107e-05 rmse=0.00388987405 mean_width=0.0160255339 within_eps=990/1000 forced=0 stops=0/0/0/0/1000/0/0/0/0/0/0
+hoeffding_stop coverage=1000/1000 mean_n=16384 bias=-6.77122021e-06 rmse=0.000722735279 mean_width=0.01721497 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/1000/0
+bernstein_stop coverage=1000/1000 mean_n=4096 bias=7.56840046e-06 rmse=0.00139662254 mean_width=0.0173488466 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/1000/0/0/0
+normal_fixed coverage=946/1000 mean_n=32768 bias=-1.00646283e-06 rmse=0.000501992805 mean_width=0.00200536512 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+hoeffding_fixed coverage=1000/1000 mean_n=32768 bias=-1.00646283e-06 rmse=0.000501992805 mean_width=0.0080718688 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+bernstein_fixed coverage=999/1000 mean_n=32768 bias=-1.00646283e-06 rmse=0.000501992805 mean_width=0.00336471387 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+
+shadow=1 radius=0.7 reference=0.241335952 ref_diff=5.62772051e-13
+normal_stop coverage=945/1000 mean_n=1024 bias=0.000100711368 rmse=0.00449761529 mean_width=0.0178418825 within_eps=974/1000 forced=0 stops=0/0/0/0/0/1000/0/0/0/0/0
+hoeffding_stop coverage=1000/1000 mean_n=16384 bias=2.36740313e-05 rmse=0.0011374108 mean_width=0.01721497 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/1000/0
+bernstein_stop coverage=1000/1000 mean_n=8192 bias=1.97057364e-05 rmse=0.00159538843 mean_width=0.0162990712 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/1000/0/0
+normal_fixed coverage=961/1000 mean_n=32768 bias=9.70039775e-06 rmse=0.000777253161 mean_width=0.0031564279 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+hoeffding_fixed coverage=1000/1000 mean_n=32768 bias=9.70039775e-06 rmse=0.000777253161 mean_width=0.0080718688 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+bernstein_fixed coverage=998/1000 mean_n=32768 bias=9.70039775e-06 rmse=0.000777253161 mean_width=0.00510332888 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+
+shadow=2 radius=1.7 reference=0.00202413026 ref_diff=2.84461257e-13
+normal_stop coverage=310/1000 mean_n=41.664 bias=-0.000686369831 rmse=0.00233802255 mean_width=0.00339739864 within_eps=1000/1000 forced=0 stops=708/287/5/0/0/0/0/0/0/0/0
+hoeffding_stop coverage=1000/1000 mean_n=16384 bias=-1.05069457e-05 rmse=0.000146767227 mean_width=0.0106211083 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/1000/0
+bernstein_stop coverage=1000/1000 mean_n=2048 bias=-2.23670164e-05 rmse=0.000414929828 mean_width=0.00882721005 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/1000/0/0/0/0
+normal_fixed coverage=947/1000 mean_n=32768 bias=-4.10012774e-06 rmse=0.000102666258 mean_width=0.000402935329 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+hoeffding_fixed coverage=1000/1000 mean_n=32768 bias=-4.10012774e-06 rmse=0.000102666258 mean_width=0.00605596453 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+bernstein_fixed coverage=1000/1000 mean_n=32768 bias=-4.10012774e-06 rmse=0.000102666258 mean_width=0.000944334606 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+
+shadow=3 radius=1.82 reference=3.24312765e-05 ref_diff=3.40866387e-16
+normal_stop coverage=5/1000 mean_n=32 bias=-7.45605351e-06 rmse=0.000352399012 mean_width=7.39257604e-05 within_eps=1000/1000 forced=0 stops=1000/0/0/0/0/0/0/0/0/0/0
+hoeffding_stop coverage=1000/1000 mean_n=16384 bias=4.47956227e-08 rmse=1.78552202e-05 mean_width=0.00863996109 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/1000/0
+bernstein_stop coverage=1000/1000 mean_n=1206.272 bias=-1.38443517e-05 rmse=4.62642035e-05 mean_width=0.00919026055 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/822/178/0/0/0/0
+normal_fixed coverage=890/1000 mean_n=32768 bias=1.9203674e-07 rmse=1.26570093e-05 mean_width=4.82195653e-05 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+hoeffding_fixed coverage=1000/1000 mean_n=32768 bias=1.9203674e-07 rmse=1.26570093e-05 mean_width=0.00406855771 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+bernstein_fixed coverage=1000/1000 mean_n=32768 bias=1.9203674e-07 rmse=1.26570093e-05 mean_width=0.000237100303 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+
+shadow=4 radius=1.85 reference=0 ref_diff=0
+normal_stop coverage=1000/1000 mean_n=32 bias=0 rmse=0 mean_width=0 within_eps=1000/1000 forced=0 stops=1000/0/0/0/0/0/0/0/0/0/0
+hoeffding_stop coverage=1000/1000 mean_n=16384 bias=0 rmse=0 mean_width=0.00860748501 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/1000/0
+bernstein_stop coverage=1000/1000 mean_n=1024 bias=0 rmse=0 mean_width=0.00996271637 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/1000/0/0/0/0/0
+normal_fixed coverage=1000/1000 mean_n=32768 bias=0 rmse=0 mean_width=0 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+hoeffding_fixed coverage=1000/1000 mean_n=32768 bias=0 rmse=0 mean_width=0.0040359344 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000
+bernstein_fixed coverage=1000/1000 mean_n=32768 bias=0 rmse=0 mean_width=0.000167861828 within_eps=1000/1000 forced=0 stops=0/0/0/0/0/0/0/0/0/0/1000

@@ -480,3 +480,10 @@
 - [Exp118](../experiments/118-stratified-light-intervals/README.md): 層ごとの既知の上界は有界区間を狭める。
 - [Exp120](../experiments/120-tangent-visibility-precision/README.md): 接線付近の可視面積は直接式で桁落ちし、有理化で改善した。
 - [Exp119](../experiments/119-two-disk-visible-quadrature/README.md): 2円盤の重複を処理する可視写像で広範遮蔽の求積誤差が縮小した。
+
+## Exp121–124 — 求積と停止【完了 2026-12-24】
+
+- [Exp121](../experiments/121-deterministic-area-quadrature/README.md): 遮蔽境界の端点変換で決定論的求積の収束が改善した。
+- [Exp122](../experiments/122-optional-light-stopping/README.md): 逐次停止では正規近似がまれな寄与を見逃した。
+- [Exp123](../experiments/123-unoccluded-control-variate/README.md): 遮蔽部分を直接標本化すると小円盤で誤差が大幅に減った。
+- [Exp124](../experiments/124-solid-angle-rectangles/README.md): 立体角標本化は広い光源で低分散だが二分法の反転費用が高かった。
