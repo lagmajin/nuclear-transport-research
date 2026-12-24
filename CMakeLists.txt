@@ -177,3 +177,5 @@ add_subdirectory(experiments/164-2d-distributed-closed-form)
 add_subdirectory(experiments/165-2d-adaptive-kappa-adjoint)
 
 add_subdirectory(experiments/168-timing-h40k)
+
+add_subdirectory(experiments/169-timing-h100k)
