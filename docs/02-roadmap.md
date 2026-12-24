@@ -452,3 +452,10 @@
 - [Exp102](../experiments/102-multiple-area-lights/README.md): 複数光源の輝度比例は遮蔽が広い条件で一様面積より悪化。
 - [Exp103](../experiments/103-light-selection-optimization/README.md): 可視性を含む二次モーメントで光源確率を最適化。小さい pilot は可視領域を見逃した。
 - [Exp104](../experiments/104-3d-area-light-mis/README.md): 3D 矩形光源で余弦・面積・MIS を比較。単一光源では面積法が低 RMSE。
+
+## Exp105–108 — 光沢、有限分散、可視領域【完了 2026-12-24】
+
+- [Exp105](../experiments/105-glossy-area-light-mis/README.md): 光沢ローブが光源を外すと標本誤差推定も失敗し得る。
+- [Exp106](../experiments/106-defensive-radiosity/README.md): アナログ混合で弱いガイドの二次モーメントを有限にできる条件を調べた。
+- [Exp107](../experiments/107-visible-area-sampling/README.md): 可視面積による標本化は広範遮蔽で RMSE を下げるが、棄却費用が増える。
+- [Exp108](../experiments/108-3d-multiple-light-mis/README.md): 複数光源では遮蔽の程度で輝度比例と面積一様の優劣が変わる。

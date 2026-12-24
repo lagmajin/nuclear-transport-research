@@ -1,0 +1,40 @@
+Exp108 3D multiple rectangular lights
+shadow=0 reference=0.5678910694 quadrature_difference_sum=1.06811133e-09
+ n=128 method=cosine bias=-0.004846147502 bias_se=0.006111124748 rmse=0.1221657791 mean_var=0.01367339697 mean_visibility_checks=24.7125 coverage=372/400
+ n=128 method=area_uniform bias=2.617327159e-05 bias_se=0.003524024467 rmse=0.07039233847 mean_var=0.004753411214 mean_visibility_checks=128 coverage=373/400
+ n=128 method=area_power bias=-0.0008006565325 bias_se=0.001301615999 rmse=0.0260120843 mean_var=0.0007733593239 mean_visibility_checks=128 coverage=382/400
+ n=128 method=mix_power bias=-0.00131818704 bias_se=0.002676504859 rmse=0.05347939082 mean_var=0.0029402008 mean_visibility_checks=76.515 coverage=378/400
+ n=128 method=fixed_power bias=0.005711220564 bias_se=0.002078118667 rmse=0.04190143602 mean_var=0.001857625929 mean_visibility_checks=76.745 coverage=381/400
+ n=128 method=fixed_uniform bias=-0.0008479664736 bias_se=0.004031835724 rmse=0.08054031953 mean_var=0.007019720604 mean_visibility_checks=76.52 coverage=374/400
+ n=1024 method=cosine bias=0.001861372029 bias_se=0.002107086851 rmse=0.04213016604 mean_var=0.001722480006 mean_visibility_checks=200.755 coverage=378/400
+ n=1024 method=area_uniform bias=0.002554898675 bias_se=0.001194270456 rmse=0.02399195686 mean_var=0.0005962113123 mean_visibility_checks=1024 coverage=383/400
+ n=1024 method=area_power bias=-8.789252372e-05 bias_se=0.0004686240999 rmse=0.009361171687 mean_var=9.671907928e-05 mean_visibility_checks=1024 coverage=384/400
+ n=1024 method=mix_power bias=-0.0003430894231 bias_se=0.0009949678332 rmse=0.01987742803 mean_var=0.0003684694516 mean_visibility_checks=611.3225 coverage=376/400
+ n=1024 method=fixed_power bias=-0.0004274981681 bias_se=0.0007589447885 rmse=0.01516593664 mean_var=0.0002297682817 mean_visibility_checks=611.9225 coverage=377/400
+ n=1024 method=fixed_uniform bias=-0.003025376684 bias_se=0.00147505593 rmse=0.02961913423 mean_var=0.0008731750402 mean_visibility_checks=610.8975 coverage=376/400
+shadow=1 reference=0.2284680717 quadrature_difference_sum=1.325379953e-09
+ n=128 method=cosine bias=-0.004887993558 bias_se=0.00338200819 rmse=0.06773216563 mean_var=0.005134313112 mean_visibility_checks=24.7775 coverage=371/400
+ n=128 method=area_uniform bias=-3.224920008e-05 bias_se=0.002159181169 rmse=0.04312962213 mean_var=0.001860203739 mean_visibility_checks=128 coverage=370/400
+ n=128 method=area_power bias=-0.0001610154696 bias_se=0.001291493663 rmse=0.0257980682 mean_var=0.00067298646 mean_visibility_checks=128 coverage=378/400
+ n=128 method=mix_power bias=-0.002432672411 bias_se=0.001818469835 rmse=0.03640527543 mean_var=0.001388005225 mean_visibility_checks=76.41 coverage=371/400
+ n=128 method=fixed_power bias=0.001260787052 bias_se=0.001706568945 rmse=0.03411199543 mean_var=0.001220934523 mean_visibility_checks=76.575 coverage=377/400
+ n=128 method=fixed_uniform bias=-0.0005932995942 bias_se=0.002745248204 rmse=0.05483949944 mean_var=0.002673776778 mean_visibility_checks=76.525 coverage=363/400
+ n=1024 method=cosine bias=-0.0008157279332 bias_se=0.001240223529 rmse=0.02478687189 mean_var=0.0006521345415 mean_visibility_checks=200.255 coverage=380/400
+ n=1024 method=area_uniform bias=-0.001002838604 bias_se=0.0007808264076 rmse=0.01562920174 mean_var=0.0002314239612 mean_visibility_checks=1024 coverage=381/400
+ n=1024 method=area_power bias=0.0001157758845 bias_se=0.0004740349547 rmse=0.009469548576 mean_var=8.417586075e-05 mean_visibility_checks=1024 coverage=380/400
+ n=1024 method=mix_power bias=-0.0008978515537 bias_se=0.0006417548455 rmse=0.0128504475 mean_var=0.0001744942819 mean_visibility_checks=611.285 coverage=386/400
+ n=1024 method=fixed_power bias=-0.0005307541262 bias_se=0.0005842926234 rmse=0.01168329791 mean_var=0.0001517204106 mean_visibility_checks=611.6175 coverage=379/400
+ n=1024 method=fixed_uniform bias=-0.0006023386187 bias_se=0.0009251653412 rmse=0.01848997686 mean_var=0.0003331728905 mean_visibility_checks=612.8625 coverage=377/400
+shadow=2 reference=0.05178168403 quadrature_difference_sum=6.129666774e-11
+ n=128 method=cosine bias=-0.000143012151 bias_se=0.00101006557 rmse=0.02017655081 mean_var=0.0003866972796 mean_visibility_checks=25.06 coverage=363/400
+ n=128 method=area_uniform bias=4.482570926e-07 bias_se=0.0002367482757 rmse=0.004729043125 mean_var=2.192449109e-05 mean_visibility_checks=128 coverage=379/400
+ n=128 method=area_power bias=2.683989444e-05 bias_se=0.0003860567692 rmse=0.007711524633 mean_var=5.388549915e-05 mean_visibility_checks=128 coverage=369/400
+ n=128 method=mix_power bias=0.0003507271905 bias_se=0.0005023875964 rmse=0.01004131142 mean_var=0.0001015544654 mean_visibility_checks=77.1 coverage=379/400
+ n=128 method=fixed_power bias=0.0012990875 bias_se=0.0004679046616 rmse=0.009436238789 mean_var=9.413992822e-05 mean_visibility_checks=76.6925 coverage=384/400
+ n=128 method=fixed_uniform bias=-4.859418303e-05 bias_se=0.0003125530684 rmse=0.006243431765 mean_var=4.221658827e-05 mean_visibility_checks=76.6325 coverage=387/400
+ n=1024 method=cosine bias=0.0005901421459 bias_se=0.0003460328113 rmse=0.006937147227 mean_var=4.920072423e-05 mean_visibility_checks=201.32 coverage=385/400
+ n=1024 method=area_uniform bias=0.0001039341315 bias_se=8.44132537e-05 rmse=0.001689353624 mean_var=2.741065786e-06 mean_visibility_checks=1024 coverage=375/400
+ n=1024 method=area_power bias=-7.679803856e-05 bias_se=0.0001262343444 rmse=0.0025226983 mean_var=6.720456572e-06 mean_visibility_checks=1024 coverage=381/400
+ n=1024 method=mix_power bias=0.0002273595647 bias_se=0.000173583196 rmse=0.003474767852 mean_var=1.265001517e-05 mean_visibility_checks=612.1975 coverage=382/400
+ n=1024 method=fixed_power bias=-5.980785667e-05 bias_se=0.0001638727255 rmse=0.003273901461 mean_var=1.142181676e-05 mean_visibility_checks=612.0025 coverage=377/400
+ n=1024 method=fixed_uniform bias=-0.0001098787214 bias_se=0.0001202414757 rmse=0.002404333653 mean_var=5.202635719e-06 mean_visibility_checks=611.4625 coverage=384/400
