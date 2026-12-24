@@ -473,3 +473,10 @@
 - [Exp114](../experiments/114-visible-randomized-quadrature/README.md): 可視領域への写像で遮蔽付き求積の誤差が縮小した。
 - [Exp115](../experiments/115-bounded-light-intervals/README.md): まれな寄与で正規近似の被覆が低下。有限標本の有界区間は保守的だった。
 - [Exp116](../experiments/116-random-shift-replication/README.md): 格子の反復数は誤差と区間推定の両方に影響した。
+
+## Exp117–118, 120 — 格子と数値精度【完了 2026-12-24】
+
+- [Exp117](../experiments/117-lattice-generator-sensitivity/README.md): 同じ点数でも格子生成ベクトルにより誤差と被覆が変わった。
+- [Exp118](../experiments/118-stratified-light-intervals/README.md): 層ごとの既知の上界は有界区間を狭める。
+- [Exp120](../experiments/120-tangent-visibility-precision/README.md): 接線付近の可視面積は直接式で桁落ちし、有理化で改善した。
+- [Exp119](../experiments/119-two-disk-visible-quadrature/README.md): 2円盤の重複を処理する可視写像で広範遮蔽の求積誤差が縮小した。
