@@ -1,0 +1,25 @@
+Exp171: window split-threshold sensitivity beta=2.0 (Issue #4 window-param sweep), based on Exp169 harness on the 3D periodic stop (window pays off)
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=100000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 1.535e+02 | 27.4 | 2.2e-05 | 1.129 | 1.000 |
+| always (window) | 1.0008 | 1.095e+01 | 55.6 | 1.9e-05 | 1.000 | 1.129 |
+| criterion | 1.0008 | 1.095e+01 | 55.6 | 1.9e-05 | 1.000 | 1.129 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 17.9 | 545.2 | 1197.3 |
+| us/root-history | - | 1.090 | 2.395 |
+| total incl setup (ms) | 563.1 | 1215.2 | - |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
