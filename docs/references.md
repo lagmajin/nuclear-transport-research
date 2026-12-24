@@ -149,6 +149,8 @@ Exp105–108 のモデルと数値検証は各 README に記録した。外部�
 
 Exp109–112 のモデルと数値検証は各 README に記録した。外部検索は行っていない。
 
+Exp113–116 のモデルと数値検証は各 README に記録した。Exp115 の経験的 Bernstein 上界の出典は Maurer と Pontil, [2009](https://arxiv.org/abs/0907.3740)。
+
 - `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。
   - 失敗クエリ例: 初回6件並列（CADIS/FW-CADIS/ADRRS/DSA/残差/暗黙的捕獲）の全件、DSA・残差・暗黙的捕獲の3件並列、global-VR/FW-CADIS-in-rendering と DSA の2件並列。単発リトライでも DSA・残差・暗黙的捕獲・global-VR は 502 だった。
   - 成功したクエリ: CADIS 単独、FW-CADIS、ADRRS、"residual ratio tracking Novak ..."（jannovak.info とコース資料を返した）。並列バーストで顕著だが単発でも失敗があり、クエリ内容ではなく検索バックエンド側の障害/レート制限と判断した。

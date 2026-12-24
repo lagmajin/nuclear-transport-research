@@ -466,3 +466,10 @@
 - [Exp110](../experiments/110-glossy-occlusion-mis/README.md): 遮蔽を含む光沢照明で MIS と単独の提案を比較。
 - [Exp111](../experiments/111-radiosity-mesh-convergence/README.md): パッチ細分化とガイドの分散を別々に評価。
 - [Exp112](../experiments/112-randomized-area-quadrature/README.md): ランダム化格子は滑らかな積分に有利だが遮蔽境界で利得が縮む。
+
+## Exp113–116 — 光沢、可視写像、区間推定【完了 2026-12-24】
+
+- [Exp113](../experiments/113-glossy-multiple-light-selection/README.md): 光沢を考慮した光源選択と MIS を比較。
+- [Exp114](../experiments/114-visible-randomized-quadrature/README.md): 可視領域への写像で遮蔽付き求積の誤差が縮小した。
+- [Exp115](../experiments/115-bounded-light-intervals/README.md): まれな寄与で正規近似の被覆が低下。有限標本の有界区間は保守的だった。
+- [Exp116](../experiments/116-random-shift-replication/README.md): 格子の反復数は誤差と区間推定の両方に影響した。
