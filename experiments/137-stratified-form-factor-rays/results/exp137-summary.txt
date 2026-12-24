@@ -1,0 +1,19 @@
+Exp137 stratified form-factor rays
+n=256 sequence=iid constraint=raw matrix_rmse=0.02293668614 mean_row_error=0 mean_recip_error=0.07169921875
+n=256 sequence=iid constraint=symmetric matrix_rmse=0.0162296636 mean_row_error=0.04528320312 mean_recip_error=0
+n=256 sequence=iid constraint=balanced matrix_rmse=0.01410601764 mean_row_error=7.891673426e-13 mean_recip_error=0
+n=256 sequence=jitter4d constraint=raw matrix_rmse=0.01537630172 mean_row_error=0 mean_recip_error=0.04838867188
+n=256 sequence=jitter4d constraint=symmetric matrix_rmse=0.01092581759 mean_row_error=0.03073242187 mean_recip_error=0
+n=256 sequence=jitter4d constraint=balanced matrix_rmse=0.00943667819 mean_row_error=7.949416125e-13 mean_recip_error=0
+n=256 sequence=shifted_lattice constraint=raw matrix_rmse=0.00999338045 mean_row_error=0 mean_recip_error=0.01989257812
+n=256 sequence=shifted_lattice constraint=symmetric matrix_rmse=0.007827063081 mean_row_error=0.007084960938 mean_recip_error=0
+n=256 sequence=shifted_lattice constraint=balanced matrix_rmse=0.007403310871 mean_row_error=7.477690689e-13 mean_recip_error=0
+n=4096 sequence=iid constraint=raw matrix_rmse=0.005674068361 mean_row_error=0 mean_recip_error=0.01791687012
+n=4096 sequence=iid constraint=symmetric matrix_rmse=0.004012249605 mean_row_error=0.011015625 mean_recip_error=0
+n=4096 sequence=iid constraint=balanced matrix_rmse=0.003495115404 mean_row_error=7.813866221e-13 mean_recip_error=0
+n=4096 sequence=jitter4d constraint=raw matrix_rmse=0.002714977167 mean_row_error=0 mean_recip_error=0.008395385742
+n=4096 sequence=jitter4d constraint=symmetric matrix_rmse=0.001930103659 mean_row_error=0.005323181152 mean_recip_error=0
+n=4096 sequence=jitter4d constraint=balanced matrix_rmse=0.001669337607 mean_row_error=7.784745071e-13 mean_recip_error=0
+n=4096 sequence=shifted_lattice constraint=raw matrix_rmse=0.007576537892 mean_row_error=0 mean_recip_error=0.01143798828
+n=4096 sequence=shifted_lattice constraint=symmetric matrix_rmse=0.006758259214 mean_row_error=0.004336547852 mean_recip_error=0
+n=4096 sequence=shifted_lattice constraint=balanced matrix_rmse=0.006580426387 mean_row_error=7.750672326e-13 mean_recip_error=0

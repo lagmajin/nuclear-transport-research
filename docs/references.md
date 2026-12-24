@@ -155,7 +155,7 @@ Exp117–120 の数値検証は各 README に記録した。
 
 Exp121–124 の数値検証は各 README に記録した。
 
-Exp125–132、136 の数値検証は各 README に記録した。
+Exp125–137 の数値検証は各 README に記録した。
 
 - `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。
   - 失敗クエリ例: 初回6件並列（CADIS/FW-CADIS/ADRRS/DSA/残差/暗黙的捕獲）の全件、DSA・残差・暗黙的捕獲の3件並列、global-VR/FW-CADIS-in-rendering と DSA の2件並列。単発リトライでも DSA・残差・暗黙的捕獲・global-VR は 502 だった。

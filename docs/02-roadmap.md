@@ -502,3 +502,7 @@
 - [Exp134](../experiments/134-tilted-patch-form-factors/README.md): 傾いた面の形態係数で面積対法と ray hit を比較した。
 - [Exp135](../experiments/135-cube-radiosity-propagation/README.md): 交換係数行列の誤差が反射率とともにラジオシティへ伝わる。
 - [Exp136](../experiments/136-touching-patch-quadrature/README.md): 接する直交面の特異求積に変数変換を適用した。
+
+## Exp137 — 形態係数の層別【完了 2026-12-24】
+
+- [Exp137](../experiments/137-stratified-form-factor-rays/README.md): 4D jitter は IID より誤差を下げたが、試した rank-1 格子は悪化した。
