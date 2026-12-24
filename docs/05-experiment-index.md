@@ -15,14 +15,14 @@
 
 ## 2. nuclear への適用: 物理移動でなく tag index を先に導入
 
-nuclear は ~231 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
+nuclear は ~232 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
 
 そこで参考方式の検索性の核心——**主題束の索引・技術タグ逆引き・物理/旧パス対応・移行メモ**——を、物理ディレクトリを動かさずに導入する:
 
 - 物理配置は現行 `experiments/NNN-slug/` を**全て維持**（= 参考リポジトリの poisson3d 例外方針を全実験に適用する形）。
 - 主題・タグの分類は本ファイルと [04](04-naming-and-categories.md) の語彙、番号→物理パスの正確対応は機械生成 [05-exp-paths.md](05-exp-paths.md)、時系列の正典は [02-roadmap.md](02-roadmap.md)・各 README・Issue が担う。
-- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。
-- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全231の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
+- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目の適用は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）。
+- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全232の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
 
 ## 3. 主題束・技術タグ語彙と参考リポジトリ層の対応
 
@@ -37,7 +37,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | `vr` | 制御変数・antithetic・層化/非一様源サンプリング・pilot/batch-means・paired/holdout・source stratification | sampling, estimation, control-variate, stratification, pilot, batch-means；参考 02/03 | 084–099 の pilot/strat/antithetic/control/batch、116 replication、123-unoccluded-control-variate（win/tail と重なる帯は主な問いで決定） |
 | `ana` | 分析・効率上限/Amdahl/Roofline・索引・調査・方法論（C++/MC ターゲットなし） | methodology, reproducibility, shared-benchmark, cross-repo；参考 07-cross-domain-and-methodology, docs/methodology.md | 157-efficiency-ceiling-analysis、docs/01-survey、03-second-moment-thread、04/05 索引・規則 |
 
-## 4. 主要 Exp153–174 の分類（最近・並行スレッド）
+## 4. 主要 Exp153–175 の分類（最近・並行スレッド）
 
 | Exp | ディレクトリ | cat | 主題・状態 |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/
 - 現行 `experiments/NNN-slug/` の物理パスは当面**全て維持**（= 参考の poisson3d 例外を全実験に適用）。本コミットでは tag index（04/05/05-exp-paths）の追加のみで物理 `git mv` は行わない。
 - 移動する場合はドメイン単位・1コミットとし、`git mv` で履歴を保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR/コメント・roadmap 参照を更新、旧→新パス対応を本ファイルか移行メモに記録する。
 - 番号重複（dev 並行 067–123）・`157-` 二重・`164-167` の `2d-` 混在・非番号的 slug は、物理移動時に番号主キーと完全ディレクトリ名を保ったまま整理し、Exp103/104・Exp156/157/158・Exp160–174 で一貫してきた「履歴リネームせず完全名と索引注記で対応」原則を優先する。
-- 全231ディレクトリの一括再編は巨大 diff・EOL/rename 検出・パス更新漏れ・帰属のリスクがあるため、オーナー確認と優先ドメイン（例: 最近の `win` 系 Exp153–174、または dev 並行 067–123）の指定が必要。
+- 全232ディレクトリの一括再編は巨大 diff・EOL/rename 検出・パス更新漏れ・帰属のリスクがあるため、オーナー確認と優先ドメイン（例: 最近の `win` 系 Exp153–174、または dev 並行 067–123）の指定が必要。
 
 ## 6. 出典
 
