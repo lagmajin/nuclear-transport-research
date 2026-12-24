@@ -153,3 +153,5 @@ add_subdirectory(experiments/151-aspect-edge-rule)
 add_subdirectory(experiments/152-edge-second-moment)
 
 add_subdirectory(experiments/153-window-efficiency-harness)
+
+add_subdirectory(experiments/154-total-cost-h40k)
