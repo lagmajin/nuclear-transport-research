@@ -384,3 +384,7 @@
 ## Exp072 — 周期3D場で線源を変え窓利得を確認【完了 2026-12-24】
 
 - sourceをx=1,y=8..24,z=1の線源に変えたところ、m=24/26/28のbeta=4窓は全て中立（var×cost 1.00倍）。rho=0.9148–0.9465、min q≥0.0255、support fail=0、|z|<0.4。pilotは全件不発。Exp071の中心点源での利得はこのsourceに一般化しない。次はsource位置依存を調べる。
+
+## Exp073 — source位置を変えbeta=4 windowを検証【完了 2026-12-24】
+
+- 3D 16³ periodic m=26、point source x=4/8/12でbeta=4を比較。var×cost利得1.01–1.03倍と小さく、Exp071の中心源1.06–1.17倍を再現せず。rho=0.9282、min q=0.02627、support fail=0。総時間比較を次に行う。
