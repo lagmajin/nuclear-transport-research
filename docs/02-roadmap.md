@@ -667,3 +667,9 @@
 - C++17 標準のみ、pure な遷移関数 + RNG で CUDA/HLSL 移植を容易にする。外部論文は出典と URL を `docs/references.md` に追記し、検索失敗時はその理由を同じく記録する。
 - コミット・プッシュ: 実験単位でコミットする。リモートが未設定の間はローカルコミットのみ。リモート URL が提供され次第 `git remote add` してプッシュする。
 - **2026-12-24: m_pos の一般式 → Exp103 (commit 未定)**: m_pos = 1 + 支持グラフの離心率で、本媒質では gx。1D/2D/3D・非立方・バリア・吸収スケールの 15 ケースで経験値と一致（バリアと吸収は支持を変えないので m_pos に影響しない）。
+
+
+- **2026-12-24: 並行セッション分支 `research/exp034-support-second-moment` (e500853, dev Exp067–152, 43コミット) の履歴的マージ close-out**。PR #3 の ff マージ (`7aaddf3`) 後に同分支へ並行セッションが Exp067–152 を積み、master も同じ基点から Exp067–123（122コミット、Issue #2 の窓/RR・ρ(M2) 有限性証明・尾指数/lognormal スレッド）を並行進行したため、番号 067–123 を別内容・別ディレクトリ名で再利用して分岐。最終 CG スレッド Exp124–152 は PR #5（merge `08e4fce`）で master へ移植済み（ブロブ同一）。
+  - 今回のマージで dev Exp067–152 の全実験ディレクトリ・ファイルと43コミットの履歴を master のツリー/DAG に取り込んだ（`git merge -X ours --no-commit origin/research/exp034-support-second-moment` 後、衝突した top-level `CMakeLists.txt` と `docs/02-roadmap.md` を既知良好な master 版 `4ab94af` に確定してコミット）。dev 067–123 は並行ディレクトリ名のままツリーに追加されるが、top-level `add_subdirectory` は master 側リスト（Exp001–123 + 移植 124–152、146行）を維持し、重複 CMake ターゲット `exp067…exp123` を避ける（dev 067–123 は top-level 未登録。既存 Exp121–123 の未登録パターンと同様で、登録済みビルドは従来どおり green）。
+  - 内容の対応: dev 067–077 の窓/RR/有効化判定/計時は Issue #2 の並行セッションと同じ研究で、dev SHA `f3a05ad`/`54c694f`/`b23557e` が Exp074–076 の計時を Issue #2 に報告済み。master Exp063–076 + Exp077–123 に RR/分割・複合判定 `ρ>0.90 かつ m≥1.25·m_pos`・ρ 証明・尾/lognormal 結論として統合・継続されている。dev 078–099（層別化・制御変数・antithetic・mixture MIS・パイロット配分・反復/バッチ平均統計）と dev 100–123（面光源/グロッシー照明・防御的放射・ランダム/決定論求積・MIS）は並行セッション独自の VR/サンプリングおよび CG 照明/放射ラインで、CG 側は移植 124–152 の前段にあたる。これらは内容を master ツリーへ採用したのではなく、分支 `origin/research/exp034-support-second-moment` (`e500853`) とマージ親の履歴に保存し、参照・将来の空き番号 153+ への選択的リナンバ移植候補として残す。分支は削除していない。
+  - これは並行番号衝突に対する履歴/DAG の close-out マージであり、dev Exp067–123 のツリーをそのまま master の登録ビルドへ採用するものではない。研究の厳密性（warning-free・生データ一致・A/B/C・z/CI・ρ 証明）は、移植・登録済みの master 側実験（Exp001–152 のうち top-level 登録分）で維持される。
