@@ -159,3 +159,5 @@ add_subdirectory(experiments/154-total-cost-h40k)
 add_subdirectory(experiments/155-nobarrier-periodic)
 
 add_subdirectory(experiments/156-strong-barrier-periodic)
+
+add_subdirectory(experiments/157-noncubic-periodic)
