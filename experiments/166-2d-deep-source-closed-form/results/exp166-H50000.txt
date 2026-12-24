@@ -1,0 +1,25 @@
+Exp166: 2D deep source + source bias + closed-form adjoint tradeoff
+GX=8 GY=8 source region=(1,3..6) H=50000 baseSeed=20261223
+absorption: left 2 cols a=0.30 (deep source), top/bottom rows a=0.20, middle a=0.10
+T_src (avg T over source region) = 0.000655
+setup time exact adjoint (64x64 dense Gaussian elimination): 14.800000 us
+
+| method | mean | SE | z | coll/root | us/root (MC) | setup (us) | total us/root | FOM (MC) | FOM (incl setup) |
+|---|---|---|---|---|---|---|---|---|---|
+| Analog | 0.000660 | 0.000115 | 0.043440 | 2.496120 | 0.186208 | 0.000000 | 0.186208 | 3546.693370 | 3546.693370 |
+| ImplicitCapture | 0.000628 | 0.000030 | -0.877932 | 9.841060 | 0.223016 | 0.000000 | 0.223016 | 38643.817674 | 38643.817674 |
+| SourceBias+DirBias-exact | 0.000655 | 0.000000 | -0.000048 | 17.989200 | 0.415552 | 20.500000 | 0.415962 | 2573768692763902464.000000 | 2571231814000858624.000000 |
+| SourceBias+DirBias-exp | 0.000687 | 0.000016 | 1.975323 | 21.636380 | 1.118924 | 0.000000 | 1.118924 | 32886.765478 | 32886.765478 |
+| SourceBias+DirBias-linear | 0.000654 | 0.000005 | -0.146028 | 28.276920 | 1.065248 | 0.000000 | 1.065248 | 307629.576429 | 307629.576429 |
+
+checks (finite-sample CLT, |z|<=3 OK; inf z = zero variance):
+See means vs T_src=0.000655 above.
+
+note: Source region = x=1, y=3..6 (high absorption a=0.30 in left 2 cols).
+      SourceBias: q_i = I_i / sumI, w0 = P_i/q_i. I varies per method.
+      DirBias: adjoint-driven 4-dir q=I[neighbor]/sumI (right boundary score 1).
+      Source biasing + direction biasing are importance sampling of the analog transition.
+      With exact I=T: SourceBias+DirBias achieves zero variance (w0*T_i = T_src).
+      With approx I (exp/linear): unbiased but nonzero variance; efficiency depends on I quality.
+      Reference T_src = average of T_i over source region = 0.000655
+      setup time exact adjoint (64x64 dense Gaussian elimination): 14.800000 us

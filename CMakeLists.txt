@@ -185,3 +185,4 @@ add_subdirectory(experiments/170-timing-h1m)
 add_subdirectory(experiments/171-window-beta2)
 
 add_subdirectory(experiments/172-window-alpha2)
+add_subdirectory(experiments/166-2d-deep-source-closed-form)

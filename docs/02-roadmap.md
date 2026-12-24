@@ -692,6 +692,10 @@
 
 - **結果（H=50k, `experiments/165-2d-adaptive-kappa-adjoint/`）**: 2D 8×8 で Analog/IC/DirBias-exact/fixed κ=0.5/adaptive κ（分散関係）/linear を比較。全6手法が `|z|≤1.98` で参照 T=0.024451 と整合し不偏 (B)。DirBias-exact がゼロ分散 (SE~0, FOM~1.53e18, setup 14.2us)。**DirBias-exp-adaptive が FOM 11.40M で fixed κ=0.5 (3.81M) の 3.0 倍**、IC (333,600) の 34 倍、Analog (167,457) の 68 倍。coll/root 19.65 → 14.59 に減少。SE 9.2e-5 → 6.3e-5。DirBias-linear は FOM 382,769 で IC と同程度 (悪い随伴は単純窓より効率が悪い、6回目の確認)。**領域別 κ（分散関係 `cosh κ=2/s-1`）が fixed κ の 3 倍の改善を示し、計算省略の有望な方向を実証**。Exp166 候補: (A) 近似随伴 + クリップの組合せでゼロ分散からの乖離を定量化, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
 
+## Exp166 — 2D 深部分布源での閉形式近似随伴トレードオフ（深部条件での robustness）【完了 2026-12-24】
+
+- **結果（H=50k, `experiments/166-2d-deep-source-closed-form/`）**: 2D 深部分布源 (x=1, y=3..6, a=0.30, T_src=0.000655) で Analog/IC/SourceBias+DirBias-exact/exp/linear を比較。全5手法が `|z|≤1.98` で参照解と整合し不偏 (B)。SourceBias+DirBias-exact がゼロ分散 (SE~0, FOM~2.57e18, setup 14.8us)。**SourceBias+DirBias-exp は FOM 32.9k と IC (38.6k) より悪い** → fixed κ=0.5 は深部条件で IC より効率が低い (D-ish)。SourceBias+DirBias-linear は FOM 307.6k で IC より良く exp より良い。**深部条件では importance の形状が exp(κ=0.5) と異なり、linear の方が exp より良い場合がある** (7回目の確認: 悪い随伴は単純窓より効率が悪い場合がある)。Exp167 候補: (A) adaptive κ（per-region dispersion relation）を深部 2D 条件で検証, (B) 流体/DSMC, (C) 新規計算省略手法の考案。
+
 ## 継続的な進め方
 
 - 有望な Exp002/003 を優先し、結果が良ければ深掘りして新テーマを自主的に追加する。各実験は証明・誤差上界/CI・数値検証・既存比較を README に記録し、失敗・未解決も消さない。
