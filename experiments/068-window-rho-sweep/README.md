@@ -48,3 +48,8 @@ build\exp068.exe
 
 - [Issue #2](https://github.com/lagmajin/nuclear-transport-research/issues/2)
 - 先行: [Exp062](../062-periodic-3d-mc/README.md), [Exp063](../063-rr-splitting/README.md), [Exp066](../066-window-activation/README.md), [Exp067](../067-window-activation/README.md)
+
+
+## 実装訂正
+
+保存時のコードには q の clamp が残っていた。記録した min q は 1e-12 より大きい。各状態に少なくとも二つの正の提案確率があるため、最大 q は 1−min q 以下となり、上限にも達しない。従って記録した結果への影響はない。現行コードでは clamp を削除した。

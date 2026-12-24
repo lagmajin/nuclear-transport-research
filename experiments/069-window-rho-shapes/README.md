@@ -34,3 +34,8 @@ rho単独の閾値は停止する。窓の直接pilotを使う場合の費用低
 ## 再現
 
 MSVC C++17, `/W4 /EHsc /permissive-` warning-free。生データは `results/exp069-window-rho-shapes.txt`。
+
+
+## 実装訂正
+
+保存時のコードには q の clamp が残っていた。記録した min q は 1e-12 より大きい。各状態に少なくとも二つの正の提案確率があるため、最大 q は 1−min q 以下となり、上限にも達しない。従って記録した結果への影響はない。現行コードでは clamp を削除した。

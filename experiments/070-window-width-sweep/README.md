@@ -35,3 +35,8 @@ beta=4は有望だが、同一の場・mでの3 seedだけで実用推奨には�
 ## 再現
 
 MSVC C++17、`/W4 /EHsc /permissive-` warning-free。全ログは `results/exp070-window-width-sweep.txt`。
+
+
+## 実装訂正
+
+保存時のコードには q の clamp が残っていた。記録した min q は 1e-12 より大きい。各状態に少なくとも二つの正の提案確率があるため、最大 q は 1−min q 以下となり、上限にも達しない。従って記録した結果への影響はない。現行コードでは clamp を削除した。
