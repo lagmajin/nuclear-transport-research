@@ -400,3 +400,7 @@
 ## Exp076 — 3D periodic window setup scaling【完了 2026-12-24】
 
 - Jacobi(m=2L)+M2+rho setup、各サイズ5回。L=16/20/24の平均31.5/85.0/155.3ms、N3.4倍に対してsetup4.9倍。min q≥0.0273、support fail=0。MC費用は未測定のため大格子のbreak-evenは未結論。
+
+## Exp077 — 窓の安価な有効化判定: 源混合（線源＋点源）【完了 2026-12-24】
+
+- `experiments/077-window-source-mixtures/`: 3D 16³ xyz 周期、m=26、中心点源と x=1 の17ノード（y=8..16,z=1 と y=1..8,z=2 に折れ曲がる実装）線源を重み f=0/0.25/0.5/0.75/1 で混合（1700多重度）。off は F 方向バイアスのみ、beta=4 窓は I=F/W=F。pilot 2×10,000（theta=30, AND）、rho>0.93。全条件 `|z|<2`（最大1.732）、support fail=0、min q=2.6266e-2、rho=0.92819。pilot/rho は全条件で不発。窓の var×cost 利得は f=0 で1.15倍、f≥0.25 で0.92–1.00（線源混合で利得消失）。pilot 判定は40%追加費用で0.71–0.72、theta=30 は強源（Exp074 maxW/T≈900）校正で深い源（maxW/T≈2–35）に高すぎる。rho 0.93 も 0.92819 で不発。次: theta/AND-OR 掃引、源強度正規化、L=20/24 と方向バイアス入り、wall-clock 反復。
