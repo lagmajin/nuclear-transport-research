@@ -506,3 +506,7 @@
 ## Exp137 — 形態係数の層別【完了 2026-12-24】
 
 - [Exp137](../experiments/137-stratified-form-factor-rays/README.md): 4D jitter は IID より誤差を下げたが、試した rank-1 格子は悪化した。
+
+## Exp138 — 生成ベクトル感度【完了 2026-12-24】
+
+- [Exp138](../experiments/138-form-factor-lattice-vectors/README.md): rank-1 格子は生成ベクトルと標本数の組合せで結果が大きく変わった。
