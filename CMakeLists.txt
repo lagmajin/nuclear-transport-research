@@ -167,3 +167,5 @@ add_subdirectory(experiments/158-barrier-position-periodic)
 add_subdirectory(experiments/159-lognormal-h10m)
 
 add_subdirectory(experiments/160-source-x4-periodic)
+
+add_subdirectory(experiments/161-source-y4-periodic)
