@@ -1,0 +1,41 @@
+Exp173: per-parent seed CI / replicate CV on Exp169 timing harness (Issue #4 kappa proposal 2, Exp154c), based on Exp169 on the 3D periodic stop (window pays off)
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=100000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 1.535e+02 | 27.4 | 2.2e-05 | 1.327 | 1.000 |
+| always (window) | 1.0008 | 2.226e+01 | 33.2 | 1.6e-05 | 1.000 | 1.327 |
+| criterion | 1.0008 | 2.226e+01 | 33.2 | 1.6e-05 | 1.000 | 1.327 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 17.4 | 471.3 | 673.0 |
+| us/root-history | - | 0.943 | 1.346 |
+| total incl setup (ms) | 488.7 | 690.4 | - |
+
+| per-parent seed (S=1 x H=100000 each; seedBase+101*(si+1); deterministic parent rerun) |
+|---|---|---|---|---|---|
+| si | policy | mean | maxW/T | cost | vc |
+| 0 | never | 0.0010 | 8.967e+01 | 27.4 | 2.2e-05 |
+| 0 | window | 0.0010 | 2.226e+01 | 33.2 | 1.6e-05 |
+| 1 | never | 0.0010 | 9.170e+01 | 27.4 | 2.1e-05 |
+| 1 | window | 0.0010 | 1.661e+01 | 33.2 | 1.7e-05 |
+| 2 | never | 0.0010 | 1.535e+02 | 27.3 | 2.7e-05 |
+| 2 | window | 0.0010 | 1.425e+01 | 33.2 | 1.7e-05 |
+| 3 | never | 0.0010 | 8.216e+01 | 27.3 | 2.1e-05 |
+| 3 | window | 0.0010 | 2.041e+01 | 33.0 | 1.6e-05 |
+| 4 | never | 0.0010 | 1.009e+02 | 27.4 | 2.2e-05 |
+| 4 | window | 0.0010 | 1.920e+01 | 33.3 | 1.7e-05 |
+| window parent summary | mean=0.00100 SD=0.00000 CV=0.00334 | vc mean=1.65807e-05 SD=5.07451e-07 CV=3.06049e-02 | maxW mean=0.01843 | nonPos=0 | MC ms an=482.65140 win=621.43230 |
+| never parent summary | mean=0.00099 SD=0.00000 CV=0.00277 |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
