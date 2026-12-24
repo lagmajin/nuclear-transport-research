@@ -1,0 +1,21 @@
+Exp080 adaptive allocation under estimated step budget
+16^3 periodic, 60 repetitions, fixed 20000/source, pilot 2000/source
+support_failures=0 min_q=0.026266 max_q=0.530910
+
+method=off fixed_steps=74982762 adaptive_steps_with_pilot=75006815 step_ratio=1.000321 fixed_ms=2609.452800 adaptive_ms=2594.244200 mean_production_histories_per_source=15783.788889
+mean_loss_difference_fixed_minus_adaptive=0.000002852 approx95_halfwidth=0.000003932
+x=4 fixed rel_bias=0.000293 rel_RMSE=0.001538 mean_rel_SE=0.001291 coverage95=56/60 max_abs_z=4.551252
+x=4 adaptive rel_bias=-0.000038 rel_RMSE=0.001642 mean_rel_SE=0.001624 coverage95=57/60 max_abs_z=3.432493
+x=8 fixed rel_bias=-0.000174 rel_RMSE=0.004493 mean_rel_SE=0.004448 coverage95=57/60 max_abs_z=3.058771
+x=8 adaptive rel_bias=0.000018 rel_RMSE=0.003124 mean_rel_SE=0.003712 coverage95=58/60 max_abs_z=2.760745
+x=12 fixed rel_bias=-0.000137 rel_RMSE=0.000895 mean_rel_SE=0.000921 coverage95=56/60 max_abs_z=2.292282
+x=12 adaptive rel_bias=0.000430 rel_RMSE=0.001528 mean_rel_SE=0.001501 coverage95=58/60 max_abs_z=2.051247
+
+method=window fixed_steps=78052586 adaptive_steps_with_pilot=78075689 step_ratio=1.000296 fixed_ms=2810.720500 adaptive_ms=2807.219700 mean_production_histories_per_source=15592.561111
+mean_loss_difference_fixed_minus_adaptive=0.000000007 approx95_halfwidth=0.000001506
+x=4 fixed rel_bias=0.000004 rel_RMSE=0.001101 mean_rel_SE=0.001201 coverage95=58/60 max_abs_z=2.168346
+x=4 adaptive rel_bias=-0.000096 rel_RMSE=0.001664 mean_rel_SE=0.001662 coverage95=56/60 max_abs_z=2.926235
+x=8 fixed rel_bias=-0.001084 rel_RMSE=0.003440 mean_rel_SE=0.004001 coverage95=60/60 max_abs_z=1.928071
+x=8 adaptive rel_bias=0.000360 rel_RMSE=0.002994 mean_rel_SE=0.003428 coverage95=59/60 max_abs_z=1.974815
+x=12 fixed rel_bias=-0.000062 rel_RMSE=0.000797 mean_rel_SE=0.000919 coverage95=59/60 max_abs_z=2.806969
+x=12 adaptive rel_bias=-0.000192 rel_RMSE=0.001387 mean_rel_SE=0.001363 coverage95=57/60 max_abs_z=2.191742

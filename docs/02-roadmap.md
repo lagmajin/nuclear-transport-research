@@ -408,3 +408,15 @@
 ## Exp078 — 場を共有する batch の実時間【完了 2026-12-24】
 
 - 3D 16³、K=3/12/48 の実時間を7組で比較。中央値の off/window 比は 1.118/1.178/1.129。独立校正には約4.50秒を要し、batch 時間には含めていない。K=48 の最大推定相対 SE は約4.5%、|z|>4 も発生したため、1% 精度の達成は保証できない。詳細は [Exp078](../experiments/078-shared-field-batches/README.md)。
+
+## Exp079–081 — 精度校正の不確かさ【完了 2026-12-24】
+
+- [Exp079](../experiments/079-precision-validation/README.md): 100 回の独立検証で、校正後も RMSE と被覆にばらつき。最大 |z|=5.35。
+- [Exp080](../experiments/080-adaptive-budget/README.md): pilot 費用を含む予算配分を60回比較。平均誤差の改善は概算区間で確定しなかった。
+- [Exp081](../experiments/081-variance-estimate-variability/README.md): 2,400万履歴で分散推定の変動を測定。x=4 の10万履歴で変動係数は off 0.535、window 0.108。標本尖度は母第4モーメントの有限性を証明しない。
+
+## Exp082–084 — 源の層別化と判定【完了 2026-12-24】
+
+- [Exp082](../experiments/082-source-stratification/README.md): 3点源混合の200回反復で RMSE は源の毎回選択 3.657e-4、均等層別 3.194e-5、Neyman 2.633e-5。校正60万履歴は別費用。
+- [Exp083](../experiments/083-window-criterion-sweep/README.md): 閾値と AND/OR を探索。pilot 費用込みの判定は有利な条件を特定できず、別 seed での検証が必要。
+- [Exp084](../experiments/084-cost-aware-stratification/README.md): 期待ステップ数を合わせた費用考慮配分と Neyman の RMSE は 2.12e-5 と 2.13e-5。差は不確実。校正費用は別途必要。

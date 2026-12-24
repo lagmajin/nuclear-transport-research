@@ -125,8 +125,6 @@ static WalkOut runHistory(std::mt19937_64& rng, const Model& m,
                     if (r < cum) { dir = d; break; }
                 }
                 q = imp[dir] / sumI;
-                if (q < 1e-12) q = 1e-12;
-                if (q > 1.0 - 1e-12) q = 1.0 - 1e-12;
             }
             w *= (1.0 / m.dirs) / q;
             if (stt[dir] == 0) { out.score += w; break; }

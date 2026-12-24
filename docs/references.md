@@ -133,6 +133,8 @@
 
 ## D. 検索・取得失敗ログ（理由の報告）
 
+Exp074–084 は既存コードと内部の反復データを使用した。外部資料の検索・取得は行っていない。層別配分の式と計時条件は各実験の README に記録した。
+
 - `web_search` が反復して **`502 upstream error: Failed to perform web search. Please try again later.`** を返した。
   - 失敗クエリ例: 初回6件並列（CADIS/FW-CADIS/ADRRS/DSA/残差/暗黙的捕獲）の全件、DSA・残差・暗黙的捕獲の3件並列、global-VR/FW-CADIS-in-rendering と DSA の2件並列。単発リトライでも DSA・残差・暗黙的捕獲・global-VR は 502 だった。
   - 成功したクエリ: CADIS 単独、FW-CADIS、ADRRS、"residual ratio tracking Novak ..."（jannovak.info とコース資料を返した）。並列バーストで顕著だが単発でも失敗があり、クエリ内容ではなく検索バックエンド側の障害/レート制限と判断した。
