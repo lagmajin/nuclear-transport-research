@@ -522,3 +522,7 @@
 ## Exp141 — 不等面積箱のラジオシティ【完了 2026-12-24】
 
 - [Exp141](../experiments/141-box-radiosity-propagation/README.md): 高反射率では単純な相反対称化が発散し、対称スケーリングが閉箱の行和を保った。
+
+## Exp142 — バランス反復回数【完了 2026-12-24】
+
+- [Exp142](../experiments/142-balancing-convergence/README.md): 箱では少数回の対称スケーリングが高反射率の不安定試行を抑えた。
