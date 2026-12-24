@@ -526,3 +526,7 @@
 ## Exp142 — バランス反復回数【完了 2026-12-24】
 
 - [Exp142](../experiments/142-balancing-convergence/README.md): 箱では少数回の対称スケーリングが高反射率の不安定試行を抑えた。
+
+## Exp143 — 安定性による停止条件【完了 2026-12-24】
+
+- [Exp143](../experiments/143-stability-stopping-balance/README.md): ρ×最大行和の上界で反復を止め、安定性と精度のトレードオフを測った。
