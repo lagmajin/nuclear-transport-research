@@ -175,3 +175,5 @@ add_subdirectory(experiments/162-zoffset-periodic)
 add_subdirectory(experiments/163-timing-harness)
 add_subdirectory(experiments/164-2d-distributed-closed-form)
 add_subdirectory(experiments/165-2d-adaptive-kappa-adjoint)
+
+add_subdirectory(experiments/168-timing-h40k)
