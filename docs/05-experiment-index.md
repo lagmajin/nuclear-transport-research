@@ -15,14 +15,14 @@
 
 ## 2. nuclear への適用: 物理移動でなく tag index を先に導入
 
-nuclear は ~232 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
+nuclear は ~233 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
 
 そこで参考方式の検索性の核心——**主題束の索引・技術タグ逆引き・物理/旧パス対応・移行メモ**——を、物理ディレクトリを動かさずに導入する:
 
 - 物理配置は現行 `experiments/NNN-slug/` を**全て維持**（= 参考リポジトリの poisson3d 例外方針を全実験に適用する形）。
 - 主題・タグの分類は本ファイルと [04](04-naming-and-categories.md) の語彙、番号→物理パスの正確対応は機械生成 [05-exp-paths.md](05-exp-paths.md)、時系列の正典は [02-roadmap.md](02-roadmap.md)・各 README・Issue が担う。
-- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）、3つ目は Exp176 `176-win-timing-h200k`（win、H=200k chrono 実測）。
-- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全232の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
+- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）、3つ目は Exp176 `176-win-timing-h200k`（win、H=200k chrono 実測）、4つ目は Exp177 `177-win-sourcez3-h200k`（win、z-offset source control）。
+- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全233の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
 
 ## 3. 主題束・技術タグ語彙と参考リポジトリ層の対応
 
@@ -37,7 +37,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | `vr` | 制御変数・antithetic・層化/非一様源サンプリング・pilot/batch-means・paired/holdout・source stratification | sampling, estimation, control-variate, stratification, pilot, batch-means；参考 02/03 | 084–099 の pilot/strat/antithetic/control/batch、116 replication、123-unoccluded-control-variate（win/tail と重なる帯は主な問いで決定） |
 | `ana` | 分析・効率上限/Amdahl/Roofline・索引・調査・方法論（C++/MC ターゲットなし） | methodology, reproducibility, shared-benchmark, cross-repo；参考 07-cross-domain-and-methodology, docs/methodology.md | 157-efficiency-ceiling-analysis、docs/01-survey、03-second-moment-thread、04/05 索引・規則 |
 
-## 4. 主要 Exp153–176 の分類（最近・並行スレッド）
+## 4. 主要 Exp153–177 の分類（最近・並行スレッド）
 
 | Exp | ディレクトリ | cat | 主題・状態 |
 |---|---|---|---|
@@ -49,6 +49,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | 167 | （未完成 WIP、`build/parallel-wip/167-...` に退避、master 未コミット） | `adj` | Exp166 負結果を受けた深部 adaptive κ 候補。results/README/ビルド検証なしで見切り、Issue #4 に記録 |
 | 175 | `175-ana-window-efficiency-synthesis` | `ana` | C++/MC ターゲットなし ana 統合分析（Exp153–174 の chrono/窓感度/親 seed/複数 base/統合）。C 区分・新規 MC なし |
 | 176 | `176-win-timing-h200k` | `win` | H=200k chrono 実測（Exp169/170 間の補間点）。gain1.332、vc 2.2e-5/1.6e-5、maxW 153.2/22.2、setup 22.5ms。H>=100k プラトーを滑らかに支持（B 制御/C 実測） |
+| 177 | `177-win-sourcez3-h200k` | `win` | z-offset source control (sz=3) at H=200k。Exp176 と同一出力（z 並進不変の対称確認、A）で gain1.332/maxW153.2->22.21/非負性維持。タイミングのみ差（壁時計ノイズ） |
 
 Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/`window`/`tail`/`gpd`/`vuong`/`lognormal`/`light`/`mis`/`quadrature`/`control`/`antithetic`/`pilot`/`cert`/`rho`/`second-moment`/`jacobi`/`multigrid` 等）から概ね判定できる。完全な番号→物理パス対応は [05-exp-paths.md](05-exp-paths.md)（機械生成・全 Exp）、時系列の研究経緯・負の結果・Issue/PR 対応は [02-roadmap.md](02-roadmap.md)・各 README・Issue が正典。必要なら slug キーワードによる cat 機械推定列を別ファイルで生成し、人間/エージェントがレビューする形の全索引バックフィルを後続できる（物理ファイルは移動しない）。
 
