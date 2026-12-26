@@ -333,7 +333,11 @@ int main() {
     const int S = 5;
     const long long H = 200000;
     const std::uint64_t baseSeed = 20261223ULL;
-    const int sx = g / 2, sy = g / 2, sz = g / 2;
+    // Exp177 fix (2026-12-26): commit fb37201 changed only the cout label/README to sz=3;
+    // the actual coordinate line was not patched (sz stayed g/2=8, so that run was center).
+    // Apply the intended z offset 8 -> 3. The field is z-invariant (a depends on x,y only,
+    // escape is +x, z periodic), so with the same RNG stream the MC stats reproduce Exp176.
+    const int sx = g / 2, sy = g / 2, sz = 3;
     const double alpha = 0.1, beta = 4.0;
     const double rhoTol = 0.95;
 

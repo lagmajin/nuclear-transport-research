@@ -14,9 +14,9 @@ criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
 
 | stage timing | setup(field+rho cert) | MC analog | MC window |
 |---|---|---|---|
-| wall ms | 16.8 | 929.0 | 1221.5 |
-| us/root-history | - | 0.929 | 1.222 |
-| total incl setup (ms) | 945.8 | 1238.4 | - |
+| wall ms | 19.7 | 977.7 | 1312.7 |
+| us/root-history | - | 0.978 | 1.313 |
+| total incl setup (ms) | 997.4 | 1332.5 | - |
 
 === notes ===
 - maxW/T_ref uses the analog sample mean as the T_ref estimate.

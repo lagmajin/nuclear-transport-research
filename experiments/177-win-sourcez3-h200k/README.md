@@ -4,6 +4,18 @@
 - Category: `win` (source-position control / timing-harness measurement)
 - Status: complete
 
+> **Correction record (2026-12-26, follow-up to `fb37201` / merge `d5cb92c`).**
+> The initial Exp177 commit changed only the cout label and this README to claim `sz=3`; the
+> actual coordinate-line patch silently did not match the source text, so the compiled code kept
+> `const int sx = g/2, sy = g/2, sz = g/2;` (= center 8,8,8). The bit-identical match to Exp176
+> was therefore a center re-run, not an applied z offset. A post-merge source audit caught the
+> label/code mismatch. This follow-up changes the coordinate to `sz = 3` and re-runs the same
+> H=200k / S=5 harness. The corrected run reproduces the same MC statistics (mean, maxW, cost,
+> vc, gain, rho/cert) as Exp176 and the earlier Exp177 output, confirming both the fix and the
+> z-translation invariance of this z-independent field; only wall-clock timing differs. Exp162
+> (z=4, H=10k) had already established the same z-symmetry. No RNG seed or result value was
+> tuned; `results/exp177_sourcez3_h200k.txt` is now produced by the corrected `sz=3` binary.
+
 ## 1. Purpose
 
 Control for source z position at the H=200k timing point. Exp162 moved source to z=4 at H=10k and matched center-source Exp153 exactly; this checks the same z-translation invariance at H=200k (Exp176 baseline) to confirm the H=200k plateau measurement is not sensitive to the periodic z coordinate.
@@ -24,7 +36,7 @@ The medium is z-periodic and `a(x,y)` depends only on (x,y); escape is +x only; 
 | always (window) | 0.9985 | 22.21 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
 | criterion | 0.9985 | 22.21 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
 
-Timing: setup 16.8 ms, MC analog 929.0 ms (0.929 us/root-history), MC window 1221.5 ms (1.222 us/root-history), total incl setup 945.8/1238.4 ms.
+Timing (corrected z=3 rerun, wall-clock; MC statistics are the reproducible part): setup 19.7 ms, MC analog 977.7 ms (0.978 us/root-history), MC window 1312.7 ms (1.313 us/root-history), total incl setup 997.4/1332.5 ms. The earlier committed timing (16.8 / 929.0 / 1221.5 ms) was from the label-only center run; the difference is machine/load noise and does not affect any statistic.
 
 ## 5. Reading
 
