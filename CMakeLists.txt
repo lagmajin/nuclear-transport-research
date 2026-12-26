@@ -187,9 +187,17 @@ add_subdirectory(experiments/172-window-alpha2)
 add_subdirectory(experiments/166-2d-deep-source-closed-form)
 add_subdirectory(experiments/173-parent-seed-ci)
 add_subdirectory(experiments/174-win-seedbase2)
+# --- parallel number collision (non-destructive union merge of master + main, 2026-12-25) ---
+# Number 176/177 each have TWO physically distinct experiments (different slugs/targets):
+#   edge second-moment line (research/exp034, renumbered from edge Exp153/154): bare targets exp176/exp177
+#   win timing/z-offset line (master): slug-suffixed targets exp176-win-timing-h200k / exp177-win-sourcez3-h200k
+# CMake target names are unique, so both are registered. Same non-destructive convention as the
+# existing dev parallel-number duplicates (067-123, 121, 157): keep all dirs, disambiguate by slug + index notes.
 add_subdirectory(experiments/176-anisotropic-second-moment)
 add_subdirectory(experiments/177-optimal-edge-exponent)
 add_subdirectory(experiments/178-edge-moment-seed-ci)
 add_subdirectory(experiments/179-heldout-edge-diagnostic)
 add_subdirectory(experiments/180-edge-moment-h-convergence)
 add_subdirectory(experiments/181-replicated-seedbase-ci)
+add_subdirectory(experiments/176-win-timing-h200k)
+add_subdirectory(experiments/177-win-sourcez3-h200k)

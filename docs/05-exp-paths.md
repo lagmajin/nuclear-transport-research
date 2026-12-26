@@ -238,3 +238,11 @@
 | 173 | 173-parent-seed-ci |
 | 174 | 174-win-seedbase2 |
 | 175 | 175-ana-window-efficiency-synthesis |
+| 176 | 176-anisotropic-second-moment |
+| 176 | 176-win-timing-h200k |
+| 177 | 177-optimal-edge-exponent |
+| 177 | 177-win-sourcez3-h200k |
+| 178 | 178-edge-moment-seed-ci |
+| 179 | 179-heldout-edge-diagnostic |
+| 180 | 180-edge-moment-h-convergence |
+| 181 | 181-replicated-seedbase-ci |
