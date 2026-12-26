@@ -21,7 +21,7 @@ nuclear は ~232 個の `experiments/NNN-slug/` フラット配置で、dev 並�
 
 - 物理配置は現行 `experiments/NNN-slug/` を**全て維持**（= 参考リポジトリの poisson3d 例外方針を全実験に適用する形）。
 - 主題・タグの分類は本ファイルと [04](04-naming-and-categories.md) の語彙、番号→物理パスの正確対応は機械生成 [05-exp-paths.md](05-exp-paths.md)、時系列の正典は [02-roadmap.md](02-roadmap.md)・各 README・Issue が担う。
-- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目の適用は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）。
+- 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）、3つ目は Exp176 `176-win-timing-h200k`（win、H=200k chrono 実測）。
 - 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全232の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
 
 ## 3. 主題束・技術タグ語彙と参考リポジトリ層の対応
@@ -37,7 +37,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | `vr` | 制御変数・antithetic・層化/非一様源サンプリング・pilot/batch-means・paired/holdout・source stratification | sampling, estimation, control-variate, stratification, pilot, batch-means；参考 02/03 | 084–099 の pilot/strat/antithetic/control/batch、116 replication、123-unoccluded-control-variate（win/tail と重なる帯は主な問いで決定） |
 | `ana` | 分析・効率上限/Amdahl/Roofline・索引・調査・方法論（C++/MC ターゲットなし） | methodology, reproducibility, shared-benchmark, cross-repo；参考 07-cross-domain-and-methodology, docs/methodology.md | 157-efficiency-ceiling-analysis、docs/01-survey、03-second-moment-thread、04/05 索引・規則 |
 
-## 4. 主要 Exp153–175 の分類（最近・並行スレッド）
+## 4. 主要 Exp153–176 の分類（最近・並行スレッド）
 
 | Exp | ディレクトリ | cat | 主題・状態 |
 |---|---|---|---|
@@ -48,6 +48,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | 164, 165, 166 | `164-2d-distributed-closed-form`, `165-2d-adaptive-kappa-adjoint`, `166-2d-deep-source-closed-form` | `adj` | 2D 閉形式/source+dir bias・κ・深部源。Exp166 は exp fixed κ=0.5 が IC より悪い D-ish 負結果・linear 良好・exact ゼロ分散、`e917823` で並行成果を代理検証・統合 |
 | 167 | （未完成 WIP、`build/parallel-wip/167-...` に退避、master 未コミット） | `adj` | Exp166 負結果を受けた深部 adaptive κ 候補。results/README/ビルド検証なしで見切り、Issue #4 に記録 |
 | 175 | `175-ana-window-efficiency-synthesis` | `ana` | C++/MC ターゲットなし ana 統合分析（Exp153–174 の chrono/窓感度/親 seed/複数 base/統合）。C 区分・新規 MC なし |
+| 176 | `176-win-timing-h200k` | `win` | H=200k chrono 実測（Exp169/170 間の補間点）。gain1.332、vc 2.2e-5/1.6e-5、maxW 153.2/22.2、setup 22.5ms。H>=100k プラトーを滑らかに支持（B 制御/C 実測） |
 
 Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/`window`/`tail`/`gpd`/`vuong`/`lognormal`/`light`/`mis`/`quadrature`/`control`/`antithetic`/`pilot`/`cert`/`rho`/`second-moment`/`jacobi`/`multigrid` 等）から概ね判定できる。完全な番号→物理パス対応は [05-exp-paths.md](05-exp-paths.md)（機械生成・全 Exp）、時系列の研究経緯・負の結果・Issue/PR 対応は [02-roadmap.md](02-roadmap.md)・各 README・Issue が正典。必要なら slug キーワードによる cat 機械推定列を別ファイルで生成し、人間/エージェントがレビューする形の全索引バックフィルを後続できる（物理ファイルは移動しない）。
 
