@@ -1,0 +1,25 @@
+Exp182: x-offset source control (sx=4,sy=8,sz=8) at H=200k (Issue #4). Modern-harness replication of Exp160 (x=4, H=10k, gain 0.940 window-ineffective); same field as Exp176 except source x moved off-center.
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=200000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 2.101e+01 | 17.1 | 2.5e-04 | 1.000 | 1.000 |
+| always (window) | 1.0003 | 4.172e+01 | 17.1 | 2.8e-04 | 1.102 | 0.907 |
+| criterion | 1.0003 | 4.172e+01 | 17.1 | 2.8e-04 | 1.102 | 0.907 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 17.3 | 672.0 | 661.2 |
+| us/root-history | - | 0.672 | 0.661 |
+| total incl setup (ms) | 689.3 | 678.4 | - |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
