@@ -1,0 +1,57 @@
+Exp185: parent-seed CI for x=4 / y=4 source controls at H=200k (Issue #4, Exp154c/173/174). Pooled baseline y=4 (Exp183); per-position S=1 parent reruns follow.
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=200000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 1.479e+02 | 26.5 | 1.3e-06 | 1.271 | 1.000 |
+| always (window) | 0.9999 | 2.580e+01 | 30.6 | 1.0e-06 | 1.000 | 1.271 |
+| criterion | 0.9999 | 2.580e+01 | 30.6 | 1.0e-06 | 1.000 | 1.271 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 21.1 | 1028.1 | 1258.2 |
+| us/root-history | - | 1.028 | 1.258 |
+| total incl setup (ms) | 1049.2 | 1279.3 | - |
+
+| === Exp185 parent-seed CI: x=4 (Exp182) (S=1 x H=200000 each; seedBase+101*(si+1); deterministic parent rerun) === |
+| si | policy | mean | maxW/analogMean | cost | vc |
+|---|---|---|---|---|---|
+| 0 | never | 0.0175 | 2.504e+01 | 17.1 | 2.5e-04 |
+| 0 | window | 0.0175 | 2.101e+01 | 17.1 | 2.6e-04 |
+| 1 | never | 0.0175 | 1.458e+01 | 17.0 | 2.4e-04 |
+| 1 | window | 0.0175 | 1.937e+01 | 17.1 | 2.6e-04 |
+| 2 | never | 0.0175 | 2.084e+01 | 17.1 | 2.5e-04 |
+| 2 | window | 0.0175 | 2.590e+01 | 17.1 | 2.5e-04 |
+| 3 | never | 0.0175 | 4.480e+01 | 17.1 | 3.2e-04 |
+| 3 | window | 0.0175 | 2.107e+01 | 17.1 | 2.9e-04 |
+| 4 | never | 0.0175 | 4.384e+01 | 17.0 | 3.4e-04 |
+| 4 | window | 0.0175 | 2.199e+01 | 17.1 | 2.8e-04 |
+| x=4 (Exp182) window summary | mean=0.01750 SD=0.00000 meanCV=0.00028 | vc mean=2.67727e-04 SD=1.52779e-05 vcCV=5.70650e-02 | maxW mean=0.38275 | nonPos=0 | MC ms an=697.20760 win=748.94980 |
+| x=4 (Exp182) never summary  | mean=0.01750 SD=0.00001 meanCV=0.00037 | vc mean=2.80753e-04 SD=4.73578e-05 vcCV=1.68681e-01 | gain(neverVc/winVc)=1.04865 |
+
+| === Exp185 parent-seed CI: y=4 (Exp183) (S=1 x H=200000 each; seedBase+101*(si+1); deterministic parent rerun) === |
+| si | policy | mean | maxW/analogMean | cost | vc |
+|---|---|---|---|---|---|
+| 0 | never | 0.0003 | 1.478e+02 | 26.5 | 1.4e-06 |
+| 0 | window | 0.0003 | 2.580e+01 | 30.6 | 1.0e-06 |
+| 1 | never | 0.0003 | 1.398e+02 | 26.5 | 1.3e-06 |
+| 1 | window | 0.0003 | 1.714e+01 | 30.6 | 9.9e-07 |
+| 2 | never | 0.0003 | 4.539e+01 | 26.5 | 1.1e-06 |
+| 2 | window | 0.0003 | 1.934e+01 | 30.6 | 1.0e-06 |
+| 3 | never | 0.0003 | 1.289e+02 | 26.6 | 1.6e-06 |
+| 3 | window | 0.0003 | 2.102e+01 | 30.7 | 1.1e-06 |
+| 4 | never | 0.0003 | 1.057e+02 | 26.5 | 1.3e-06 |
+| 4 | window | 0.0003 | 2.213e+01 | 30.6 | 1.0e-06 |
+| y=4 (Exp183) window summary | mean=0.00026 SD=0.00000 meanCV=0.00177 | vc mean=1.02016e-06 SD=2.35938e-08 vcCV=2.31276e-02 | maxW mean=0.00553 | nonPos=0 | MC ms an=960.10640 win=1286.83970 |
+| y=4 (Exp183) never summary  | mean=0.00026 SD=0.00000 meanCV=0.00214 | vc mean=1.32880e-06 SD=1.55036e-07 vcCV=1.16674e-01 | gain(neverVc/winVc)=1.30255 |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
