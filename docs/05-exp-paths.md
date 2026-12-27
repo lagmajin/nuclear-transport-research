@@ -252,3 +252,4 @@
 | 185 | 185-win-sourcexy-ci2 |
 | 186 | 186-win-certscan-status |
 | 187 | 187-win-ascale-probe |
+| 188 | 188-win-ascale-weak |

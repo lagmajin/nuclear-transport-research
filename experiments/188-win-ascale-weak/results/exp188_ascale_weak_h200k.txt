@@ -1,0 +1,32 @@
+Exp188: aScale certification probe (Exp155b step b) on Exp186/Exp176 H=200k harness; baseline aScale=1.0 run then strong-side sweep.
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=200000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 1.532e+02 | 27.4 | 2.2e-05 | 1.332 | 1.000 |
+| always (window) | 0.9985 | 2.221e+01 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
+| criterion | 0.9985 | 2.221e+01 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 16.6 | 855.7 | 1194.8 |
+| us/root-history | - | 0.856 | 1.195 |
+| total incl setup (ms) | 872.2 | 1211.4 | - |
+
+| === Exp188 aScale certification sweep (rhoTol=0.95; fresh Model per scale; certScan unchanged; weak-side near-threshold) === |
+| aScale | mPos | mCert | status | rhoLow | rhoHigh | iters | tightIters |
+|---|---|---|---|---|---|---|---|
+| 0.950000 | 9 | 30 | accepted | 9.0374e-01 | 9.1270e-01 | 188 | 163 |
+| 0.9000 | 9 | 30 | accepted | 9.1127e-01 | 9.2033e-01 | 174 | 154 |
+| note: aScale>1 strengthens absorption (rho expected to decrease); Exp188 weak-side near-threshold probe (mild aScale<1); extreme weak/zero absorption, rho>=1 non-contraction and 2D/1D reject/undecided firing still need a bounded iteration/time harness (future Exp189+). |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
