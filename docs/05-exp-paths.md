@@ -254,3 +254,4 @@
 | 187 | 187-win-ascale-probe |
 | 188 | 188-win-ascale-weak |
 | 189 | 189-lognormal-tail-hybrid |
+| 190 | 190-win-rr-tail-ref |

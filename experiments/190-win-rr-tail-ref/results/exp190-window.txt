@@ -1,0 +1,18 @@
+Exp190 (H=10M): lognormal tail fit on the windowed weight distribution
+3D 16x16x16 xyz periodic, m_cert=24, 2M histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.399 sig=9.19e-03 | 4.5822e+05 | - | -298.92 | -598.61 |
+| point | Weibull | beta=0.307 c=5.72e+01 | 5.4921e+05 | 298.92 | - | -46005.21 |
+| point | lognormal | mu=-8.272 sig=0.968 | 6.4103e+05 | 598.61 | 46005.21 | - |
+  [point window] T_src=9.9488e-04 E_implied/T^2=1.5173e+00 E_actual/T^2=1.8311e+00 ratio=8.2859e-01 rho=0.9465 certified<1
+  [Exp190 hybrid] survL=0.0022 k/n=0.0100 Wmax=0.0270 E_hybrid/T^2=1.5028 ratio_hybrid=0.8207 (old ratio=0.8286) E_actual/T^2=1.8311
+  [Exp190 m2ref] N_tot=10000000 n_pos=10000000 f_pos=1.0000 M2_cond/T^2=1.5019 tailBeyondMax/T^2=0.0008 M2_uncond/T^2=1.5019 Ehyb_uncond/T^2=1.5028 Eimp_uncond/T^2=1.5173 dense_analog/T^2=1.8311 ratio_cond_vs_dense=0.8202 ratio_uncond_vs_dense=0.8202
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
