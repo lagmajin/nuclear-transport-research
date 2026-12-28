@@ -15,14 +15,14 @@
 
 ## 2. nuclear への適用: 物理移動でなく tag index を先に導入
 
-nuclear は ~254 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
+nuclear は ~255 個の `experiments/NNN-slug/` フラット配置で、dev 並行の二重番号（067–123）、`157-` 二重、`164-167` の `2d-` 混在、`157-efficiency-ceiling-analysis` の非番号的 slug、CMake の多数の `add_subdirectory`、Issue/PR/results/README に埋まったパス参照、EOL/改行と rename 検出の履歴感度がある。参考リポジトリのような全 `git mv` ドメイン再編を1回で行うと、巨大 diff・パス更新漏れ・履歴追跡の分断・帰属の問題が生じ、Exp103/104・Exp156/157/158・Exp160–173 で一貫して避けてきた「履歴リネームせず完全ディレクトリ名と索引注記で対応」方針とも緊張する。
 
 そこで参考方式の検索性の核心——**主題束の索引・技術タグ逆引き・物理/旧パス対応・移行メモ**——を、物理ディレクトリを動かさずに導入する:
 
 - 物理配置は現行 `experiments/NNN-slug/` を**全て維持**（= 参考リポジトリの poisson3d 例外方針を全実験に適用する形）。
 - 主題・タグの分類は本ファイルと [04](04-naming-and-categories.md) の語彙、番号→物理パスの正確対応は機械生成 [05-exp-paths.md](05-exp-paths.md)、時系列の正典は [02-roadmap.md](02-roadmap.md)・各 README・Issue が担う。
 - 新規実験は `NNN-<cat>-<slug>` 形式（番号ソート維持・固定 cat 語彙）。最初の適用は Exp174 `174-win-seedbase2`（2026-12-24、第2 seedBase 親 seed CI 反復）。2つ目は Exp175 `175-ana-window-efficiency-synthesis`（ana、C++/MC ターゲットなし統合分析）、3つ目は Exp176 `176-win-timing-h200k`（win、H=200k chrono 実測）、4つ目は Exp177 `177-win-sourcez3-h200k`（win、z-offset source control）。
-- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全254の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
+- 将来、参考リポジトリと同じ `experiments/NN-domain/` への段階的 `git mv` を行う場合は、ドメイン単位・1コミット、`git mv` 履歴保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR リンク・roadmap を更新し、旧→新対応を本ファイルか移行メモに記録する。**全255の一括移動はオーナー確認と優先ドメイン指定が必要**で、このコミットでは物理移動しない。
 
 ## 3. 主題束・技術タグ語彙と参考リポジトリ層の対応
 
@@ -37,7 +37,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | `vr` | 制御変数・antithetic・層化/非一様源サンプリング・pilot/batch-means・paired/holdout・source stratification | sampling, estimation, control-variate, stratification, pilot, batch-means；参考 02/03 | 084–099 の pilot/strat/antithetic/control/batch、116 replication、123-unoccluded-control-variate（win/tail と重なる帯は主な問いで決定） |
 | `ana` | 分析・効率上限/Amdahl/Roofline・索引・調査・方法論（C++/MC ターゲットなし） | methodology, reproducibility, shared-benchmark, cross-repo；参考 07-cross-domain-and-methodology, docs/methodology.md | 157-efficiency-ceiling-analysis、docs/01-survey、03-second-moment-thread、04/05 索引・規則 |
 
-## 4. 主要 Exp153–195 の分類（最近・並行スレッド）
+## 4. 主要 Exp153–196 の分類（最近・並行スレッド）
 
 | Exp | ディレクトリ | cat | 主題・状態 |
 |---|---|---|---|
@@ -64,6 +64,7 @@ nuclear の6カテゴリ（[04](04-naming-and-categories.md)）を、参考リ�
 | 193 | `193-win-rr-activity` | `win` | RR/split 粒子活動 census（Exp190 f_pos/zeros は源履歴級で粒子 RR kill/boost を見えない）。runHistory に RNG 非消費・制御非変更の観察専用カウンタ、H=10M・analog 陰性対照＋Exp192 完全回帰。window: rrEntry=rrKill=rrSurvive=0（RR 分岐 pred<0.1 が粒子レベルで完全休眠）、split 3.08M 回（nsplit=2）。Exp172「RR 不活性・split 主役」を直接 census 確認、f_pos=1 は RR 非発火によると判明。零質量/hurdle・boost 補正は不発のまま防御的、発火検証は軽い場/split 弱化/専用 2D/1D bounded ハーネス（Exp155b/172 未来）。RR 休眠はこの regime 限定で「RR 不要」一般化ではない |
 | 194 | `194-win-structural-fire` | `win` | Exp155b step(b) 初の reject 実測発火（cert-only 構造 sweep、runMc 非実行・制御/閾値不変）。H=200k baseline Exp188/176 再現 gain1.332。**aScale=0/0.1 で rejected_rho_ge・mCert=-1・rhoLow0.951/0.951≥0.95・rhoHigh1.000/0.988**、弱吸収 0.90-1.30・barrier b0.30/0.70・bx・2D/quasi2D は全 accepted（二体制・非単調、極端吸収除去で漏洩臨界）。fail-closed 第2句 mCert で activation=false を到達可能状態で確認。1D dirs=2 のみ long fallback 40044/4000 cap の遅い収束端 accepted。reject variant の窓 MC/出口 topology/rho>1/deadline は Exp195+ 専用 bounded harness と正直 scoping |
 | 195 | `195-reject-failclosed-mc` | `win` | Exp155b fail-closed end-to-end MC 仕上げ。Exp194 reject 場 aScale=0（mCert-1/rhoLow0.951/rhoHigh1.0）で activate=false を再確認し、選択される analog never(alpha0) を f=0/wRef=0 で 1M 履歴実行→mean0.1667/sd0/cost193/vc0/finite yes/NaN なし終端。wRef/pred 除算は alpha>0 のみ、F=0 は uniform/exit 安全経路。window always は NaN ガードで非実行（fail-closed never と一致）。Exp194 全出力再現。mean0.1667 は縮退 uniform-exit の liveness 産物で物理推定ではない。deadline/出口 topology/実 reject 時 F 設計は Exp196+ |
+| 196 | `196-reject-analog-validf` | `win` | Exp195 F=0 縮退を埋める reject 場 valid 第1モーメント adjoint analog（aScale0.1、mPos9 陽性波 jacobi 決定論）。activate=false・窓 always は rho≥1 非認証で政策的 SKIP、analog never 1M 実行→mean0.0234/sd3.82/maxW2622/vc287 finite・NaN なし、Exp194/195 再現。安全側確認の一方、mPos 最小 adjoint は内部極小（vfSrc~0 は表示精度、strict>0）で臨界場の重要度として未収束・極端重み＝生産 reject F は収束 adjoint/last-good/物理 analog 設計（Exp154c/197+）が必要と MC 特徴化 |
 
 > **並行番号 176/177 衝突と main 統合（2026-12-26 記録）**: 上記 win 系 `176-win-timing-h200k` / `177-win-sourcez3-h200k`（master ライン、Issue #4 計測）とは別に、`research/exp034-support-second-moment` 並行ラインが edge 二次モーメント研究を edge Exp153/154 からリナンバした **`176-anisotropic-second-moment` / `177-optimal-edge-exponent`** と、続く **`178-edge-moment-seed-ci` / `179-heldout-edge-diagnostic` / `180-edge-moment-h-convergence` / `181-replicated-seedbase-ci`** が main 側にある（roadmap 2026-12-25 の fe85d90 統合ノート・Exp178–181 記録、各 README/results/CSV 参照）。フルディレクトリ名と CMake ターゲット名（edge は bare `exp176`/`exp177`/`exp178`…、win は `exp176-win-timing-h200k`/`exp177-win-sourcez3-h200k`）は一意で、git マージは両系統のディレクトリ・全コミットを保持。dev 並行 067–123・121・157 と同じ非破壊方針でリネーム・`git mv`・ブランチ削除は行わず、番号注記と slug で対応する。`docs/05-exp-paths.md` は main 統合後の全 240 実ディレクトリから再生成し、両 176/177 と edge 178–181 を併記。作りかけ `exp155-anisotropic-exponent-opt` は並行環境の `stash@{0}` 退避のまま未マージ（復元時は 182 以降へリナンバし src 完成・ビルド確認後に登録）。
 
@@ -76,7 +77,7 @@ Exp001–152 の正確な cat は、ディレクトリ名の slug（`2d-`/`3d-`/
 - 現行 `experiments/NNN-slug/` の物理パスは当面**全て維持**（= 参考の poisson3d 例外を全実験に適用）。本コミットでは tag index（04/05/05-exp-paths）の追加のみで物理 `git mv` は行わない。
 - 移動する場合はドメイン単位・1コミットとし、`git mv` で履歴を保持、CMake `add_subdirectory`・README/results 相対パス・Issue/PR/コメント・roadmap 参照を更新、旧→新パス対応を本ファイルか移行メモに記録する。
 - 番号重複（dev 並行 067–123）・`157-` 二重・`164-167` の `2d-` 混在・非番号的 slug は、物理移動時に番号主キーと完全ディレクトリ名を保ったまま整理し、Exp103/104・Exp156/157/158・Exp160–174 で一貫してきた「履歴リネームせず完全名と索引注記で対応」原則を優先する。
-- 全254ディレクトリの一括再編は巨大 diff・EOL/rename 検出・パス更新漏れ・帰属のリスクがあるため、オーナー確認と優先ドメイン（例: 最近の `win` 系 Exp153–174、または dev 並行 067–123）の指定が必要。
+- 全255ディレクトリの一括再編は巨大 diff・EOL/rename 検出・パス更新漏れ・帰属のリスクがあるため、オーナー確認と優先ドメイン（例: 最近の `win` 系 Exp153–174、または dev 並行 067–123）の指定が必要。
 
 ## 6. 出典
 
