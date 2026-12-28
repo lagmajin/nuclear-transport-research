@@ -253,3 +253,4 @@
 | 186 | 186-win-certscan-status |
 | 187 | 187-win-ascale-probe |
 | 188 | 188-win-ascale-weak |
+| 189 | 189-lognormal-tail-hybrid |

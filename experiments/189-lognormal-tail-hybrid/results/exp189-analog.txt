@@ -1,0 +1,17 @@
+Exp189 (H=10M): lognormal tail fit on the analog weight distribution
+3D 16x16x16 xyz periodic, m_cert=24, 2M histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.198 sig=9.29e-02 | 2.3542e+05 | - | -640.41 | -849.27 |
+| point | Weibull | beta=0.124 c=3.91e+01 | 5.0901e+05 | 640.41 | - | -3753.18 |
+| point | lognormal | mu=-7.771 sig=1.080 | 6.0042e+05 | 849.27 | 3753.18 | - |
+  [point analog] T_src=9.9488e-04 E_implied/T^2=1.6360e+00 E_actual/T^2=1.8311e+00 ratio=8.9341e-01 rho=0.9465 certified<1
+  [Exp189 hybrid] survL=0.0195 k/n=0.0100 Wmax=0.4725 E_hybrid/T^2=1.8007 ratio_hybrid=0.9834 (old ratio=0.8934) E_actual/T^2=1.8311
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.
