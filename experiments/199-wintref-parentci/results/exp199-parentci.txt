@@ -1,0 +1,74 @@
+Exp199: aScale certification probe (Exp155b step b) on Exp186/Exp176 H=200k harness; baseline aScale=1.0 run then strong-side sweep.
+3D 16x16x16 xyz periodic, window W=f [0.1,4], S=5 x H=200000 histories per variant
+criterion: tightened rhoLow>0.90 AND m_cert>=1.25*m_pos
+
+| m_pos | m_cert | certified (tightened) | tighten iters | scan iters | activate |
+|---|---|---|---|---|---|
+| 9 | 24 | [9.4168e-01,9.4987e-01] | 1 | 178 | yes |
+
+| policy | mean/T_ref | maxW/T_ref | mean cost | var*cost | regret | gain vs never |
+|---|---|---|---|---|---|---|
+| never (analog) | 1.0000 | 1.532e+02 | 27.4 | 2.2e-05 | 1.332 | 1.000 |
+| always (window) | 0.9985 | 2.221e+01 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
+| criterion | 0.9985 | 2.221e+01 | 33.2 | 1.6e-05 | 1.000 | 1.332 |
+
+| stage timing | setup(field+rho cert) | MC analog | MC window |
+|---|---|---|---|
+| wall ms | 23.5 | 1214.0 | 1565.0 |
+| us/root-history | - | 1.214 | 1.565 |
+| total incl setup (ms) | 1237.5 | 1588.5 | - |
+
+| === Exp199 aScale certification sweep (rhoTol=0.95; fresh Model per scale; certScan unchanged; weak-side near-threshold) === |
+| aScale | mPos | mCert | status | rhoLow | rhoHigh | iters | tightIters |
+|---|---|---|---|---|---|---|---|
+| 0.950000 | 9 | 30 | accepted | 9.0374e-01 | 9.1270e-01 | 188 | 163 |
+| 0.9000 | 9 | 30 | accepted | 9.1127e-01 | 9.2033e-01 | 174 | 154 |
+| note: aScale>1 strengthens absorption (rho expected to decrease); Exp199 weak-side near-threshold probe (mild aScale<1); extreme weak/zero absorption, rho>=1 non-contraction and 2D/1D reject/undecided firing still need a bounded iteration/time harness (future Exp189+). |
+
+| === Exp199 structural firing probe (cert-only; rhoTol=0.95; certScan/activation unchanged; NO runMc on variants) === |
+| variant | aScale | b | bx | dirs | gx/gy/gz | mPos | mCert | status | rhoLow | rhoHigh | iters | tightIters |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2D dirs=4 xy-planes | 1.000000 | 0.150000 | 10 | 4 | 16/16/16 | 9 | 24 | accepted | 8.9377e-01 | 9.0272e-01 | 172 | 120 |
+| 1D dirs=2 x-lines | 1.0000 | 0.1500 | 10 | 2 | 16/16/16 | 9 | 19 | accepted | 7.8743e-01 | 9.0924e-01 | 40044 | 4000 |
+| quasi2D gz=1 self-wrap | 1.0000 | 0.1500 | 10 | 6 | 16/16/1 | 9 | 24 | accepted | 9.4168e-01 | 9.4987e-01 | 178 | 1 |
+| quasi2D gy=1 self-wrap | 1.0000 | 0.1500 | 10 | 6 | 16/1/16 | 9 | 30 | accepted | 9.1481e-01 | 9.2403e-01 | 29 | 158 |
+| aScale=0 no-absorption | 0.0000 | 0.1500 | 10 | 6 | 16/16/16 | 9 | -1 | rejected_rho_ge | 9.5089e-01 | 1.0000e+00 | 281 | 0 |
+| aScale=0.1 weak-absorption | 0.1000 | 0.1500 | 10 | 6 | 16/16/16 | 9 | -1 | rejected_rho_ge | 9.5063e-01 | 9.8798e-01 | 464 | 0 |
+| b=0.70 strong-barrier | 1.0000 | 0.7000 | 10 | 6 | 16/16/16 | 9 | 24 | accepted | 9.3149e-01 | 9.4073e-01 | 118 | 173 |
+| bx=16 exit-plane | 1.0000 | 0.1500 | 16 | 6 | 16/16/16 | 9 | 30 | accepted | 9.0408e-01 | 9.1293e-01 | 188 | 120 |
+| bx=1 inlet | 1.0000 | 0.1500 | 1 | 6 | 16/16/16 | 9 | 30 | accepted | 9.0587e-01 | 9.1487e-01 | 178 | 121 |
+| note: cert-only observation; targets are rejected_rho_ge / undecided_or_cap / no_positivity / rho>=1. Baseline accepted gain/vc printed above. If all variants stay accepted, MC-verifying reject/undecided/rho>=1 needs a dedicated bounded harness (guarded analog MC on f=0, source clamp for gz/gy=1, wall-clock deadline, optional stepResolve exit topology) = Exp199+ core, not an additive parameter sweep. |
+
+| === Exp199 fail-closed end-to-end MC on rejected aScale=0 field (analog never only; window always deliberately NOT run on f=0) === |
+| rejected field | status=rejected_rho_ge mPos=9 mCert=-1 rhoLow=9.5089e-01 rhoHigh=1.0000e+00 activate=false (expect false; mCert=-1 fail-closed -> crit=never/analog) |
+| analog never MC on f=0 | histories=1000000 mean=0.1667 sd=0.0000 cost=193.0940 vc=0.0000e+00 maxW=0.1667 finite=yes window always=SKIPPED (wRef=0/pred NaN guard; fail-closed selects never) |
+
+| === Exp199 fail-closed analog on REJECTED aScale=0.1 with valid first-moment adjoint importance (window always SKIPPED: activation=false / rho>=1 uncertified) === |
+| rejected field | status=rejected_rho_ge mPos=9 mCert=-1 rhoLow=9.5063e-01 rhoHigh=9.8798e-01 activate=false (expect false) |
+| valid adjoint importance | jacobiSteps=mPos=9 vfSrc=0.0000 vfMin=0.0000 positive=yes |
+| analog never MC valid-F | histories=1000000 mean=0.0234 sd=3.8155 cost=19.7131 vc=2.8698e+02 maxW=2622.3380 finite=yes nonDegenerate=yes window always=SKIPPED (fail-closed: activate=false, rho>=1 window uncertified) |
+
+| === Exp199 converged first-moment adjoint on REJECTED aScale=0.1 (analog never; window always SKIPPED fail-closed) === |
+| rejected field | status=rejected_rho_ge mPos=9 mCert=-1 rhoLow=9.5063e-01 rhoHigh=9.8798e-01 activate=false (expect false) |
+| converged adjoint | jacobiSteps=400 (positivity min mPos=9) vfSrc=0.1517 vfMin=0.1021 positive=yes |
+| analog never MC conv-F | histories=1000000 mean=0.1518 sd=0.0001 cost=88.4966 vc=3.7076e-07 maxW=0.1527 finite=yes window always=SKIPPED (fail-closed activate=false) |
+
+| === Exp199 W=Tref strict-adjoint window probe on accepted aScale=1.0 field (F=f importance unchanged; W=fConv converged first-moment reference; window is the activated safe path) === |
+| adjoint reference | jacobiSteps=400 fCertSrc=0.0003 fConvSrc=0.0010 fConvMin=0.0001 positive=yes |
+| baseline window F=W=f | mean=0.0010 sd=0.0007 cost=33.1902 vc=1.6351e-05 maxW=0.0221 gainVsNever=1.3318 |
+| W=Tref window F=f,W=fConv | mean=0.0010 sd=0.0007 cost=28.4111 vc=1.5917e-05 maxW=0.0256 gainVsNever=1.3682 finite=yes (importance q/transport identical to baseline; only RR/split pred reference W f->fConv) |
+
+| === Exp199 W=Tref paired parent-seed CI (accepted aScale=1.0; 5 parents x S=1 H=200k; CRN; F=f fixed, W=f vs W=fConv) === |
+| p0 seed=20261324 vcB=1.6307e-05 vcT=1.6032e-05 costB=33.1927 costT=28.4154 maxB=0.0147 maxT=0.0192 dVc=-2.7418e-07 |
+| p1 seed=20261425 vcB=1.6391e-05 vcT=1.5577e-05 costB=33.1873 costT=28.4270 maxB=0.0221 maxT=0.0193 dVc=-8.1364e-07 |
+| p2 seed=20261526 vcB=1.6617e-05 vcT=1.6201e-05 costB=33.2024 costT=28.4141 maxB=0.0165 maxT=0.0204 dVc=-4.1623e-07 |
+| p3 seed=20261627 vcB=1.6351e-05 vcT=1.6144e-05 costB=33.2266 costT=28.4131 maxB=0.0142 maxT=0.0256 dVc=-2.0727e-07 |
+| p4 seed=20261728 vcB=1.6091e-05 vcT=1.5629e-05 costB=33.1417 costT=28.3858 maxB=0.0203 maxT=0.0204 dVc=-4.6237e-07 |
+| parent mean (n=5) | vcB=1.6351e-05+-1.8839e-07 vcT=1.5917e-05+-2.9325e-07 costB=33.1902 costT=28.4111 maxB=0.0176 maxT=0.0210 |
+| paired T-B | mean dVc=-4.3474e-07 sdD=2.3569e-07 SE=1.0540e-07 z=-4.1246e+00 gainB=1.3318 gainT=1.3682 finite=yes (descriptive n=5 single-base parent CI; |z|<=3 = not significant; not formal multi-base) |
+
+=== notes ===
+- maxW/T_ref uses the analog sample mean as the T_ref estimate.
+- var*cost = sample variance x mean particle steps per history.
+- regret = policy var*cost / min(never, always); gain vs never = never/always.
+- the window is mean-preserving, so activation cannot bias the estimator.
