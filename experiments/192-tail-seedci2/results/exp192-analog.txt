@@ -1,0 +1,19 @@
+Exp192 (H=10M): lognormal tail fit on the analog weight distribution
+3D 16x16x16 xyz periodic, m_cert=24, 2M histories per source, threshold k=n/100
+pairwise Vuong z: >0 favors the first model, <-1.96 significant
+
+| source | model | params | logLik | z vs GPD | z vs Weibull | z vs lognormal |
+|---|---|---|---|---|---|---|
+| point | GPD/Pareto | xi=-0.105 sig=8.01e-02 | 2.4960e+05 | - | -606.67 | -816.03 |
+| point | Weibull | beta=0.123 c=3.93e+01 | 5.0929e+05 | 606.67 | - | -3762.88 |
+| point | lognormal | mu=-7.785 sig=1.080 | 6.0069e+05 | 816.03 | 3762.88 | - |
+  [point analog] T_src=9.9488e-04 E_implied/T^2=1.6362e+00 E_actual/T^2=1.8311e+00 ratio=8.9355e-01 rho=0.9465 certified<1
+  [Exp192 hybrid] survL=0.0189 k/n=0.0100 Wmax=0.7641 E_hybrid/T^2=1.8270 ratio_hybrid=0.9977 (old ratio=0.8935) E_actual/T^2=1.8311
+  [Exp192 m2ref] N_tot=10000000 n_pos=10000000 f_pos=1.0000 M2_cond/T^2=1.8270 tailBeyondMax/T^2=0.0000 M2_uncond/T^2=1.8270 Ehyb_uncond/T^2=1.8270 Eimp_uncond/T^2=1.6362 dense_analog/T^2=1.8311 ratio_cond_vs_dense=0.9977 ratio_uncond_vs_dense=0.9977
+  [Exp192 seedCI] S=5 H=2000000 pos=10000000 zeros=0 M2/T^2 mean=1.8270 sd=0.1278 CV=6.9934% z_vs_dense=-0.0724 dense/T^2=1.8311  [analog: |z|<=3 unbiasedness of empirical M2 vs exact dense]
+
+=== notes ===
+- all three models are fitted by MLE on the same exceedances (k=n/100).
+- Vuong z>0 favors the first of the pair; |z|>1.96 is significant.
+- GPD: Pareto tail; Weibull-type S=exp(-c t^beta); lognormal-type
+  conditional tail of a LogNormal(mu,sigma) above u.

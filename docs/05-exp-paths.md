@@ -256,3 +256,4 @@
 | 189 | 189-lognormal-tail-hybrid |
 | 190 | 190-win-rr-tail-ref |
 | 191 | 191-tail-seedci |
+| 192 | 192-tail-seedci2 |
