@@ -1,0 +1,7 @@
+add_executable(exp209-window-prefix src/main.cpp)
+target_compile_features(exp209-window-prefix PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp209-window-prefix PRIVATE /fp:strict)
+else()
+    target_compile_options(exp209-window-prefix PRIVATE -fno-fast-math -ffp-contract=off)
+endif()

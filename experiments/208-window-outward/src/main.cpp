@@ -25,7 +25,8 @@ static I operator/(I x,I y){
 }
 static double mag(I x){return std::max(std::abs(x.l),std::abs(x.h));}
 struct Row {int dst[6]; double s;};
-int main(){
+template<class Inspect>
+static int runOutward(Inspect inspect){
     if(std::fegetround()!=FE_TONEAREST || down(1.)>=1. || up(1.)<=1.) return 1;
     std::cout<<std::setprecision(17)<<"b,ref,hError,maxRatio,vError,uniformStart,fixedStart,dropPct,mcVar,z\n";
     for(double b:{0.113,0.15,0.237}){
@@ -103,6 +104,7 @@ int main(){
             err=up(11*err);
             double all=up(v[src]+err),fixed=(I(first)+apply(src)+I(err)).h;
             if(!(std::isfinite(all) && fixed>0 && fixed<=all)) return 6;
+            inspect(b,ref,rows,f,h,W,eps,src,v,err,fixed);
             auto mc=runMc(m,f,W,1,200000,206000000ULL+int(1000*b),0.1,4,8,8,8);
             double z=(mc.mean-h[src])*std::sqrt(200000.)/mc.sd;
             std::cout<<b<<','<<ref<<','<<eps<<','<<ratio<<','<<err<<','<<all<<','<<fixed
@@ -110,4 +112,11 @@ int main(){
             if(!(std::abs(z)<=3)) return 7;
         }
     }
+    return 0;
 }
+
+#ifndef OUTWARD_LIBRARY
+int main(){
+    return runOutward([](const auto&...){});
+}
+#endif
