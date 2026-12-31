@@ -1,0 +1,7 @@
+add_executable(exp210-window-merge src/main.cpp)
+target_compile_features(exp210-window-merge PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp210-window-merge PRIVATE /fp:strict)
+else()
+    target_compile_options(exp210-window-merge PRIVATE -fno-fast-math -ffp-contract=off)
+endif()
