@@ -1,0 +1,7 @@
+add_executable(exp208-window-outward src/main.cpp)
+target_compile_features(exp208-window-outward PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp208-window-outward PRIVATE /fp:strict)
+else()
+    target_compile_options(exp208-window-outward PRIVATE -fno-fast-math -ffp-contract=off)
+endif()
