@@ -133,6 +133,8 @@
 
 ## D. 検索・取得失敗ログ（理由の報告）
 
+- Exp202: Issue #4 と Exp201 の生データを使用。外部検索なし。60万履歴で単一組に敏感な時間差を記録。
+
 - Exp201: Issue #4、Exp200 の局所実装を再利用。外部検索なし。2条件の時間差区間ともゼロを含む。
 
 - Exp200: [Issue #4](https://github.com/lagmajin/nuclear-transport-research/issues/4) と Exp199 のローカル実装・生データを使用。外部文献検索なし。推定総時間の優位は確認できず。
