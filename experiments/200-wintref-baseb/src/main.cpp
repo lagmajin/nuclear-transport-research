@@ -350,6 +350,7 @@ static McOut runMc(const Model& m, const std::vector<double>& F,
     return out;
 }
 
+#ifndef WINDOW_KERNEL_ONLY
 int main() {
     const int g = 16;
     const int S = 5;
@@ -742,3 +743,4 @@ int main() {
     std::cout << "- the window is mean-preserving, so activation cannot bias the estimator.\n";
     return 0;
 }
+#endif
