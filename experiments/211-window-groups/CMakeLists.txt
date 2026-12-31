@@ -1,0 +1,7 @@
+add_executable(exp211-window-groups src/main.cpp)
+target_compile_features(exp211-window-groups PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp211-window-groups PRIVATE /fp:strict)
+else()
+    target_compile_options(exp211-window-groups PRIVATE -fno-fast-math -ffp-contract=off)
+endif()

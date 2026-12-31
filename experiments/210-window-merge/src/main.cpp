@@ -5,22 +5,23 @@
 struct Reach {
     double mass=0,lo=INFINITY,hi=0;
 };
-static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
+static void grouped(int bins,bool label,double b,int ref,const std::vector<Row>& rows,const Vec& f,
                     const Vec& h,const Vec& W,double eps,int src,const Vec& v,
                     double err,double fixed){
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    std::vector<Reach> a(rows.size()),next(rows.size());
-    a[src]={1,1,1};
+    std::vector<Reach> a(rows.size()*bins),next(a.size());
+    a[src*bins]={1,1,1};
     double score=0,best=fixed;
     int count=0,cross=0;
     std::ostringstream log;
     log<<std::setprecision(17);
     for(int depth=1;depth<=24;++depth){
         std::fill(next.begin(),next.end(),Reach{});
-        for(size_t i=0;i<rows.size();++i){
-            auto x=a[i];
+        for(size_t k=0;k<a.size();++k){
+            auto x=a[k];
             if(!x.mass) continue;
+            size_t i=k/bins;
             ++count;
             I sum=0,p=I(rows[i].s)/6;
             for(int j:rows[i].dst) sum=sum+I(j<0?1:f[j]);
@@ -46,7 +47,12 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
                     ++cross;
                     child={std::min(child.l,down(U.l/2)),U.h};
                 }
-                auto& y=next[j];
+                int group=0;
+                if(bins>1){
+                    double mid=(child.l+child.h)*0.5*W[j]/W[src];
+                    group=std::clamp(int(mid*bins/4),0,bins-1);
+                }
+                auto& y=next[j*bins+group];
                 y.lo=std::min(y.lo,child.l);
                 y.hi=std::max(y.hi,child.h);
                 y.mass=up(y.mass+up(x.mass*p.h));
@@ -56,16 +62,19 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
         a.swap(next);
         double bound=score;
         for(size_t i=0;i<a.size();++i)
-            if(a[i].mass) bound=up(bound+up(a[i].mass*up(v[i]+err)));
+            if(a[i].mass) bound=up(bound+up(a[i].mass*up(v[i/bins]+err)));
         if(!(bound>0 && std::isfinite(bound))) std::abort();
         best=std::min(best,bound);
         double ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+        if(label) log<<bins<<',';
         log<<b<<','<<ref<<','<<depth<<','<<count<<','<<cross<<','<<bound<<','<<best
            <<','<<100*(1-best/fixed)<<','<<ms<<'\n';
     }
     std::cerr<<log.str();
 }
+#ifndef MERGE_LIBRARY
 int main(){
     std::cerr<<"b,ref,depth,nodes,cross,raw,best,dropPct,extra_ms\n";
-    return runOutward(measure);
+    return runOutward([](const auto&... args){ grouped(1,false,args...); });
 }
+#endif
