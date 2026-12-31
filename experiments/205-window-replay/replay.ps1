@@ -18,6 +18,7 @@ try {
     if ($LASTEXITCODE) { throw 'Comparison failed' }
     $data | Set-Content -Encoding ascii results/comparison.csv
     $data
+    if ($Slot -eq '3') { & "$PSScriptRoot/aggregate.ps1" }
 } finally {
     Pop-Location
 }
