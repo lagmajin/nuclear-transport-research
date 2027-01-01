@@ -246,12 +246,23 @@ struct WalkOut { double score = 0.0; long long cost = 0; };
 
 static WalkOut runHistory(std::mt19937_64& rng, const Model& m,
                           const std::vector<double>& I, const std::vector<double>& W,
-                          double wRef, double alpha, double beta, int sx, int sy, int sz) {
+                          double wRef, double alpha, double beta, int sx, int sy, int sz
+#ifdef WINDOW_WEIGHTED_START
+                          , double initialWeight=1.0, double initialScore=0.0
+#endif
+                          ) {
     std::uniform_real_distribution<double> U(0.0, 1.0);
     struct P { int x, y, z; double w; };
     std::vector<P> st;
+#ifdef WINDOW_WEIGHTED_START
+    st.push_back({sx, sy, sz, initialWeight});
+#else
     st.push_back({sx, sy, sz, 1.0});
+#endif
     WalkOut out;
+#ifdef WINDOW_WEIGHTED_START
+    out.score=initialScore;
+#endif
     while (!st.empty()) {
         P p = st.back();
         st.pop_back();
