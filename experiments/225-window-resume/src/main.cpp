@@ -7,7 +7,8 @@ using Engine=std::mt19937_64;
 using Clock=std::chrono::steady_clock;
 struct Pair {WalkOut B,T;};
 
-static Pair resume(Engine& rng,const Model& m,const Vec& f,const Vec& t){
+static Pair resume(Engine& rng,const Model& m,const Vec& f,const Vec& t,
+                   std::uint64_t alternateSeed=0){
     std::uniform_real_distribution<double> u(0,1);
     const auto src=nodeIndex(m,8,8,8);
     int x=8,y=8,z=8;
@@ -58,7 +59,7 @@ static Pair resume(Engine& rng,const Model& m,const Vec& f,const Vec& t){
             }
             return result;
         };
-        auto other=rng;
+        auto other=alternateSeed?Engine(alternateSeed):rng;
         return {finish(f,a,rng),finish(t,b,other)};
     }
 }
