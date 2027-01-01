@@ -1,0 +1,7 @@
+add_executable(exp216-window-bracket src/main.cpp)
+target_compile_features(exp216-window-bracket PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp216-window-bracket PRIVATE /fp:strict)
+else()
+    target_compile_options(exp216-window-bracket PRIVATE -fno-fast-math -ffp-contract=off)
+endif()

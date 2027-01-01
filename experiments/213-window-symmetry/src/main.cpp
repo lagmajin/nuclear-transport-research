@@ -14,7 +14,7 @@ static bool symmetric(const std::vector<Row>& rows,const Vec& f,const Vec& h,con
     return true;
 }
 
-template<bool deep>
+template<bool deep,bool lower=false>
 static void folded(double b,int ref,const std::vector<Row>& rows,const Vec& f,
                    const Vec& h,const Vec& W,double eps,int src,const Vec& v,
                    double err,double fixed){
@@ -28,7 +28,7 @@ static void folded(double b,int ref,const std::vector<Row>& rows,const Vec& f,
     double check=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
     std::ostringstream capture;
     auto* saved=std::cerr.rdbuf(capture.rdbuf());
-    measure<deep>(b,ref,plane,f,h,W,eps,project(src),v,err,fixed);
+    measure<deep,lower>(b,ref,plane,f,h,W,eps,project(src),v,err,fixed);
     std::cerr.rdbuf(saved);
     std::istringstream in(capture.str());
     std::string line;
