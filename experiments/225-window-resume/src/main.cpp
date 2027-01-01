@@ -63,6 +63,7 @@ static Pair resume(Engine& rng,const Model& m,const Vec& f,const Vec& t){
     }
 }
 
+#ifndef RESUME_LIBRARY
 int main(){
     constexpr int n=12,H=100000;
     std::cout<<std::setprecision(13)<<"b,p,seed,H,mode,setup,total,scoreMismatch,costMismatch,maxError\n";
@@ -117,3 +118,4 @@ int main(){
                  <<2.200985*std::sqrt((sq-n*d*d)/(n*(n-1)))<<','<<sum[1]/sum[0]<<'\n';
     }
 }
+#endif
