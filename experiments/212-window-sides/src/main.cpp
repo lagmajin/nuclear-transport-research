@@ -1,0 +1,102 @@
+#define OUTWARD_LIBRARY
+#include "../../208-window-outward/src/main.cpp"
+#include <array>
+
+// Inclusive indices. For a straddling image skip the open gap (a,b).
+struct Span { int lo,hi,a,b; };
+struct Cell {
+    double local=0;
+    std::array<Span,6> spans{};
+    int n=0;
+};
+
+static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
+                    const Vec& h,const Vec& W,double eps,int src,const Vec& v,
+                    double err,double fixed){
+    using Clock=std::chrono::steady_clock;
+    for(int bins:{16,32,64}){
+        auto start=Clock::now();
+        const int N=int(rows.size())*bins;
+        auto cell=[&](int i,double y){
+            return i*bins+std::clamp(int(y*(bins/4)),0,bins-1);
+        };
+        std::vector<Cell> map(N+1);
+        Vec init(N+1);
+        long long crosses=0,gaps=0;
+        for(int k=0;k<=N;++k){
+            int i=k==N?src:k/bins;
+            I y=k==N?I(1):I(std::max(0.1,4.*(k%bins)/bins),4.*(k%bins+1)/bins);
+            I w=y*W[src]/W[i];
+            const Row& row=rows[i];
+            I sum=0,p=I(row.s)/6;
+            for(int j:row.dst) sum=sum+I(j<0?1:f[j]);
+            auto& c=map[k];
+            double low=0,high=0;
+            for(int j:row.dst){
+                I q=I(j<0?1:f[j])/sum,g=p/q;
+                I t=j<0?I(1):I(down(h[j]-eps),up(h[j]+eps));
+                I dev=mag(g*t-I(h[i]));
+                I dir=q*dev*dev;
+                low=up(low+up(w.l*dir.h));
+                high=up(high+up(w.h*dir.h));
+                if(j<0) continue;
+                I L=I(0.1)*W[src]/W[j],rr=p*t*t;
+                auto penalty=[&](double z){return (rr*std::max(0.,(L-I(z)*g).h)).h;};
+                low=up(low+penalty(w.l));
+                high=up(high+penalty(w.h));
+                I raw=y*g*W[j]/W[i];
+                if(!(raw.h<8)) std::abort();
+                Span& s=c.spans[c.n++];
+                if(raw.l>4){
+                    s.lo=cell(j,raw.l/2); s.hi=cell(j,raw.h/2);
+                }else if(raw.h<=4){
+                    s.lo=cell(j,std::max(0.1,raw.l)); s.hi=cell(j,std::max(0.1,raw.h));
+                }else{
+                    ++crosses;
+                    s.lo=cell(j,std::min(2.,raw.l)); s.hi=cell(j,4);
+                    s.a=cell(j,raw.h/2); s.b=cell(j,raw.l);
+                    gaps+=s.a+1<s.b;
+                }
+            }
+            c.local=std::max(low,high);
+            init[k]=k==N?fixed:up(v[i]+err);
+        }
+        auto ms=[](auto t){return std::chrono::duration<double,std::milli>(Clock::now()-t).count();};
+        double setup=ms(start);
+        for(int split=0;split<=1;++split){
+            start=Clock::now();
+            Vec cost=init,next(N+1);
+            long long used=0;
+            for(int depth=1;depth<=24;++depth){
+                for(int k=0;k<=N;++k){
+                    const auto& c=map[k];
+                    double acc=c.local;
+                    double p=up(rows[k==N?src:k/bins].s/6);
+                    for(int d=0;d<c.n;++d){
+                        const Span& s=c.spans[d];
+                        double best=0;
+                        for(int j=s.lo;j<=s.hi;++j){
+                            if(split && j>s.a && j<s.b) continue;
+                            best=std::max(best,cost[j]);
+                        }
+                        if(split && s.a+1<s.b){
+                            for(int j=s.a+1;j<s.b;++j)
+                                if(cost[j]>best){ ++used; break; }
+                        }
+                        acc=up(acc+up(p*best));
+                    }
+                    next[k]=std::min(cost[k],acc);
+                }
+                cost.swap(next);
+                if(depth==6 || depth==12 || depth==24)
+                    std::cerr<<b<<','<<ref<<','<<bins<<','<<split<<','<<depth<<','<<crosses<<','
+                             <<gaps<<','<<used<<','<<cost[N]<<','<<100*(1-cost[N]/fixed)<<','
+                             <<setup<<','<<ms(start)<<'\n';
+            }
+        }
+    }
+}
+int main(){
+    std::cerr<<std::setprecision(17)<<"b,ref,bins,split,depth,crosses,gaps,used,bound,dropPct,setup_ms,solve_ms\n";
+    return runOutward(measure);
+}
