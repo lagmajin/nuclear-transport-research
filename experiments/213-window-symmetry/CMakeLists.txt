@@ -1,0 +1,7 @@
+add_executable(exp213-window-symmetry src/main.cpp)
+target_compile_features(exp213-window-symmetry PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp213-window-symmetry PRIVATE /fp:strict)
+else()
+    target_compile_options(exp213-window-symmetry PRIVATE -fno-fast-math -ffp-contract=off)
+endif()

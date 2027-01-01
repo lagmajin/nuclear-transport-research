@@ -96,7 +96,9 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
         }
     }
 }
+#ifndef SIDES_LIBRARY
 int main(){
     std::cerr<<std::setprecision(17)<<"b,ref,bins,split,depth,crosses,gaps,used,bound,dropPct,setup_ms,solve_ms\n";
     return runOutward(measure);
 }
+#endif
