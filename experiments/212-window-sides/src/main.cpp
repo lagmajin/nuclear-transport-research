@@ -10,11 +10,13 @@ struct Cell {
     int n=0;
 };
 
+template<bool deep>
 static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
                     const Vec& h,const Vec& W,double eps,int src,const Vec& v,
                     double err,double fixed){
     using Clock=std::chrono::steady_clock;
-    for(int bins:{16,32,64}){
+    const std::array<int,3> grid=deep?std::array<int,3>{64,128,256}:std::array<int,3>{16,32,64};
+    for(int bins:grid){
         auto start=Clock::now();
         const int N=int(rows.size())*bins;
         auto cell=[&](int i,double y){
@@ -25,6 +27,7 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
         long long crosses=0,gaps=0;
         for(int k=0;k<=N;++k){
             int i=k==N?src:k/bins;
+            if(k!=N && 4.*(k%bins+1)/bins<0.1) continue;
             I y=k==N?I(1):I(std::max(0.1,4.*(k%bins)/bins),4.*(k%bins+1)/bins);
             I w=y*W[src]/W[i];
             const Row& row=rows[i];
@@ -63,11 +66,11 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
         }
         auto ms=[](auto t){return std::chrono::duration<double,std::milli>(Clock::now()-t).count();};
         double setup=ms(start);
-        for(int split=0;split<=1;++split){
+        for(int split=deep?1:0;split<=1;++split){
             start=Clock::now();
             Vec cost=init,next(N+1);
             long long used=0;
-            for(int depth=1;depth<=24;++depth){
+            for(int depth=1;depth<=(deep?96:24);++depth){
                 for(int k=0;k<=N;++k){
                     const auto& c=map[k];
                     double acc=c.local;
@@ -88,7 +91,7 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
                     next[k]=std::min(cost[k],acc);
                 }
                 cost.swap(next);
-                if(depth==6 || depth==12 || depth==24)
+                if(depth==6 || depth==12 || depth==24 || depth==48 || depth==96)
                     std::cerr<<b<<','<<ref<<','<<bins<<','<<split<<','<<depth<<','<<crosses<<','
                              <<gaps<<','<<used<<','<<cost[N]<<','<<100*(1-cost[N]/fixed)<<','
                              <<setup<<','<<ms(start)<<'\n';
@@ -99,6 +102,6 @@ static void measure(double b,int ref,const std::vector<Row>& rows,const Vec& f,
 #ifndef SIDES_LIBRARY
 int main(){
     std::cerr<<std::setprecision(17)<<"b,ref,bins,split,depth,crosses,gaps,used,bound,dropPct,setup_ms,solve_ms\n";
-    return runOutward(measure);
+    return runOutward(measure<false>);
 }
 #endif

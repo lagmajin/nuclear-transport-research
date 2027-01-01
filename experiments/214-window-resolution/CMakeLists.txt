@@ -1,0 +1,7 @@
+add_executable(exp214-window-resolution src/main.cpp)
+target_compile_features(exp214-window-resolution PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp214-window-resolution PRIVATE /fp:strict)
+else()
+    target_compile_options(exp214-window-resolution PRIVATE -fno-fast-math -ffp-contract=off)
+endif()
