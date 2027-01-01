@@ -1,0 +1,7 @@
+add_executable(exp227-window-shared src/main.cpp)
+target_compile_features(exp227-window-shared PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp227-window-shared PRIVATE /fp:strict)
+else()
+    target_compile_options(exp227-window-shared PRIVATE -fno-fast-math -ffp-contract=off)
+endif()
