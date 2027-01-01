@@ -1,0 +1,7 @@
+add_executable(exp229-window-shared-bracket src/main.cpp)
+target_compile_features(exp229-window-shared-bracket PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(exp229-window-shared-bracket PRIVATE /fp:strict)
+else()
+    target_compile_options(exp229-window-shared-bracket PRIVATE -fno-fast-math -ffp-contract=off)
+endif()
